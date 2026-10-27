@@ -9,17 +9,13 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Generator;
 
 use BuckarooDeps\Ramsey\Uuid\Exception\NameException;
 use BuckarooDeps\Ramsey\Uuid\UuidInterface;
-use BuckarooDeps_BuckarooDeps_BuckarooDeps_ValueError;
-
+use ValueError;
 use function hash;
-
 /**
  * DefaultNameGenerator generates strings of binary data based on a namespace,
  * name, and hashing algorithm
@@ -32,17 +28,13 @@ class DefaultNameGenerator implements NameGeneratorInterface
         try {
             /** @var string|bool $bytes */
             $bytes = @hash($hashAlgorithm, $ns->getBytes() . $name, true);
-        } catch (BuckarooDeps_BuckarooDeps_BuckarooDeps_ValueError $e) {
-            $bytes = false; // keep same behavior than PHP 7
+        } catch (ValueError $e) {
+            $bytes = false;
+            // keep same behavior than PHP 7
         }
-
         if ($bytes === false) {
-            throw new NameException(sprintf(
-                'Unable to hash namespace and name with algorithm \'%s\'',
-                $hashAlgorithm
-            ));
+            throw new NameException(sprintf('Unable to hash namespace and name with algorithm \'%s\'', $hashAlgorithm));
         }
-
         return (string) $bytes;
     }
 }

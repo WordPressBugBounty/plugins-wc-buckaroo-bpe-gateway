@@ -1,14 +1,14 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Formatter;
 
 /**
@@ -19,31 +19,24 @@ namespace BuckarooDeps\Monolog\Formatter;
 class LogmaticFormatter extends JsonFormatter
 {
     protected const MARKERS = ["sourcecode", "php"];
-
     /**
      * @var string
      */
     protected $hostname = '';
-
     /**
      * @var string
      */
     protected $appname = '';
-
     public function setHostname(string $hostname): self
     {
         $this->hostname = $hostname;
-
         return $this;
     }
-
     public function setAppname(string $appname): self
     {
         $this->appname = $appname;
-
         return $this;
     }
-
     /**
      * Appends the 'hostname' and 'appname' parameter for indexing by Logmatic.
      *
@@ -58,9 +51,7 @@ class LogmaticFormatter extends JsonFormatter
         if (!empty($this->appname)) {
             $record["appname"] = $this->appname;
         }
-
         $record["@marker"] = static::MARKERS;
-
         return parent::format($record);
     }
 }

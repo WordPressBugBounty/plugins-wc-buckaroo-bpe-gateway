@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods;
 
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
@@ -25,7 +25,6 @@ use BuckarooDeps\Buckaroo\PaymentMethods\Interfaces\Combinable;
 use BuckarooDeps\Buckaroo\Services\PayloadService;
 use BuckarooDeps\Buckaroo\Transaction\Client;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 /**
  * @method TransactionResponse pay(array $data)
  * @method TransactionResponse refund(array $data)
@@ -98,17 +97,14 @@ class PaymentFacade
      * @var PaymentMethod
      */
     private PaymentMethod $paymentMethod;
-
     /**
      * @var bool
      */
     private bool $isManually = false;
-
     /**
      * @var Client
      */
     protected Client $client;
-
     /**
      * @param Client $client
      * @param string $method
@@ -116,20 +112,16 @@ class PaymentFacade
     public function __construct(Client $client, ?string $method)
     {
         $this->client = $client;
-
         $this->paymentMethod = PaymentMethodFactory::get($client, $method);
     }
-
     /**
      * @return $this
      */
     public function manually()
     {
         $this->paymentMethod->manually(true);
-
         return $this;
     }
-
     /**
      * @param $combinablePayment
      * @return $this
@@ -140,17 +132,13 @@ class PaymentFacade
             foreach ($combinablePayment as $combinable_payment) {
                 $this->combine($combinable_payment);
             }
-
             return $this;
         }
-
         if ($combinablePayment instanceof Combinable) {
             $this->paymentMethod->combinePayment($combinablePayment);
         }
-
         return $this;
     }
-
     /**
      * @return PaymentMethod
      */
@@ -158,7 +146,6 @@ class PaymentFacade
     {
         return $this->paymentMethod;
     }
-
     /**
      * @param string $name
      * @param array $arguments
@@ -170,20 +157,11 @@ class PaymentFacade
         if (method_exists($this->paymentMethod, $name)) {
             if ($name === 'setServiceVersion') {
                 $this->paymentMethod->setServiceVersion($arguments[0]);
-
                 return $this;
             }
-
             $this->paymentMethod->setPayload((new PayloadService($arguments[0] ?? []))->toArray());
-
-            return $this->paymentMethod->$name();
+            return $this->paymentMethod->{$name}();
         }
-
-        throw new BuckarooException(
-            $this->client->config()->getLogger(),
-            "Payment method " .
-            $name . " on payment " .
-            $this->paymentMethod->paymentName() . " you requested does not exist."
-        );
+        throw new BuckarooException($this->client->config()->getLogger(), "Payment method " . $name . " on payment " . $this->paymentMethod->paymentName() . " you requested does not exist.");
     }
 }

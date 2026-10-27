@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,17 +15,13 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\SEPA\Service\ParameterKeys;
 
 use BuckarooDeps\Buckaroo\Models\Adapters\ServiceParametersKeysAdapter;
-
 class AddressAdapter extends ServiceParametersKeysAdapter
 {
-    protected array $keys = [
-        'houseNumberAdditional' => 'housenumbersuffix',
-    ];
+    protected array $keys = ['houseNumberAdditional' => 'housenumbersuffix'];
 }

@@ -1,14 +1,14 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Handler;
 
 use Elastica\Document;
@@ -17,7 +17,6 @@ use BuckarooDeps\Monolog\Formatter\ElasticaFormatter;
 use BuckarooDeps\Monolog\Logger;
 use Elastica\Client;
 use Elastica\Exception\ExceptionInterface;
-
 /**
  * Elastic Search handler
  *
@@ -40,12 +39,10 @@ class ElasticaHandler extends AbstractProcessingHandler
      * @var Client
      */
     protected $client;
-
     /**
      * @var mixed[] Handler config options
      */
     protected $options = [];
-
     /**
      * @param Client  $client  Elastica Client object
      * @param mixed[] $options Handler configuration
@@ -54,16 +51,14 @@ class ElasticaHandler extends AbstractProcessingHandler
     {
         parent::__construct($level, $bubble);
         $this->client = $client;
-        $this->options = array_merge(
-            [
-                'index'          => 'monolog',      // Elastic index name
-                'type'           => 'record',       // Elastic document type
-                'ignore_error'   => false,          // Suppress Elastica exceptions
-            ],
-            $options
-        );
+        $this->options = array_merge([
+            'index' => 'monolog',
+            // Elastic index name
+            'type' => 'record',
+            // Elastic document type
+            'ignore_error' => false,
+        ], $options);
     }
-
     /**
      * {@inheritDoc}
      */
@@ -71,7 +66,6 @@ class ElasticaHandler extends AbstractProcessingHandler
     {
         $this->bulkSend([$record['formatted']]);
     }
-
     /**
      * {@inheritDoc}
      */
@@ -80,10 +74,8 @@ class ElasticaHandler extends AbstractProcessingHandler
         if ($formatter instanceof ElasticaFormatter) {
             return parent::setFormatter($formatter);
         }
-
         throw new \InvalidArgumentException('ElasticaHandler is only compatible with ElasticaFormatter');
     }
-
     /**
      * @return mixed[]
      */
@@ -91,7 +83,6 @@ class ElasticaHandler extends AbstractProcessingHandler
     {
         return $this->options;
     }
-
     /**
      * {@inheritDoc}
      */
@@ -99,7 +90,6 @@ class ElasticaHandler extends AbstractProcessingHandler
     {
         return new ElasticaFormatter($this->options['index'], $this->options['type']);
     }
-
     /**
      * {@inheritDoc}
      */
@@ -108,7 +98,6 @@ class ElasticaHandler extends AbstractProcessingHandler
         $documents = $this->getFormatter()->formatBatch($records);
         $this->bulkSend($documents);
     }
-
     /**
      * Use Elasticsearch bulk API to send list of documents
      *

@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,34 +15,28 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Surepay;
 
 use BuckarooDeps\Buckaroo\Models\Payload\DataRequestPayload;
 use BuckarooDeps\Buckaroo\PaymentMethods\PaymentMethod;
 use BuckarooDeps\Buckaroo\PaymentMethods\Surepay\Models\Verify;
-
 class Surepay extends PaymentMethod
 {
     /**
      * @var string
      */
     protected string $paymentName = 'surepay';
-
     /**
      * @return Surepay|mixed
      */
     public function verify()
     {
         $verify = new Verify($this->payload);
-
         $this->setServiceList('verify', $verify);
-
         $this->request->setPayload(new DataRequestPayload($this->payload));
-
         return $this->dataRequest();
     }
 }

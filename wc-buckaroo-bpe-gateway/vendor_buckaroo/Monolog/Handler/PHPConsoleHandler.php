@@ -1,14 +1,14 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Handler;
 
 use BuckarooDeps\Monolog\Formatter\LineFormatter;
@@ -18,9 +18,8 @@ use BuckarooDeps\Monolog\Utils;
 use PhpConsole\Connector;
 use PhpConsole\Handler as VendorPhpConsoleHandler;
 use PhpConsole\Helper;
-
 /**
- * BuckarooDeps\Monolog handler for Google Chrome extension "PHP Console"
+ * Monolog handler for Google Chrome extension "PHP Console"
  *
  * Display PHP error/debug log messages in Google Chrome console and notification popups, executes PHP code remotely
  *
@@ -39,37 +38,54 @@ use PhpConsole\Helper;
  * @author Sergey Barbushin https://www.linkedin.com/in/barbushin
  *
  * @phpstan-import-type Record from \BuckarooDeps\Monolog\Logger
- * @deprecated Since 2.8.0 and 3.2.0, PHPConsole is abandoned and thus we will drop this handler in BuckarooDeps\Monolog 4
+ * @deprecated Since 2.8.0 and 3.2.0, PHPConsole is abandoned and thus we will drop this handler in Monolog 4
  */
 class PHPConsoleHandler extends AbstractProcessingHandler
 {
     /** @var array<string, mixed> */
     private $options = [
-        'enabled' => true, // bool Is PHP Console server enabled
-        'classesPartialsTraceIgnore' => ['BuckarooDeps\Monolog\\'], // array Hide calls of classes started with...
-        'debugTagsKeysInContext' => [0, 'tag'], // bool Is PHP Console server enabled
-        'useOwnErrorsHandler' => false, // bool Enable errors handling
-        'useOwnExceptionsHandler' => false, // bool Enable exceptions handling
-        'sourcesBasePath' => null, // string Base path of all project sources to strip in errors source paths
-        'registerHelper' => true, // bool Register PhpConsole\Helper that allows short debug calls like PC::debug($var, 'ta.g.s')
-        'serverEncoding' => null, // string|null Server internal encoding
-        'headersLimit' => null, // int|null Set headers size limit for your web-server
-        'password' => null, // string|null Protect PHP Console connection by password
-        'enableSslOnlyMode' => false, // bool Force connection by SSL for clients with PHP Console installed
-        'ipMasks' => [], // array Set IP masks of clients that will be allowed to connect to PHP Console: array('192.168.*.*', '127.0.0.1')
-        'enableEvalListener' => false, // bool Enable eval request to be handled by eval dispatcher(if enabled, 'password' option is also required)
-        'dumperDetectCallbacks' => false, // bool Convert callback items in dumper vars to (callback SomeClass::someMethod) strings
-        'dumperLevelLimit' => 5, // int Maximum dumped vars array or object nested dump level
-        'dumperItemsCountLimit' => 100, // int Maximum dumped var same level array items or object properties number
-        'dumperItemSizeLimit' => 5000, // int Maximum length of any string or dumped array item
-        'dumperDumpSizeLimit' => 500000, // int Maximum approximate size of dumped vars result formatted in JSON
-        'detectDumpTraceAndSource' => false, // bool Autodetect and append trace data to debug
-        'dataStorage' => null, // \PhpConsole\Storage|null Fixes problem with custom $_SESSION handler(see http://goo.gl/Ne8juJ)
+        'enabled' => true,
+        // bool Is PHP Console server enabled
+        'classesPartialsTraceIgnore' => ['Monolog\\'],
+        // array Hide calls of classes started with...
+        'debugTagsKeysInContext' => [0, 'tag'],
+        // bool Is PHP Console server enabled
+        'useOwnErrorsHandler' => false,
+        // bool Enable errors handling
+        'useOwnExceptionsHandler' => false,
+        // bool Enable exceptions handling
+        'sourcesBasePath' => null,
+        // string Base path of all project sources to strip in errors source paths
+        'registerHelper' => true,
+        // bool Register PhpConsole\Helper that allows short debug calls like PC::debug($var, 'ta.g.s')
+        'serverEncoding' => null,
+        // string|null Server internal encoding
+        'headersLimit' => null,
+        // int|null Set headers size limit for your web-server
+        'password' => null,
+        // string|null Protect PHP Console connection by password
+        'enableSslOnlyMode' => false,
+        // bool Force connection by SSL for clients with PHP Console installed
+        'ipMasks' => [],
+        // array Set IP masks of clients that will be allowed to connect to PHP Console: array('192.168.*.*', '127.0.0.1')
+        'enableEvalListener' => false,
+        // bool Enable eval request to be handled by eval dispatcher(if enabled, 'password' option is also required)
+        'dumperDetectCallbacks' => false,
+        // bool Convert callback items in dumper vars to (callback SomeClass::someMethod) strings
+        'dumperLevelLimit' => 5,
+        // int Maximum dumped vars array or object nested dump level
+        'dumperItemsCountLimit' => 100,
+        // int Maximum dumped var same level array items or object properties number
+        'dumperItemSizeLimit' => 5000,
+        // int Maximum length of any string or dumped array item
+        'dumperDumpSizeLimit' => 500000,
+        // int Maximum approximate size of dumped vars result formatted in JSON
+        'detectDumpTraceAndSource' => false,
+        // bool Autodetect and append trace data to debug
+        'dataStorage' => null,
     ];
-
     /** @var Connector */
     private $connector;
-
     /**
      * @param  array<string, mixed> $options   See \BuckarooDeps\Monolog\Handler\PHPConsoleHandler::$options for more details
      * @param  Connector|null       $connector Instance of \PhpConsole\Connector class (optional)
@@ -84,7 +100,6 @@ class PHPConsoleHandler extends AbstractProcessingHandler
         $this->options = $this->initOptions($options);
         $this->connector = $this->initConnector($connector);
     }
-
     /**
      * @param array<string, mixed> $options
      *
@@ -96,10 +111,8 @@ class PHPConsoleHandler extends AbstractProcessingHandler
         if ($wrongOptions) {
             throw new \RuntimeException('Unknown options: ' . implode(', ', $wrongOptions));
         }
-
         return array_replace($this->options, $options);
     }
-
     private function initConnector(?Connector $connector = null): Connector
     {
         if (!$connector) {
@@ -108,11 +121,9 @@ class PHPConsoleHandler extends AbstractProcessingHandler
             }
             $connector = Connector::getInstance();
         }
-
         if ($this->options['registerHelper'] && !Helper::isRegistered()) {
             Helper::register();
         }
-
         if ($this->options['enabled'] && $connector->isActiveClient()) {
             if ($this->options['useOwnErrorsHandler'] || $this->options['useOwnExceptionsHandler']) {
                 $handler = VendorPhpConsoleHandler::getInstance();
@@ -151,15 +162,12 @@ class PHPConsoleHandler extends AbstractProcessingHandler
                 $connector->startEvalRequestsListener();
             }
         }
-
         return $connector;
     }
-
     public function getConnector(): Connector
     {
         return $this->connector;
     }
-
     /**
      * @return array<string, mixed>
      */
@@ -167,16 +175,13 @@ class PHPConsoleHandler extends AbstractProcessingHandler
     {
         return $this->options;
     }
-
     public function handle(array $record): bool
     {
         if ($this->options['enabled'] && $this->connector->isActiveClient()) {
             return parent::handle($record);
         }
-
         return !$this->bubble;
     }
-
     /**
      * Writes the record down to the log of the implementing handler
      */
@@ -190,7 +195,6 @@ class PHPConsoleHandler extends AbstractProcessingHandler
             $this->handleErrorRecord($record);
         }
     }
-
     /**
      * @phpstan-param Record $record
      */
@@ -203,7 +207,6 @@ class PHPConsoleHandler extends AbstractProcessingHandler
         }
         $this->connector->getDebugDispatcher()->dispatchDebug($message, $tags, $this->options['classesPartialsTraceIgnore']);
     }
-
     /**
      * @phpstan-param Record $record
      */
@@ -211,23 +214,14 @@ class PHPConsoleHandler extends AbstractProcessingHandler
     {
         $this->connector->getErrorsDispatcher()->dispatchException($record['context']['exception']);
     }
-
     /**
      * @phpstan-param Record $record
      */
     private function handleErrorRecord(array $record): void
     {
         $context = $record['context'];
-
-        $this->connector->getErrorsDispatcher()->dispatchError(
-            $context['code'] ?? null,
-            $context['message'] ?? $record['message'],
-            $context['file'] ?? null,
-            $context['line'] ?? null,
-            $this->options['classesPartialsTraceIgnore']
-        );
+        $this->connector->getErrorsDispatcher()->dispatchError($context['code'] ?? null, $context['message'] ?? $record['message'], $context['file'] ?? null, $context['line'] ?? null, $this->options['classesPartialsTraceIgnore']);
     }
-
     /**
      * @phpstan-param Record $record
      * @return string
@@ -236,7 +230,7 @@ class PHPConsoleHandler extends AbstractProcessingHandler
     {
         $tags = null;
         if (!empty($record['context'])) {
-            $context = & $record['context'];
+            $context =& $record['context'];
             foreach ($this->options['debugTagsKeysInContext'] as $key) {
                 if (!empty($context[$key])) {
                     $tags = $context[$key];
@@ -249,10 +243,8 @@ class PHPConsoleHandler extends AbstractProcessingHandler
                 }
             }
         }
-
         return $tags ?: strtolower($record['level_name']);
     }
-
     /**
      * {@inheritDoc}
      */

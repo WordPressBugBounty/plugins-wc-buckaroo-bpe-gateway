@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Trustly\Models;
 
 use BuckarooDeps\Buckaroo\Models\Email;
@@ -25,24 +25,20 @@ use BuckarooDeps\Buckaroo\Models\Person;
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Trustly\Service\ParameterKeys\CustomerAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Trustly\Service\ParameterKeys\EmailAdapter;
-
 class Pay extends ServiceParameter
 {
     /**
      * @var CustomerAdapter
      */
     protected CustomerAdapter $customer;
-
     /**
      * @var EmailAdapter
      */
     protected EmailAdapter $email;
-
     /**
      * @var string
      */
     protected string $country;
-
     /**
      * @param $customer
      * @return CustomerAdapter
@@ -52,10 +48,8 @@ class Pay extends ServiceParameter
         if (is_array($customer)) {
             $this->customer = new CustomerAdapter(new Person($customer));
         }
-
         return $this->customer;
     }
-
     /**
      * @param $email
      * @return EmailAdapter
@@ -65,7 +59,6 @@ class Pay extends ServiceParameter
         if (is_string($email)) {
             $this->email = new EmailAdapter(new Email($email));
         }
-
         return $this->email;
     }
 }

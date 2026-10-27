@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,16 +15,14 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Models;
 
 class Email extends Model
 {
     protected string $email;
-
     public function __construct(?string $email = null)
     {
         parent::__construct(['email' => $email]);

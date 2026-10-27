@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\BuckarooWallet\Models;
 
 use BuckarooDeps\Buckaroo\Models\BankAccount;
@@ -27,14 +27,12 @@ use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\BuckarooWallet\Service\ParameterKeys\BankAccountAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\BuckarooWallet\Service\ParameterKeys\CustomerAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\BuckarooWallet\Service\ParameterKeys\EmailAdapter;
-
 class Wallet extends ServiceParameter
 {
     /**
      * @var array|string[]
      */
     protected array $propertiesAsMethods = ['customer', 'email', 'bankAccount'];
-
     /**
      * @var string
      */
@@ -47,7 +45,6 @@ class Wallet extends ServiceParameter
      * @var string
      */
     protected string $walletMutationGuid;
-
     /**
      * @var CustomerAdapter
      */
@@ -60,7 +57,6 @@ class Wallet extends ServiceParameter
      * @var BankAccountAdapter
      */
     protected BankAccountAdapter $bankAccount;
-
     /**
      * @param $customer
      * @return CustomerAdapter
@@ -70,10 +66,8 @@ class Wallet extends ServiceParameter
         if (is_array($customer)) {
             $this->customer = new CustomerAdapter(new Person($customer));
         }
-
         return $this->customer;
     }
-
     /**
      * @param $email
      * @return EmailAdapter
@@ -83,10 +77,8 @@ class Wallet extends ServiceParameter
         if (is_string($email)) {
             $this->email = new EmailAdapter(new Email($email));
         }
-
         return $this->email;
     }
-
     /**
      * @param $bankAccount
      * @return BankAccountAdapter
@@ -96,7 +88,6 @@ class Wallet extends ServiceParameter
         if (is_array($bankAccount)) {
             $this->bankAccount = new BankAccountAdapter(new BankAccount($bankAccount));
         }
-
         return $this->bankAccount;
     }
 }

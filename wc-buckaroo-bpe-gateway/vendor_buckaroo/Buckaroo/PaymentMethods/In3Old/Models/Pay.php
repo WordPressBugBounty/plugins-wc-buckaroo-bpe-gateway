@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\In3Old\Models;
 
 use BuckarooDeps\Buckaroo\Models\Address;
@@ -32,16 +32,13 @@ use BuckarooDeps\Buckaroo\PaymentMethods\In3Old\Service\ParameterKeys\ArticleAda
 use BuckarooDeps\Buckaroo\PaymentMethods\In3Old\Service\ParameterKeys\CompanyAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\In3Old\Service\ParameterKeys\PhoneAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Traits\CountableGroupKey;
-
 class Pay extends ServiceParameter
 {
     use CountableGroupKey;
-
     /**
      * @var array|string[]
      */
     private array $countableProperties = ['articles', 'subtotals'];
-
     /**
      * @var string
      */
@@ -50,7 +47,6 @@ class Pay extends ServiceParameter
      * @var string
      */
     protected string $invoiceDate;
-
     /**
      * @var Person
      */
@@ -71,7 +67,6 @@ class Pay extends ServiceParameter
      * @var PhoneAdapter
      */
     protected PhoneAdapter $phone;
-
     /**
      * @var array
      */
@@ -80,31 +75,10 @@ class Pay extends ServiceParameter
      * @var array
      */
     protected array $subtotals = [];
-
     /**
      * @var array|\string[][]
      */
-    protected array $groupData = [
-        'articles' => [
-            'groupType' => 'ProductLine',
-        ],
-        'address' => [
-            'groupType' => 'Address',
-        ],
-        'customer' => [
-            'groupType' => 'Person',
-        ],
-        'company' => [
-            'groupType' => 'Company',
-        ],
-        'phone' => [
-            'groupType' => 'Phone',
-        ],
-        'email' => [
-            'groupType' => 'Email',
-        ],
-    ];
-
+    protected array $groupData = ['articles' => ['groupType' => 'ProductLine'], 'address' => ['groupType' => 'Address'], 'customer' => ['groupType' => 'Person'], 'company' => ['groupType' => 'Company'], 'phone' => ['groupType' => 'Phone'], 'email' => ['groupType' => 'Email']];
     /**
      * @param array|null $articles
      * @return array
@@ -116,10 +90,8 @@ class Pay extends ServiceParameter
                 $this->articles[] = new ArticleAdapter(new Article($article));
             }
         }
-
         return $this->articles;
     }
-
     /**
      * @param $company
      * @return CompanyAdapter
@@ -129,10 +101,8 @@ class Pay extends ServiceParameter
         if (is_array($company)) {
             $this->company = new CompanyAdapter(new Company($company));
         }
-
         return $this->company;
     }
-
     /**
      * @param $customer
      * @return Person
@@ -142,10 +112,8 @@ class Pay extends ServiceParameter
         if (is_array($customer)) {
             $this->customer = new Person($customer);
         }
-
         return $this->customer;
     }
-
     /**
      * @param $address
      * @return AddressAdapter
@@ -155,10 +123,8 @@ class Pay extends ServiceParameter
         if (is_array($address)) {
             $this->address = new AddressAdapter(new Address($address));
         }
-
         return $this->address;
     }
-
     /**
      * @param $email
      * @return Email
@@ -168,10 +134,8 @@ class Pay extends ServiceParameter
         if (is_string($email)) {
             $this->email = new Email($email);
         }
-
         return $this->email;
     }
-
     /**
      * @param $phone
      * @return PhoneAdapter
@@ -181,10 +145,8 @@ class Pay extends ServiceParameter
         if (is_array($phone)) {
             $this->phone = new PhoneAdapter(new Phone($phone));
         }
-
         return $this->phone;
     }
-
     /**
      * @param array|null $subtotals
      * @return array
@@ -196,7 +158,6 @@ class Pay extends ServiceParameter
                 $this->subtotals[] = new Subtotal($subtotal);
             }
         }
-
         return $this->subtotals;
     }
 }

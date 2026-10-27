@@ -9,14 +9,11 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Generator;
 
 use BuckarooDeps\Ramsey\Uuid\Exception\RandomSourceException;
 use Throwable;
-
 /**
  * RandomBytesGenerator generates strings of random binary data using the
  * built-in `random_bytes()` PHP function
@@ -35,11 +32,7 @@ class RandomBytesGenerator implements RandomGeneratorInterface
         try {
             return random_bytes($length);
         } catch (Throwable $exception) {
-            throw new RandomSourceException(
-                $exception->getMessage(),
-                (int) $exception->getCode(),
-                $exception
-            );
+            throw new RandomSourceException($exception->getMessage(), (int) $exception->getCode(), $exception);
         }
     }
 }

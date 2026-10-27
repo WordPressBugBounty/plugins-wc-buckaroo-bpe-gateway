@@ -15,17 +15,14 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Belfius;
 
 use BuckarooDeps\Buckaroo\PaymentMethods\Interfaces\Combinable;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
-
 class Belfius extends PayablePaymentMethod implements Combinable
 {
     protected string $paymentName = 'belfius';

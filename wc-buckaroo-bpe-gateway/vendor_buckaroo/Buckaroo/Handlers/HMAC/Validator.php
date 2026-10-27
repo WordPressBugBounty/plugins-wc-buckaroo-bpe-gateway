@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,22 +15,19 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Handlers\HMAC;
 
 use BuckarooDeps\Buckaroo\Config\Config;
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
-
 class Validator extends Hmac
 {
     /**
      * @var Config
      */
     protected Config $config;
-
     /**
      * @var string
      */
@@ -50,7 +48,6 @@ class Validator extends Hmac
      * @var string
      */
     protected string $hash = '';
-
     /**
      * @param Config $config
      */
@@ -58,7 +55,6 @@ class Validator extends Hmac
     {
         $this->config = $config;
     }
-
     /**
      * @param string $header
      * @param string $uri
@@ -70,26 +66,18 @@ class Validator extends Hmac
     {
         $header = explode(':', $header);
         $this->hash = '';
-
         if (count($header) !== 4 || in_array('', array_map('trim', $header), true) || !trim($uri)) {
             return false;
         }
-
         $providedHash = $header[1];
-
         $this->uri($uri);
         $this->nonce = $header[2];
         $this->time = $header[3];
-
         $this->base64Data($data);
-
         $hmac = $this->config->websiteKey() . $method . $this->uri . $this->time . $this->nonce . $this->base64Data;
-
         $this->hash = base64_encode(hash_hmac('sha256', $hmac, $this->config->secretKey(), true));
-
         return hash_equals($this->hash, $providedHash);
     }
-
     /**
      * @param string $header
      * @param string $uri
@@ -103,10 +91,8 @@ class Validator extends Hmac
         if ($this->validate($header, $uri, $method, $data)) {
             return true;
         }
-
         throw new BuckarooException($this->config->getLogger(), "HMAC validation failed.");
     }
-
     /**
      * @return string
      */

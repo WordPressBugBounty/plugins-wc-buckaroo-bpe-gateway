@@ -1,21 +1,20 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Handler;
 
 use BuckarooDeps\Monolog\Logger;
 use BuckarooDeps\Monolog\Utils;
 use BuckarooDeps\Monolog\Formatter\FlowdockFormatter;
 use BuckarooDeps\Monolog\Formatter\FormatterInterface;
-
 /**
  * Sends notifications through the Flowdock push API
  *
@@ -28,7 +27,7 @@ use BuckarooDeps\Monolog\Formatter\FormatterInterface;
  * @see https://www.flowdock.com/api/push
  *
  * @phpstan-import-type FormattedRecord from AbstractProcessingHandler
- * @deprecated Since 2.9.0 and 3.3.0, Flowdock was shutdown we will thus drop this handler in BuckarooDeps\Monolog 4
+ * @deprecated Since 2.9.0 and 3.3.0, Flowdock was shutdown we will thus drop this handler in Monolog 4
  */
 class FlowdockHandler extends SocketHandler
 {
@@ -36,77 +35,50 @@ class FlowdockHandler extends SocketHandler
      * @var string
      */
     protected $apiToken;
-
     /**
      * @throws MissingExtensionException if OpenSSL is missing
      */
-    public function __construct(
-        string $apiToken,
-        $level = Logger::DEBUG,
-        bool $bubble = true,
-        bool $persistent = false,
-        float $timeout = 0.0,
-        float $writingTimeout = 10.0,
-        ?float $connectionTimeout = null,
-        ?int $chunkSize = null
-    ) {
+    public function __construct(string $apiToken, $level = Logger::DEBUG, bool $bubble = true, bool $persistent = false, float $timeout = 0.0, float $writingTimeout = 10.0, ?float $connectionTimeout = null, ?int $chunkSize = null)
+    {
         if (!extension_loaded('openssl')) {
             throw new MissingExtensionException('The OpenSSL PHP extension is required to use the FlowdockHandler');
         }
-
-        parent::__construct(
-            'ssl://api.flowdock.com:443',
-            $level,
-            $bubble,
-            $persistent,
-            $timeout,
-            $writingTimeout,
-            $connectionTimeout,
-            $chunkSize
-        );
+        parent::__construct('ssl://api.flowdock.com:443', $level, $bubble, $persistent, $timeout, $writingTimeout, $connectionTimeout, $chunkSize);
         $this->apiToken = $apiToken;
     }
-
     /**
      * {@inheritDoc}
      */
     public function setFormatter(FormatterInterface $formatter): HandlerInterface
     {
         if (!$formatter instanceof FlowdockFormatter) {
-            throw new \InvalidArgumentException('The FlowdockHandler requires an instance of BuckarooDeps\Monolog\Formatter\FlowdockFormatter to function correctly');
+            throw new \InvalidArgumentException('The FlowdockHandler requires an instance of Monolog\Formatter\FlowdockFormatter to function correctly');
         }
-
         return parent::setFormatter($formatter);
     }
-
     /**
      * Gets the default formatter.
      */
     protected function getDefaultFormatter(): FormatterInterface
     {
-        throw new \InvalidArgumentException('The FlowdockHandler must be configured (via setFormatter) with an instance of BuckarooDeps\Monolog\Formatter\FlowdockFormatter to function correctly');
+        throw new \InvalidArgumentException('The FlowdockHandler must be configured (via setFormatter) with an instance of Monolog\Formatter\FlowdockFormatter to function correctly');
     }
-
     /**
      * {@inheritDoc}
      */
     protected function write(array $record): void
     {
         parent::write($record);
-
         $this->closeSocket();
     }
-
     /**
      * {@inheritDoc}
      */
     protected function generateDataStream(array $record): string
     {
         $content = $this->buildContent($record);
-
         return $this->buildHeader($content) . $content;
     }
-
     /**
      * Builds the body of API call
      *
@@ -116,7 +88,6 @@ class FlowdockHandler extends SocketHandler
     {
         return Utils::jsonEncode($record['formatted']['flowdock']);
     }
-
     /**
      * Builds the header of the API Call
      */
@@ -127,7 +98,6 @@ class FlowdockHandler extends SocketHandler
         $header .= "Content-Type: application/json\r\n";
         $header .= "Content-Length: " . strlen($content) . "\r\n";
         $header .= "\r\n";
-
         return $header;
     }
 }

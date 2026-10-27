@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Collection;
 
 /**
@@ -46,7 +44,6 @@ class Set extends AbstractSet
      * A set's type is immutable. For this reason, this property is private.
      */
     private string $setType;
-
     /**
      * Constructs a set object of the specified type, optionally with the
      * specified data.
@@ -59,7 +56,6 @@ class Set extends AbstractSet
         $this->setType = $setType;
         parent::__construct($data);
     }
-
     public function getType(): string
     {
         return $this->setType;

@@ -9,13 +9,10 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Collection\Map;
 
 use BuckarooDeps\Ramsey\Collection\Tool\TypeTrait;
-
 /**
  * A `TypedMap` represents a map of elements where key and value are typed.
  *
@@ -87,7 +84,6 @@ use BuckarooDeps\Ramsey\Collection\Tool\TypeTrait;
 class TypedMap extends AbstractTypedMap
 {
     use TypeTrait;
-
     /**
      * The data type of keys stored in this collection.
      *
@@ -95,7 +91,6 @@ class TypedMap extends AbstractTypedMap
      * property is set private.
      */
     private string $keyType;
-
     /**
      * The data type of values stored in this collection.
      *
@@ -103,7 +98,6 @@ class TypedMap extends AbstractTypedMap
      * property is set private.
      */
     private string $valueType;
-
     /**
      * Constructs a map object of the specified key and value types,
      * optionally with the specified data.
@@ -116,15 +110,12 @@ class TypedMap extends AbstractTypedMap
     {
         $this->keyType = $keyType;
         $this->valueType = $valueType;
-
         parent::__construct($data);
     }
-
     public function getKeyType(): string
     {
         return $this->keyType;
     }
-
     public function getValueType(): string
     {
         return $this->valueType;

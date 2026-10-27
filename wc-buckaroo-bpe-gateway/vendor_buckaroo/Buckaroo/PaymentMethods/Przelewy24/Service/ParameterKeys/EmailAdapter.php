@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,17 +15,13 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Przelewy24\Service\ParameterKeys;
 
 use BuckarooDeps\Buckaroo\Models\Adapters\ServiceParametersKeysAdapter;
-
 class EmailAdapter extends ServiceParametersKeysAdapter
 {
-    protected array $keys = [
-        'email' => 'CustomerEmail',
-    ];
+    protected array $keys = ['email' => 'CustomerEmail'];
 }

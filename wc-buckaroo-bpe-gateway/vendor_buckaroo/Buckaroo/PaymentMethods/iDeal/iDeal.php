@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,12 +15,10 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\PaymentMethods\iDeal;
 
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
@@ -28,13 +27,11 @@ use BuckarooDeps\Buckaroo\PaymentMethods\iDeal\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Services\TraitHelpers\HasIssuers;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class iDeal extends PayablePaymentMethod
 {
     use HasIssuers {
         issuers as traitIssuers;
     }
-
     /**
      * @var string
      */
@@ -43,7 +40,6 @@ class iDeal extends PayablePaymentMethod
      * @var array|string[]
      */
     protected array $requiredConfigFields = ['currency', 'returnURL', 'returnURLCancel', 'pushURL'];
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -52,7 +48,6 @@ class iDeal extends PayablePaymentMethod
     {
         return parent::pay($model ?? new Pay($this->payload));
     }
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -60,14 +55,10 @@ class iDeal extends PayablePaymentMethod
     public function payFastCheckout(?Model $model = null)
     {
         $this->setPayPayload();
-
         $this->request->setData('order', '');
-
         $this->setServiceList('PayFastCheckout', $model ?? new Pay($this->payload));
-
         return $this->postRequest();
     }
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -76,20 +67,16 @@ class iDeal extends PayablePaymentMethod
     {
         return parent::payRemainder($model ?? new Pay($this->payload));
     }
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
      */
-    public function instantRefund(?Model $model = null):TransactionResponse
+    public function instantRefund(?Model $model = null): TransactionResponse
     {
         $this->setRefundPayload();
-
         $this->setServiceList('instantRefund', $model);
-
         return $this->postRequest();
     }
-
     /**
      * @return array
      * @throws BuckarooException
@@ -97,7 +84,6 @@ class iDeal extends PayablePaymentMethod
     public function issuers(): array
     {
         $this->serviceVersion = 2;
-
         return $this->traitIssuers();
     }
 }

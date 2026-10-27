@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\BuckarooWallet;
 
 use BuckarooDeps\Buckaroo\Models\Model;
@@ -27,138 +27,98 @@ use BuckarooDeps\Buckaroo\PaymentMethods\BuckarooWallet\Models\ReleasePayload;
 use BuckarooDeps\Buckaroo\PaymentMethods\BuckarooWallet\Models\Wallet;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class BuckarooWallet extends PayablePaymentMethod
 {
     /**
      * @var string
      */
     protected string $paymentName = 'BuckarooWalletCollecting';
-
     /**
      * @return BuckarooWallet|mixed
      */
     public function createWallet()
     {
         $this->payModel = DataRequestPayload::class;
-
         $this->requiredConfigFields = ['currency'];
-
         $wallet = new Wallet($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('Create', $wallet);
-
         return $this->dataRequest();
     }
-
     /**
      * @return BuckarooWallet|mixed
      */
     public function updateWallet()
     {
         $this->payModel = DataRequestPayload::class;
-
         $wallet = new Wallet($this->payload);
-
         $this->setServiceList('Update', $wallet);
-
         return $this->dataRequest();
     }
-
     /**
      * @return BuckarooWallet|mixed
      */
     public function getInfo()
     {
         $this->payModel = DataRequestPayload::class;
-
         $wallet = new Wallet($this->payload);
-
         $this->setServiceList('GetInfo', $wallet);
-
         return $this->dataRequest();
     }
-
     /**
      * @return BuckarooWallet|mixed
      */
     public function release()
     {
         $this->payModel = DataRequestPayload::class;
-
         $relasePayload = new ReleasePayload($this->payload);
-
         $wallet = new Wallet($this->payload);
-
         $this->request->setPayload($relasePayload);
-
         $this->setServiceList('Release', $wallet);
-
         return $this->dataRequest();
     }
-
     /**
      * @return BuckarooWallet|mixed
      */
     public function deposit()
     {
         $depositPayload = new DepositReservePayload($this->payload);
-
         $wallet = new Wallet($this->payload);
-
         $this->request->setPayload($depositPayload);
-
         $this->setServiceList('Deposit', $wallet);
-
         return $this->postRequest();
     }
-
     /**
      * @return BuckarooWallet|mixed
      */
     public function reserve()
     {
         $depositPayload = new DepositReservePayload($this->payload);
-
         $wallet = new Wallet($this->payload);
-
         $this->request->setPayload($depositPayload);
-
         $this->setServiceList('Reserve', $wallet);
-
         return $this->postRequest();
     }
-
     /**
      * @return BuckarooWallet|mixed
      */
     public function withdrawal()
     {
         $wallet = new Wallet($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('Withdrawal', $wallet);
-
         return $this->postRequest();
     }
-
     /**
      * @return BuckarooWallet|mixed
      */
     public function cancel()
     {
         $wallet = new Wallet($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('Cancel', $wallet);
-
         return $this->postRequest();
     }
-
     /**
      * @param Model|null $model
      * @return TransactionResponse

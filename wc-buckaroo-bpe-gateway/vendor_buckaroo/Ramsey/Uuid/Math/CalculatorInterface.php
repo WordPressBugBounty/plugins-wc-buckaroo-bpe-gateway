@@ -9,15 +9,12 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Math;
 
 use BuckarooDeps\Ramsey\Uuid\Type\Hexadecimal;
 use BuckarooDeps\Ramsey\Uuid\Type\Integer as IntegerObject;
 use BuckarooDeps\Ramsey\Uuid\Type\NumberInterface;
-
 /**
  * A calculator performs arithmetic operations on numbers
  *
@@ -34,7 +31,6 @@ interface CalculatorInterface
      * @return NumberInterface The sum of all the parameters
      */
     public function add(NumberInterface $augend, NumberInterface ...$addends): NumberInterface;
-
     /**
      * Returns the difference of all the provided parameters
      *
@@ -44,7 +40,6 @@ interface CalculatorInterface
      * @return NumberInterface The difference after subtracting all parameters
      */
     public function subtract(NumberInterface $minuend, NumberInterface ...$subtrahends): NumberInterface;
-
     /**
      * Returns the product of all the provided parameters
      *
@@ -54,7 +49,6 @@ interface CalculatorInterface
      * @return NumberInterface The product of multiplying all the provided parameters
      */
     public function multiply(NumberInterface $multiplicand, NumberInterface ...$multipliers): NumberInterface;
-
     /**
      * Returns the quotient of the provided parameters divided left-to-right
      *
@@ -67,13 +61,7 @@ interface CalculatorInterface
      *
      * @return NumberInterface The quotient of dividing the provided parameters left-to-right
      */
-    public function divide(
-        int $roundingMode,
-        int $scale,
-        NumberInterface $dividend,
-        NumberInterface ...$divisors
-    ): NumberInterface;
-
+    public function divide(int $roundingMode, int $scale, NumberInterface $dividend, NumberInterface ...$divisors): NumberInterface;
     /**
      * Converts a value from an arbitrary base to a base-10 integer value
      *
@@ -83,7 +71,6 @@ interface CalculatorInterface
      * @return IntegerObject The base-10 integer value of the converted value
      */
     public function fromBase(string $value, int $base): IntegerObject;
-
     /**
      * Converts a base-10 integer value to an arbitrary base
      *
@@ -93,12 +80,10 @@ interface CalculatorInterface
      * @return string The value represented in the specified base
      */
     public function toBase(IntegerObject $value, int $base): string;
-
     /**
      * Converts an Integer instance to a Hexadecimal instance
      */
     public function toHexadecimal(IntegerObject $value): Hexadecimal;
-
     /**
      * Converts a Hexadecimal instance to an Integer instance
      */

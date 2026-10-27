@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Models;
 
 class ServiceParameter extends Model
@@ -26,7 +26,6 @@ class ServiceParameter extends Model
      * @var array
      */
     protected array $groupData = [];
-
     /**
      * @param array|null $data
      * @return $this|ServiceParameter
@@ -35,17 +34,13 @@ class ServiceParameter extends Model
     {
         foreach ($data ?? [] as $property => $value) {
             if (method_exists($this, $property)) {
-                $this->$property($value);
-
+                $this->{$property}($value);
                 continue;
             }
-
-            $this->$property = $value;
+            $this->{$property} = $value;
         }
-
         return $this;
     }
-
     /**
      * @param string $key
      * @return string|null
@@ -54,7 +49,6 @@ class ServiceParameter extends Model
     {
         return $this->groupData[$key]['groupType'] ?? null;
     }
-
     /**
      * @param string $key
      * @param int|null $keyCount

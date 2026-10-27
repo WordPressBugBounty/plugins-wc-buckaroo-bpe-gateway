@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,14 +15,12 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Handlers\Reply;
 
 use BuckarooDeps\Buckaroo\Config\Config;
-
 class HttpPost implements ReplyStrategy
 {
     /**
@@ -32,7 +31,6 @@ class HttpPost implements ReplyStrategy
      * @var array
      */
     private array $data;
-
     /**
      * @param Config $config
      * @param array $data
@@ -42,7 +40,6 @@ class HttpPost implements ReplyStrategy
         $this->config = $config;
         $this->data = $data;
     }
-
     /**
      * @return bool
      */
@@ -53,34 +50,23 @@ class HttpPost implements ReplyStrategy
         if (count($normalized) !== count($this->data)) {
             return false;
         }
-
         $signature = $normalized['brq_signature'] ?? null;
         if (!is_string($signature) || trim($signature) === '') {
             return false;
         }
-
         // Preserve original key names in the signed string, including mixed-case prefixes.
         $data = array_filter($this->data, function ($key) {
             $key = strtolower((string) $key);
-
-            return $key !== 'brq_signature'
-                && in_array(explode('_', $key)[0], ['brq', 'add', 'cust'], true);
+            return $key !== 'brq_signature' && in_array(explode('_', $key)[0], ['brq', 'add', 'cust'], true);
         }, ARRAY_FILTER_USE_KEY);
-
         uksort($data, static function ($a, $b): int {
             return strcmp(strtolower((string) $a), strtolower((string) $b));
         });
-
         //Combine the array keys with value
         $data = array_map(function ($value, $key) {
             return $key . '=' . html_entity_decode($value);
         }, $data, array_keys($data));
-
         $dataString = implode('', $data) . trim($this->config->secretKey());
-
-        return hash_equals(
-            sha1($dataString),
-            trim($signature)
-        );
+        return hash_equals(sha1($dataString), trim($signature));
     }
 }

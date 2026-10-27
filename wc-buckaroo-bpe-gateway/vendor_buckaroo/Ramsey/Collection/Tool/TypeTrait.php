@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Collection\Tool;
 
 use function is_array;
@@ -24,7 +22,6 @@ use function is_object;
 use function is_resource;
 use function is_scalar;
 use function is_string;
-
 /**
  * Provides functionality to check values for specific types.
  */

@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,15 +15,13 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Models\Adapters;
 
 use BuckarooDeps\Buckaroo\Models\Model;
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
-
 abstract class ServiceParametersKeysAdapter extends ServiceParameter
 {
     /**
@@ -37,7 +36,6 @@ abstract class ServiceParametersKeysAdapter extends ServiceParameter
      * @var array
      */
     protected array $keys = [];
-
     /**
      * @param Model $model
      */
@@ -45,7 +43,6 @@ abstract class ServiceParametersKeysAdapter extends ServiceParameter
     {
         $this->model = $model;
     }
-
     /**
      * @param $property
      * @return null
@@ -53,21 +50,18 @@ abstract class ServiceParametersKeysAdapter extends ServiceParameter
     public function __get($property)
     {
         if (property_exists($this->model, $property)) {
-            return $this->model->$property;
+            return $this->model->{$property};
         }
-
         return null;
     }
-
     /**
      * @param $propertyName
      * @return string
      */
     public function serviceParameterKeyOf($propertyName): string
     {
-        return (isset($this->keys[$propertyName]))? $this->keys[$propertyName] : ucfirst($propertyName);
+        return isset($this->keys[$propertyName]) ? $this->keys[$propertyName] : ucfirst($propertyName);
     }
-
     /**
      * @return array
      */
@@ -75,7 +69,6 @@ abstract class ServiceParametersKeysAdapter extends ServiceParameter
     {
         return $this->model->toArray();
     }
-
     /**
      * @return array
      */

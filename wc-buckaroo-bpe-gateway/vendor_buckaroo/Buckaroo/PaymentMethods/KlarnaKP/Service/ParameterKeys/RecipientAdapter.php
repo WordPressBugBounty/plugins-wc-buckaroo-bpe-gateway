@@ -1,4 +1,5 @@
 <?php
+
 /*
  *
  *  * NOTICE OF LICENSE
@@ -15,24 +16,21 @@
  *  * versions in the future. If you wish to customize this module for your
  *  * needs please contact support@buckaroo.nl for more information.
  *  *
- *  * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ *  * @copyright Copyright (c) Buckaroo B.V.
  *  * @license   https://tldrlegal.com/license/mit-license
  *
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\KlarnaKP\Service\ParameterKeys;
 
 use BuckarooDeps\Buckaroo\Models\Adapters\ServiceParametersKeysAdapter;
 use BuckarooDeps\Buckaroo\Models\Interfaces\Recipient as RecipientInterface;
 use BuckarooDeps\Buckaroo\Models\Model;
-
 class RecipientAdapter extends ServiceParametersKeysAdapter implements RecipientInterface
 {
     /**
      * @var string
      */
     private string $type;
-
     /**
      * @param Model $model
      * @param string $type
@@ -40,18 +38,15 @@ class RecipientAdapter extends ServiceParametersKeysAdapter implements Recipient
     public function __construct(Model $model, string $type)
     {
         $this->type = $type;
-
         parent::__construct($model);
     }
-
     /**
      * @param $propertyName
      * @return string
      */
     public function serviceParameterKeyOf($propertyName): string
     {
-        $propertyName = (isset($this->keys[$propertyName]))? $this->keys[$propertyName] : ucfirst($propertyName);
-
+        $propertyName = isset($this->keys[$propertyName]) ? $this->keys[$propertyName] : ucfirst($propertyName);
         return $this->type . $propertyName;
     }
 }

@@ -9,14 +9,11 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Builder;
 
 use BuckarooDeps\Ramsey\Uuid\Codec\CodecInterface;
 use BuckarooDeps\Ramsey\Uuid\UuidInterface;
-
 /**
  * A UUID builder builds instances of UuidInterface
  *

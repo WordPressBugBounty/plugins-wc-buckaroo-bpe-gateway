@@ -1,19 +1,18 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Handler;
 
 use BuckarooDeps\Monolog\Logger;
 use BuckarooDeps\Psr\Log\LogLevel;
-
 /**
  * Blackhole
  *
@@ -31,7 +30,6 @@ class NullHandler extends Handler
      * @var int
      */
     private $level;
-
     /**
      * @param string|int $level The minimum logging level at which this handler will be triggered
      *
@@ -41,7 +39,6 @@ class NullHandler extends Handler
     {
         $this->level = Logger::toMonologLevel($level);
     }
-
     /**
      * {@inheritDoc}
      */
@@ -49,7 +46,6 @@ class NullHandler extends Handler
     {
         return $record['level'] >= $this->level;
     }
-
     /**
      * {@inheritDoc}
      */

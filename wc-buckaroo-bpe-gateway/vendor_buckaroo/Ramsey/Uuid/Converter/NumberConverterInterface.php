@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Converter;
 
 /**
@@ -38,7 +36,6 @@ interface NumberConverterInterface
      * @psalm-pure
      */
     public function fromHex(string $hex): string;
-
     /**
      * Converts a string integer representation into a hexadecimal string
      * representation of the number

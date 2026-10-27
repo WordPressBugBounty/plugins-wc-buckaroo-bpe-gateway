@@ -9,15 +9,12 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Provider\Time;
 
 use BuckarooDeps\Ramsey\Uuid\Provider\TimeProviderInterface;
 use BuckarooDeps\Ramsey\Uuid\Type\Integer as IntegerObject;
 use BuckarooDeps\Ramsey\Uuid\Type\Time;
-
 /**
  * FixedTimeProvider uses an known time to provide the time
  *
@@ -30,12 +27,10 @@ class FixedTimeProvider implements TimeProviderInterface
      * @var Time
      */
     private $fixedTime;
-
     public function __construct(Time $time)
     {
         $this->fixedTime = $time;
     }
-
     /**
      * Sets the `usec` component of the time
      *
@@ -45,7 +40,6 @@ class FixedTimeProvider implements TimeProviderInterface
     {
         $this->fixedTime = new Time($this->fixedTime->getSeconds(), $value);
     }
-
     /**
      * Sets the `sec` component of the time
      *
@@ -55,7 +49,6 @@ class FixedTimeProvider implements TimeProviderInterface
     {
         $this->fixedTime = new Time($value, $this->fixedTime->getMicroseconds());
     }
-
     public function getTime(): Time
     {
         return $this->fixedTime;

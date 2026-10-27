@@ -9,13 +9,10 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Builder;
 
 use BuckarooDeps\Ramsey\Uuid\Rfc4122\UuidBuilder as Rfc4122UuidBuilder;
-
 /**
  * @deprecated Transition to {@see Rfc4122UuidBuilder}.
  *

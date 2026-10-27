@@ -9,14 +9,11 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Converter\Number;
 
 use BuckarooDeps\Ramsey\Uuid\Converter\NumberConverterInterface;
 use BuckarooDeps\Ramsey\Uuid\Math\BrickMathCalculator;
-
 /**
  * Previously used to integrate moontoast/math as a bignum arithmetic library,
  * BigNumberConverter is deprecated in favor of GenericNumberConverter
@@ -31,12 +28,10 @@ class BigNumberConverter implements NumberConverterInterface
      * @var NumberConverterInterface
      */
     private $converter;
-
     public function __construct()
     {
         $this->converter = new GenericNumberConverter(new BrickMathCalculator());
     }
-
     /**
      * @inheritDoc
      * @psalm-pure
@@ -45,7 +40,6 @@ class BigNumberConverter implements NumberConverterInterface
     {
         return $this->converter->fromHex($hex);
     }
-
     /**
      * @inheritDoc
      * @psalm-pure

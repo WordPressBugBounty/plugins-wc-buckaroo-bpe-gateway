@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept;
 
 use BuckarooDeps\Buckaroo\Models\Model;
@@ -25,14 +25,12 @@ use BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Models\Refund;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class AfterpayDigiAccept extends PayablePaymentMethod
 {
     /**
      * @var string
      */
     protected string $paymentName = 'afterpaydigiaccept';
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -41,40 +39,28 @@ class AfterpayDigiAccept extends PayablePaymentMethod
     {
         return parent::pay($model ?? new Pay($this->payload));
     }
-
     public function refund(?Model $model = null)
     {
         return parent::refund($model ?? new Refund($this->payload));
     }
-
     public function authorize(?Model $model = null): TransactionResponse
     {
         $pay = new Pay($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('Authorize', $pay);
-
         return $this->postRequest();
     }
-
     public function capture(?Model $model = null): TransactionResponse
     {
         $pay = new Pay($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('Capture', $pay);
-
         return $this->postRequest();
     }
-
     public function cancelAuthorize(?Model $model = null): TransactionResponse
     {
         $this->setRefundPayload();
-
         $this->setServiceList('CancelAuthorize');
-
         return $this->postRequest();
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,29 +15,24 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Marketplaces\Models;
 
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Traits\CountableGroupKey;
-
 class ServiceList extends ServiceParameter
 {
     use CountableGroupKey;
-
     /**
      * @var array|string[]
      */
     private array $countableProperties = ['sellers'];
-
     /**
      * @var string
      */
     protected string $daysUntilTransfer;
-
     /**
      * @var Marketplace
      */
@@ -45,19 +41,10 @@ class ServiceList extends ServiceParameter
      * @var array
      */
     protected array $sellers = [];
-
     /**
      * @var array|\string[][]
      */
-    protected array $groupData = [
-        'marketplace' => [
-            'groupType' => 'Marketplace',
-        ],
-        'sellers' => [
-            'groupType' => 'Seller',
-        ],
-    ];
-
+    protected array $groupData = ['marketplace' => ['groupType' => 'Marketplace'], 'sellers' => ['groupType' => 'Seller']];
     /**
      * @param $marketplace
      * @return Marketplace
@@ -67,10 +54,8 @@ class ServiceList extends ServiceParameter
         if (is_array($marketplace)) {
             $this->marketplace = new Marketplace($marketplace);
         }
-
         return $this->marketplace;
     }
-
     /**
      * @param $sellers
      * @return array
@@ -82,7 +67,6 @@ class ServiceList extends ServiceParameter
                 $this->sellers[] = new Seller($seller);
             }
         }
-
         return $this->sellers;
     }
 }

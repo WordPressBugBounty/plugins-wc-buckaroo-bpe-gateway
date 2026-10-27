@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,16 +15,14 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Models;
 
 use BuckarooDeps\Buckaroo\Services\ServiceListParameters\DefaultParameters;
 use BuckarooDeps\Buckaroo\Services\ServiceListParameters\ModelParameters;
 use BuckarooDeps\Buckaroo\Services\ServiceListParameters\ServiceListParameter;
-
 class ServiceList extends Model
 {
     /**
@@ -46,7 +45,6 @@ class ServiceList extends Model
      * @var ServiceListParameter|DefaultParameters
      */
     private ServiceListParameter $parameterService;
-
     /**
      * @param string $name
      * @param int $version
@@ -58,17 +56,13 @@ class ServiceList extends Model
         $this->name = $name;
         $this->version = $version;
         $this->action = $action;
-
         $this->parameterService = new DefaultParameters($this);
-
         if ($model) {
             $this->decorateParameters($model);
             $this->parameterService->data();
         }
-
         parent::__construct();
     }
-
     /**
      * @return array
      */
@@ -76,7 +70,6 @@ class ServiceList extends Model
     {
         return $this->parameters;
     }
-
     /**
      * @param $value
      * @param $key
@@ -89,21 +82,15 @@ class ServiceList extends Model
             foreach ($value as $singleValue) {
                 $this->appendParameter($singleValue, $key);
             }
-
             return $this;
         }
-
         if ($key) {
             $this->parameters[$key] = $value;
-
             return $this;
         }
-
         $this->parameters[] = $value;
-
         return $this;
     }
-
     /**
      * @param Model $model
      * @param string|null $groupType
@@ -113,12 +100,9 @@ class ServiceList extends Model
     protected function decorateParameters(Model $model, ?string $groupType = null, ?int $groupKey = null)
     {
         $this->parameterService = new ModelParameters($this->parameterService, $model, $groupType, $groupKey);
-
         $this->iterateThroughObject($model, $model->getObjectVars());
-
         return $this;
     }
-
     /**
      * @param Model $model
      * @param array $array
@@ -129,20 +113,13 @@ class ServiceList extends Model
     {
         foreach ($array as $key => $value) {
             if ($model instanceof ServiceParameter && $value instanceof Model) {
-                $this->decorateParameters(
-                    $value,
-                    $model->getGroupType($keyName ?? $key),
-                    $model->getGroupKey($keyName ?? $key, is_int($key)? $key : null)
-                );
-
+                $this->decorateParameters($value, $model->getGroupType($keyName ?? $key), $model->getGroupKey($keyName ?? $key, is_int($key) ? $key : null));
                 continue;
             }
-
             if (is_array($value) && count($value)) {
                 $this->iterateThroughObject($model, $value, $key);
             }
         }
-
         return $this;
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,17 +15,14 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\Transaction\Request\HttpClient;
 
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
 use BuckarooDeps\Buckaroo\Handlers\Logging\Subject;
-
 abstract class HttpClientAbstract implements HttpClientInterface
 {
     /**
@@ -35,12 +33,10 @@ abstract class HttpClientAbstract implements HttpClientInterface
      *
      */
     protected const CONNECT_TIMEOUT = 5;
-
     /**
      * @var Subject
      */
     protected Subject $logger;
-
     /**
      * @param Subject $logger
      */
@@ -48,7 +44,6 @@ abstract class HttpClientAbstract implements HttpClientInterface
     {
         $this->logger = $logger;
     }
-
     /**
      * @param string $url
      * @param array $headers
@@ -57,7 +52,6 @@ abstract class HttpClientAbstract implements HttpClientInterface
      * @return mixed
      */
     abstract public function call(string $url, array $headers, string $method, ?string $data = null);
-
     /**
      * @param $result
      * @return array
@@ -66,20 +60,11 @@ abstract class HttpClientAbstract implements HttpClientInterface
     protected function getDecodedResult($response, $result): array
     {
         $decoded_result = json_decode($result, true);
-
         if (is_array($decoded_result)) {
             return $decoded_result;
         }
-
-        throw new BuckarooException(
-            $this->logger,
-            'Status code: ' .
-            $response->getStatusCode() .
-            ' Message: ' .
-            $result
-        );
+        throw new BuckarooException($this->logger, 'Status code: ' . $response->getStatusCode() . ' Message: ' . $result);
     }
-
     /**
      * @param array $headers
      * @return array
@@ -87,13 +72,11 @@ abstract class HttpClientAbstract implements HttpClientInterface
     protected function convertHeadersFormat(array $headers): array
     {
         $resultHeaders = [];
-
         foreach ($headers as $header) {
             $headerName = substr($header, 0, strpos($header, ':'));
             $headerValue = substr($header, strpos($header, ':') + 2);
             $resultHeaders[$headerName] = $headerValue;
         }
-
         return $resultHeaders;
     }
 }

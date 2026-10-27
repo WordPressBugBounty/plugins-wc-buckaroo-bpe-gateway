@@ -1,44 +1,37 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog;
 
 final class Utils
 {
     const DEFAULT_JSON_FLAGS = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR;
-
     public static function getClass(object $object): string
     {
         $class = \get_class($object);
-
-        if (false === ($pos = \strpos($class, "@anonymous\0"))) {
+        if (false === $pos = \strpos($class, "@anonymous\x00")) {
             return $class;
         }
-
-        if (false === ($parent = \get_parent_class($class))) {
+        if (false === $parent = \get_parent_class($class)) {
             return \substr($class, 0, $pos + 10);
         }
-
         return $parent . '@anonymous';
     }
-
     public static function substr(string $string, int $start, ?int $length = null): string
     {
         if (extension_loaded('mbstring')) {
             return mb_strcut($string, $start, $length);
         }
-
-        return substr($string, $start, (null === $length) ? strlen($string) : $length);
+        return substr($string, $start, null === $length ? strlen($string) : $length);
     }
-
     /**
      * Makes sure if a relative path is passed in it is turned into an absolute path
      *
@@ -51,22 +44,17 @@ final class Utils
             $streamUrl = substr($streamUrl, 7);
             $prefix = 'file://';
         }
-
         // other type of stream, not supported
         if (false !== strpos($streamUrl, '://')) {
             return $streamUrl;
         }
-
         // already absolute
         if (substr($streamUrl, 0, 1) === '/' || substr($streamUrl, 1, 1) === ':' || substr($streamUrl, 0, 2) === '\\\\') {
-            return $prefix.$streamUrl;
+            return $prefix . $streamUrl;
         }
-
         $streamUrl = getcwd() . '/' . $streamUrl;
-
-        return $prefix.$streamUrl;
+        return $prefix . $streamUrl;
     }
-
     /**
      * Return the JSON representation of a value
      *
@@ -81,24 +69,19 @@ final class Utils
         if (null === $encodeFlags) {
             $encodeFlags = self::DEFAULT_JSON_FLAGS;
         }
-
         if ($ignoreErrors) {
             $json = @json_encode($data, $encodeFlags);
             if (false === $json) {
                 return 'null';
             }
-
             return $json;
         }
-
         $json = json_encode($data, $encodeFlags);
         if (false === $json) {
             $json = self::handleJsonError(json_last_error(), $data);
         }
-
         return $json;
     }
-
     /**
      * Handle a json_encode failure.
      *
@@ -118,28 +101,22 @@ final class Utils
         if ($code !== JSON_ERROR_UTF8) {
             self::throwEncodeError($code, $data);
         }
-
         if (is_string($data)) {
             self::detectAndCleanUtf8($data);
         } elseif (is_array($data)) {
-            array_walk_recursive($data, array('BuckarooDeps\Monolog\Utils', 'detectAndCleanUtf8'));
+            array_walk_recursive($data, array('Monolog\Utils', 'detectAndCleanUtf8'));
         } else {
             self::throwEncodeError($code, $data);
         }
-
         if (null === $encodeFlags) {
             $encodeFlags = self::DEFAULT_JSON_FLAGS;
         }
-
         $json = json_encode($data, $encodeFlags);
-
         if ($json === false) {
             self::throwEncodeError(json_last_error(), $data);
         }
-
         return $json;
     }
-
     /**
      * @internal
      */
@@ -148,17 +125,13 @@ final class Utils
         if (PHP_VERSION_ID >= 80000) {
             return preg_last_error_msg();
         }
-
-        $constants = (get_defined_constants(true))['pcre'];
+        $constants = get_defined_constants(true)['pcre'];
         $constants = array_filter($constants, function ($key) {
             return substr($key, -6) == '_ERROR';
         }, ARRAY_FILTER_USE_KEY);
-
         $constants = array_flip($constants);
-
         return $constants[$code] ?? 'UNDEFINED_ERROR';
     }
-
     /**
      * Throws an exception according to a given code with a customized message
      *
@@ -186,10 +159,8 @@ final class Utils
             default:
                 $msg = 'Unknown error';
         }
-
-        throw new \RuntimeException('JSON encoding failed: '.$msg.'. Encoding: '.var_export($data, true));
+        throw new \RuntimeException('JSON encoding failed: ' . $msg . '. Encoding: ' . var_export($data, true));
     }
-
     /**
      * Detect invalid UTF-8 string characters and convert to valid UTF-8.
      *
@@ -208,25 +179,16 @@ final class Utils
     private static function detectAndCleanUtf8(&$data): void
     {
         if (is_string($data) && !preg_match('//u', $data)) {
-            $data = preg_replace_callback(
-                '/[\x80-\xFF]+/',
-                function ($m) {
-                    return function_exists('mb_convert_encoding') ? mb_convert_encoding($m[0], 'UTF-8', 'ISO-8859-1') : utf8_encode($m[0]);
-                },
-                $data
-            );
+            $data = preg_replace_callback('/[\x80-\xFF]+/', function ($m) {
+                return function_exists('mb_convert_encoding') ? mb_convert_encoding($m[0], 'UTF-8', 'ISO-8859-1') : utf8_encode($m[0]);
+            }, $data);
             if (!is_string($data)) {
                 $pcreErrorCode = preg_last_error();
                 throw new \RuntimeException('Failed to preg_replace_callback: ' . $pcreErrorCode . ' / ' . self::pcreLastErrorMessage($pcreErrorCode));
             }
-            $data = str_replace(
-                ['¤', '¦', '¨', '´', '¸', '¼', '½', '¾'],
-                ['€', 'Š', 'š', 'Ž', 'ž', 'Œ', 'œ', 'Ÿ'],
-                $data
-            );
+            $data = str_replace(['¤', '¦', '¨', '´', '¸', '¼', '½', '¾'], ['€', 'Š', 'š', 'Ž', 'ž', 'Œ', 'œ', 'Ÿ'], $data);
         }
     }
-
     /**
      * Converts a string with a valid 'memory_limit' format, to bytes.
      *
@@ -238,16 +200,13 @@ final class Utils
         if (!is_string($val)) {
             return false;
         }
-
         // support -1
         if ((int) $val < 0) {
             return (int) $val;
         }
-
         if (!preg_match('/^\s*(?<val>\d+)(?:\.\d+)?\s*(?<unit>[gmk]?)\s*$/i', $val, $match)) {
             return false;
         }
-
         $val = (int) $match['val'];
         switch (strtolower($match['unit'])) {
             case 'g':
@@ -257,10 +216,8 @@ final class Utils
             case 'k':
                 $val *= 1024;
         }
-
         return $val;
     }
-
     /**
      * @param array<mixed> $record
      */
@@ -278,7 +235,6 @@ final class Utils
         } catch (\Throwable $e) {
             // noop
         }
-
         return "\nThe exception occurred while attempting to log: " . $record['message'] . $context . $extra;
     }
 }

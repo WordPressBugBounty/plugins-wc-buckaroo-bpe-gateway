@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Afterpay;
 
 use BuckarooDeps\Buckaroo\Models\Model;
@@ -25,7 +25,6 @@ use BuckarooDeps\Buckaroo\PaymentMethods\Afterpay\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\Afterpay\Models\Refund;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class Afterpay extends PayablePaymentMethod
 {
     /**
@@ -36,7 +35,6 @@ class Afterpay extends PayablePaymentMethod
      * @var int
      */
     protected int $serviceVersion = 1;
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -45,47 +43,35 @@ class Afterpay extends PayablePaymentMethod
     {
         return parent::pay($model ?? new Pay($this->payload));
     }
-
     /**
      * @return TransactionResponse
      */
     public function authorize(): TransactionResponse
     {
         $pay = new Pay($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('Authorize', $pay);
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function cancelAuthorize(): TransactionResponse
     {
         $this->setRefundPayload();
-
         $this->setServiceList('CancelAuthorize');
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function capture(): TransactionResponse
     {
         $pay = new Pay($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('Capture', $pay);
-
         return $this->postRequest();
     }
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -94,7 +80,6 @@ class Afterpay extends PayablePaymentMethod
     {
         return parent::refund($model ?? new Refund($this->payload));
     }
-    
     /**
      * @param Model|null $model
      * @return TransactionResponse

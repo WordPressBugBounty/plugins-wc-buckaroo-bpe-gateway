@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Collection;
 
 /**
@@ -82,7 +80,6 @@ class Collection extends AbstractCollection
      * property is set private.
      */
     private string $collectionType;
-
     /**
      * Constructs a collection object of the specified type, optionally with the
      * specified data.
@@ -96,7 +93,6 @@ class Collection extends AbstractCollection
         $this->collectionType = $collectionType;
         parent::__construct($data);
     }
-
     public function getType(): string
     {
         return $this->collectionType;

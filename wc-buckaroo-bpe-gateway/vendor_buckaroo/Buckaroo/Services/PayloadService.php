@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,21 +15,18 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Services;
 
 use BuckarooDeps\Buckaroo\Resources\Arrayable;
-
 class PayloadService implements Arrayable
 {
     /**
      * @var array
      */
     private array $payload;
-
     /**
      * @param $payload
      * @throws \Exception
@@ -37,7 +35,6 @@ class PayloadService implements Arrayable
     {
         $this->setPayload($payload);
     }
-
     /**
      * @param $payload
      * @return $this
@@ -47,21 +44,16 @@ class PayloadService implements Arrayable
     {
         if (is_array($payload)) {
             $this->payload = $payload;
-
             return $this;
         }
-
         if (is_string($payload)) {
             $this->payload = json_decode($payload, true);
         }
-
         if ($this->payload == null) {
             throw new \Exception("Invalid or empty payload. Array or json format required.");
         }
-
         return $this;
     }
-
     /**
      * @return array
      */

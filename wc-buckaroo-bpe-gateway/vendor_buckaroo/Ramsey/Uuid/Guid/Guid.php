@@ -9,16 +9,13 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Guid;
 
 use BuckarooDeps\Ramsey\Uuid\Codec\CodecInterface;
 use BuckarooDeps\Ramsey\Uuid\Converter\NumberConverterInterface;
 use BuckarooDeps\Ramsey\Uuid\Converter\TimeConverterInterface;
 use BuckarooDeps\Ramsey\Uuid\Uuid;
-
 /**
  * Guid represents a UUID with "native" (little-endian) byte order
  *
@@ -50,12 +47,8 @@ use BuckarooDeps\Ramsey\Uuid\Uuid;
  */
 final class Guid extends Uuid
 {
-    public function __construct(
-        Fields $fields,
-        NumberConverterInterface $numberConverter,
-        CodecInterface $codec,
-        TimeConverterInterface $timeConverter
-    ) {
+    public function __construct(Fields $fields, NumberConverterInterface $numberConverter, CodecInterface $codec, TimeConverterInterface $timeConverter)
+    {
         parent::__construct($fields, $numberConverter, $codec, $timeConverter);
     }
 }

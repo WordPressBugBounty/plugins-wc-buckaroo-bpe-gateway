@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,15 +15,13 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Handlers\Reply;
 
 use BuckarooDeps\Buckaroo\Config\Config;
 use BuckarooDeps\Buckaroo\Handlers\HMAC\Validator;
-
 class Json implements ReplyStrategy
 {
     /**
@@ -45,7 +44,6 @@ class Json implements ReplyStrategy
      * @var string|mixed
      */
     private string $method;
-
     /**
      * @param Config $config
      * @param array $data
@@ -61,14 +59,12 @@ class Json implements ReplyStrategy
         $this->uri = $uri;
         $this->method = $method;
     }
-
     /**
      * @return bool
      */
     public function validate(): bool
     {
         $validator = new Validator($this->config);
-
         return $validator->validate($this->auth_header, $this->uri, $this->method, $this->data);
     }
 }

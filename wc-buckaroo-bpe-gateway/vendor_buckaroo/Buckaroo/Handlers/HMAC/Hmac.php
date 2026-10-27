@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Handlers\HMAC;
 
 abstract class Hmac
@@ -30,13 +30,10 @@ abstract class Hmac
     {
         if ($uri) {
             $uri = preg_replace("#^[^:/.]*[:/]+#i", "", $uri);
-
             $this->uri = strtolower(urlencode($uri));
         }
-
         return $this->uri;
     }
-
     /**
      * @param $data
      * @return string
@@ -44,24 +41,15 @@ abstract class Hmac
     public function base64Data($data = null)
     {
         $this->base64Data = '';
-
         if ($data) {
             if (is_array($data)) {
-                $data = mb_convert_encoding(
-                    json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION),
-                    'UTF-8',
-                    'auto'
-                );
+                $data = mb_convert_encoding(json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION), 'UTF-8', 'auto');
             }
-
             $md5 = md5($data, true);
-
             $this->base64Data = base64_encode($md5);
         }
-
         return $this->base64Data;
     }
-
     /**
      * @param $nonce
      * @return mixed
@@ -71,10 +59,8 @@ abstract class Hmac
         if ($nonce) {
             $this->nonce = $nonce;
         }
-
         return $this->nonce;
     }
-
     /**
      * @param $time
      * @return mixed
@@ -84,7 +70,6 @@ abstract class Hmac
         if ($time) {
             $this->time = $time;
         }
-
         return $this->time;
     }
 }

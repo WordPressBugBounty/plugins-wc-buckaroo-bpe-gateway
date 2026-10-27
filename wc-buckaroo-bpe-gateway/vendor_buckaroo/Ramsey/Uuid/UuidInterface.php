@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid;
 
 use JsonSerializable;
@@ -19,17 +17,13 @@ use BuckarooDeps\Ramsey\Uuid\Fields\FieldsInterface;
 use BuckarooDeps\Ramsey\Uuid\Type\Hexadecimal;
 use BuckarooDeps\Ramsey\Uuid\Type\Integer as IntegerObject;
 use Serializable;
-
 /**
  * A UUID is a universally unique identifier adhering to an agreed-upon
  * representation format and standard for generation
  *
  * @psalm-immutable
  */
-interface UuidInterface extends
-    DeprecatedUuidInterface,
-    JsonSerializable,
-    Serializable
+interface UuidInterface extends DeprecatedUuidInterface, JsonSerializable, Serializable
 {
     /**
      * Returns -1, 0, or 1 if the UUID is less than, equal to, or greater than
@@ -47,7 +41,6 @@ interface UuidInterface extends
      * @return int -1, 0, or 1 if the UUID is less than, equal to, or greater than $other
      */
     public function compareTo(UuidInterface $other): int;
-
     /**
      * Returns true if the UUID is equal to the provided object
      *
@@ -60,36 +53,30 @@ interface UuidInterface extends
      * @return bool True if the other object is equal to this UUID
      */
     public function equals(?object $other): bool;
-
     /**
      * Returns the binary string representation of the UUID
      *
      * @psalm-return non-empty-string
      */
     public function getBytes(): string;
-
     /**
      * Returns the fields that comprise this UUID
      */
     public function getFields(): FieldsInterface;
-
     /**
      * Returns the hexadecimal representation of the UUID
      */
     public function getHex(): Hexadecimal;
-
     /**
      * Returns the integer representation of the UUID
      */
     public function getInteger(): IntegerObject;
-
     /**
      * Returns the string standard representation of the UUID
      *
      * @psalm-return non-empty-string
      */
     public function toString(): string;
-
     /**
      * Casts the UUID to the string standard representation
      *

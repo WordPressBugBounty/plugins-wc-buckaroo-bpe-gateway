@@ -3,7 +3,6 @@
 namespace BuckarooDeps\Psr\Http\Client;
 
 use BuckarooDeps\Psr\Http\Message\RequestInterface;
-
 /**
  * Exception for when a request failed.
  *

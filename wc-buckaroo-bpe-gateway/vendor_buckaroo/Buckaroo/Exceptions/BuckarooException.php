@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,16 +15,14 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Exceptions;
 
 use BuckarooDeps\Buckaroo\Handlers\Logging\Subject;
 use Exception;
 use Throwable;
-
 class BuckarooException extends Exception
 {
     /**
@@ -32,18 +31,13 @@ class BuckarooException extends Exception
      * @param int $code
      * @param Throwable|null $previous
      */
-
     protected ?Subject $logger;
-
     public function __construct(?Subject $logger, string $message = "", int $code = 0, ?Throwable $previous = null)
     {
         $message = $this->message($message);
-
         $this->log($logger, $message);
-
         parent::__construct($message, $code, $previous);
     }
-
     /**
      * @param $logger
      * @param $message
@@ -55,16 +49,14 @@ class BuckarooException extends Exception
             $this->logger = $logger;
             $this->logger->error($message);
         }
-
         return $this;
     }
-
     /**
      * @param string $message
      * @return string
      */
     protected function message(string $message): string
     {
-        return 'BuckarooDeps\Buckaroo SDKExeption: ' . $message;
+        return 'Buckaroo SDKExeption: ' . $message;
     }
 }

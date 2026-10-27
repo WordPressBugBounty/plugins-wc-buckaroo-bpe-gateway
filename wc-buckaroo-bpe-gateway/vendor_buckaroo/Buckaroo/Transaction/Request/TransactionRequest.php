@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,16 +15,14 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Transaction\Request;
 
 use BuckarooDeps\Buckaroo\Models\Model;
 use BuckarooDeps\Buckaroo\Models\Services;
 use BuckarooDeps\Buckaroo\Resources\Arrayable;
-
 class TransactionRequest extends Request
 {
     /**
@@ -33,7 +32,6 @@ class TransactionRequest extends Request
     {
         $this->data['ClientUserAgent'] = $_SERVER['HTTP_USER_AGENT'] ?? '';
     }
-
     /**
      * @param Model $model
      * @return $this
@@ -43,10 +41,8 @@ class TransactionRequest extends Request
         foreach ($model->toArray() as $key => $value) {
             $this->data[$model->serviceParameterKeyOf($key)] = $value;
         }
-
         return $this;
     }
-
     /**
      * @param $key
      * @param $value
@@ -55,10 +51,8 @@ class TransactionRequest extends Request
     public function setData($key, $value)
     {
         $this->data[$key] = $value;
-
         return $this;
     }
-
     /**
      * @return array
      */
@@ -66,17 +60,14 @@ class TransactionRequest extends Request
     {
         return $this->data;
     }
-
     /**
      * @return Services
      */
-    public function getServices() : Services
+    public function getServices(): Services
     {
-        $this->data['Services'] = $this->data['Services'] ?? new Services;
-
+        $this->data['Services'] = $this->data['Services'] ?? new Services();
         return $this->data['Services'];
     }
-
     /**
      * @return array
      */
@@ -87,7 +78,6 @@ class TransactionRequest extends Request
                 $this->data[$key] = $value->toArray();
             }
         }
-
         return $this->data;
     }
 }

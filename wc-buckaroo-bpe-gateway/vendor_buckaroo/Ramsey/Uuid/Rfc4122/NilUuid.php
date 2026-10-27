@@ -9,13 +9,10 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Rfc4122;
 
 use BuckarooDeps\Ramsey\Uuid\Uuid;
-
 /**
  * The nil UUID is special form of UUID that is specified to have all 128 bits
  * set to zero

@@ -4,7 +4,6 @@ namespace BuckarooDeps\Buckaroo\PaymentMethods;
 
 use BuckarooDeps\Buckaroo\Transaction\Client;
 use BuckarooDeps\Buckaroo\Transaction\Request\BatchRequest;
-
 /**
  *
  */
@@ -18,7 +17,6 @@ class BatchTransactions
      * @var BatchRequest
      */
     protected BatchRequest $batch_transactions;
-
     /**
      * @param Client $client
      * @param array $transactions
@@ -26,10 +24,8 @@ class BatchTransactions
     public function __construct(Client $client, array $transactions)
     {
         $this->client = $client;
-
         $this->batch_transactions = new BatchRequest($transactions);
     }
-
     /**
      * @return mixed
      * @throws \BuckarooDeps\Buckaroo\Exceptions\BuckarooException

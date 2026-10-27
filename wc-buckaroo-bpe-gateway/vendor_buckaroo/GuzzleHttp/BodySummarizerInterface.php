@@ -3,7 +3,6 @@
 namespace BuckarooDeps\GuzzleHttp;
 
 use BuckarooDeps\Psr\Http\Message\MessageInterface;
-
 interface BodySummarizerInterface
 {
     /**

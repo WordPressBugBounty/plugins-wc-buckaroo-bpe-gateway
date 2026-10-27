@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,17 +15,15 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Models\Payload;
 
 use BuckarooDeps\Buckaroo\Models\AdditionalParameters;
 use BuckarooDeps\Buckaroo\Models\ClientIP;
 use BuckarooDeps\Buckaroo\Models\CustomParameters;
 use BuckarooDeps\Buckaroo\Models\Model;
-
 /**
  *
  */
@@ -78,17 +77,14 @@ class Payload extends Model
      * @var string
      */
     protected string $originalTransactionReference;
-
     /**
      * @var string
      */
     protected string $websiteKey;
-
     /**
      * @var string
      */
     protected string $culture;
-
     /**
      * @var bool
      */
@@ -105,42 +101,32 @@ class Payload extends Model
      * @var string
      */
     protected string $servicesExcludedForClient;
-
     /**
      * @var AdditionalParameters
      */
     protected AdditionalParameters $additionalParameters;
-
     /**
      * @var CustomParameters
      */
     protected CustomParameters $customParameters;
-
     /**
      * @param array|null $data
      * @return Payload
      */
-
     public function setProperties(?array $data)
     {
         if (isset($data['customParameters'])) {
             $this->customParameters = new CustomParameters($data['customParameters']);
-
             unset($data['customParameters']);
         }
-
         if (isset($data['additionalParameters'])) {
             $this->additionalParameters = new AdditionalParameters($data['additionalParameters']);
-
             unset($data['additionalParameters']);
         }
-
         if (isset($data['clientIP'])) {
             $this->clientIP = new ClientIP($data['clientIP']['address'] ?? null, $data['clientIP']['type'] ?? null);
-
             unset($data['clientIP']);
         }
-
         return parent::setProperties($data);
     }
 }

@@ -10,7 +10,6 @@ use BuckarooDeps\GuzzleHttp\Client;
 use BuckarooDeps\GuzzleHttp\ClientInterface;
 use BuckarooDeps\GuzzleHttp\Exception\GuzzleException;
 use BuckarooDeps\GuzzleHttp\Exception\RequestException;
-
 class GuzzleHttpClientV5 extends HttpClientAbstract
 {
     /**
@@ -18,7 +17,6 @@ class GuzzleHttpClientV5 extends HttpClientAbstract
      */
     protected Subject $logger;
     protected ClientInterface $httpClient;
-
     /**
      * @param Config $config
      */
@@ -27,13 +25,8 @@ class GuzzleHttpClientV5 extends HttpClientAbstract
         $logger = $config->getLogger();
         parent::__construct($logger);
         $this->logger = $logger;
-
-        $this->httpClient = new Client([
-            'timeout' => (int)($config->getTimeout() ?? self::TIMEOUT),
-            'connect_timeout' => (int)($config->getConnectTimeout() ?? self::CONNECT_TIMEOUT),
-        ]);
+        $this->httpClient = new Client(['timeout' => (int) ($config->getTimeout() ?? self::TIMEOUT), 'connect_timeout' => (int) ($config->getConnectTimeout() ?? self::CONNECT_TIMEOUT)]);
     }
-
     /**
      * @param string $url
      * @param array $headers
@@ -43,32 +36,19 @@ class GuzzleHttpClientV5 extends HttpClientAbstract
      * @throws TransferException
      * @throws BuckarooException|GuzzleException
      */
-
     public function call(string $url, array $headers, string $method, ?string $data = null)
     {
         $headers = $this->convertHeadersFormat($headers);
-
-        $request = $this->httpClient->createRequest($method, $url, [
-            'headers' => $headers,
-            'body' => $data,
-        ]);
-
+        $request = $this->httpClient->createRequest($method, $url, ['headers' => $headers, 'body' => $data]);
         try {
             $response = $this->httpClient->send($request);
-
             $result = (string) $response->getBody();
-
             $this->logger->info('RESPONSE HEADERS: ' . json_encode($response->getHeaders()));
             $this->logger->info('RESPONSE BODY: ' . $response->getBody());
         } catch (RequestException $e) {
             throw new TransferException($this->logger, "Transfer failed", 0, $e);
         }
-
         $result = $this->getDecodedResult($response, $result);
-
-        return [
-            $response,
-            $result,
-        ];
+        return [$response, $result];
     }
 }

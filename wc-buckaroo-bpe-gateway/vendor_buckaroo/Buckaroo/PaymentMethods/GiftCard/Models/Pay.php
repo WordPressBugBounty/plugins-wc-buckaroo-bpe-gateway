@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,14 +15,12 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\GiftCard\Models;
 
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
-
 class Pay extends ServiceParameter
 {
     protected string $fashionChequeCardNumber;
@@ -32,7 +31,6 @@ class Pay extends ServiceParameter
     protected string $tcsValidationCode;
     protected string $lastName;
     protected string $email;
-
     protected string $cardNumber;
     protected string $pin;
 }

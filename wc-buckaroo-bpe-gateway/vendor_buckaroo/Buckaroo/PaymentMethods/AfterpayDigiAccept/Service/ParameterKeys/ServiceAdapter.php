@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,21 +15,18 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Service\ParameterKeys;
 
 use BuckarooDeps\Buckaroo\Models\Model;
-
 class ServiceAdapter extends \BuckarooDeps\Buckaroo\Models\Adapters\ServiceParametersKeysAdapter
 {
     /**
      * @var string
      */
     protected string $prefix = '';
-
     /**
      * @param string $prefix
      * @param Model $model
@@ -36,18 +34,15 @@ class ServiceAdapter extends \BuckarooDeps\Buckaroo\Models\Adapters\ServiceParam
     public function __construct(string $prefix, Model $model)
     {
         $this->prefix = $prefix;
-
         parent::__construct($model);
     }
-
     /**
      * @param $propertyName
      * @return string
      */
     public function serviceParameterKeyOf($propertyName): string
     {
-        $name = (isset($this->keys[$propertyName]))? $this->keys[$propertyName] : ucfirst($propertyName);
-
+        $name = isset($this->keys[$propertyName]) ? $this->keys[$propertyName] : ucfirst($propertyName);
         return $this->prefix . $name;
     }
 }

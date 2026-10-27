@@ -9,19 +9,15 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Collection\Map;
 
 use BuckarooDeps\Ramsey\Collection\AbstractArray;
 use BuckarooDeps\Ramsey\Collection\Exception\InvalidArgumentException;
-
 use function array_key_exists;
 use function array_keys;
 use function in_array;
 use function var_export;
-
 /**
  * This class provides a basic implementation of `MapInterface`, to minimize the
  * effort required to implement this interface.
@@ -38,15 +34,10 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
     public function offsetSet($offset, $value): void
     {
         if ($offset === null) {
-            throw new InvalidArgumentException(
-                'Map elements are key/value pairs; a key must be provided for '
-                . 'value ' . var_export($value, true),
-            );
+            throw new InvalidArgumentException('Map elements are key/value pairs; a key must be provided for ' . 'value ' . var_export($value, true));
         }
-
         $this->data[$offset] = $value;
     }
-
     /**
      * @inheritDoc
      */
@@ -54,7 +45,6 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
     {
         return array_key_exists($key, $this->data);
     }
-
     /**
      * @inheritDoc
      */
@@ -62,7 +52,6 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
     {
         return in_array($value, $this->data, true);
     }
-
     /**
      * @inheritDoc
      */
@@ -70,7 +59,6 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
     {
         return array_keys($this->data);
     }
-
     /**
      * @inheritDoc
      */
@@ -79,10 +67,8 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
         if (!$this->containsKey($key)) {
             return $defaultValue;
         }
-
         return $this[$key];
     }
-
     /**
      * @inheritDoc
      */
@@ -90,24 +76,19 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
     {
         $previousValue = $this->get($key);
         $this[$key] = $value;
-
         return $previousValue;
     }
-
     /**
      * @inheritDoc
      */
     public function putIfAbsent($key, $value)
     {
         $currentValue = $this->get($key);
-
         if ($currentValue === null) {
             $this[$key] = $value;
         }
-
         return $currentValue;
     }
-
     /**
      * @inheritDoc
      */
@@ -115,10 +96,8 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
     {
         $previousValue = $this->get($key);
         unset($this[$key]);
-
         return $previousValue;
     }
-
     /**
      * @inheritDoc
      */
@@ -126,27 +105,21 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
     {
         if ($this->get($key) === $value) {
             unset($this[$key]);
-
             return true;
         }
-
         return false;
     }
-
     /**
      * @inheritDoc
      */
     public function replace($key, $value)
     {
         $currentValue = $this->get($key);
-
         if ($this->containsKey($key)) {
             $this[$key] = $value;
         }
-
         return $currentValue;
     }
-
     /**
      * @inheritDoc
      */
@@ -154,10 +127,8 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
     {
         if ($this->get($key) === $oldValue) {
             $this[$key] = $newValue;
-
             return true;
         }
-
         return false;
     }
 }

@@ -9,15 +9,12 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Converter\Number;
 
 use BuckarooDeps\Ramsey\Uuid\Converter\NumberConverterInterface;
 use BuckarooDeps\Ramsey\Uuid\Math\CalculatorInterface;
 use BuckarooDeps\Ramsey\Uuid\Type\Integer as IntegerObject;
-
 /**
  * GenericNumberConverter uses the provided calculator to convert decimal
  * numbers to and from hexadecimal values
@@ -30,12 +27,10 @@ class GenericNumberConverter implements NumberConverterInterface
      * @var CalculatorInterface
      */
     private $calculator;
-
     public function __construct(CalculatorInterface $calculator)
     {
         $this->calculator = $calculator;
     }
-
     /**
      * @inheritDoc
      * @psalm-pure
@@ -47,7 +42,6 @@ class GenericNumberConverter implements NumberConverterInterface
     {
         return $this->calculator->fromBase($hex, 16)->toString();
     }
-
     /**
      * @inheritDoc
      * @psalm-pure

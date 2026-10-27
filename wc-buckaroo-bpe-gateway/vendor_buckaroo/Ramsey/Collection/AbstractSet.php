@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Collection;
 
 /**
@@ -32,10 +30,8 @@ abstract class AbstractSet extends AbstractCollection
         if ($this->contains($element)) {
             return false;
         }
-
         return parent::add($element);
     }
-
     /**
      * @inheritDoc
      */
@@ -44,7 +40,6 @@ abstract class AbstractSet extends AbstractCollection
         if ($this->contains($value)) {
             return;
         }
-
         parent::offsetSet($offset, $value);
     }
 }

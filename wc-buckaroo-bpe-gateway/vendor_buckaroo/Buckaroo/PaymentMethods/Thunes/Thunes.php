@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,19 +15,16 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Thunes;
 
 use BuckarooDeps\Buckaroo\Models\Model;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\PaymentMethods\Thunes\Models\Pay;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 /**
  *
  */
@@ -36,7 +34,6 @@ class Thunes extends PayablePaymentMethod
      * @var string
      */
     protected string $paymentName = 'thunes';
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -45,7 +42,6 @@ class Thunes extends PayablePaymentMethod
     {
         return parent::pay($model ?? new Pay($this->payload));
     }
-
     /**
      * @return string
      */
@@ -54,7 +50,6 @@ class Thunes extends PayablePaymentMethod
         if (isset($this->payload['name'])) {
             return $this->payload['name'];
         }
-
         return 'thunes';
     }
 }

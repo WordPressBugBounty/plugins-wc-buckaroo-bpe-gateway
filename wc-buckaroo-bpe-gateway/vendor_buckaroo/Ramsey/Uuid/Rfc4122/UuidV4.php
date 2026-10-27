@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Rfc4122;
 
 use BuckarooDeps\Ramsey\Uuid\Codec\CodecInterface;
@@ -20,7 +18,6 @@ use BuckarooDeps\Ramsey\Uuid\Converter\TimeConverterInterface;
 use BuckarooDeps\Ramsey\Uuid\Exception\InvalidArgumentException;
 use BuckarooDeps\Ramsey\Uuid\Rfc4122\FieldsInterface as Rfc4122FieldsInterface;
 use BuckarooDeps\Ramsey\Uuid\Uuid;
-
 /**
  * Random, or version 4, UUIDs are randomly or pseudo-randomly generated 128-bit
  * integers
@@ -40,19 +37,11 @@ final class UuidV4 extends Uuid implements UuidInterface
      * @param TimeConverterInterface $timeConverter The time converter to use
      *     for converting timestamps extracted from a UUID to unix timestamps
      */
-    public function __construct(
-        Rfc4122FieldsInterface $fields,
-        NumberConverterInterface $numberConverter,
-        CodecInterface $codec,
-        TimeConverterInterface $timeConverter
-    ) {
+    public function __construct(Rfc4122FieldsInterface $fields, NumberConverterInterface $numberConverter, CodecInterface $codec, TimeConverterInterface $timeConverter)
+    {
         if ($fields->getVersion() !== Uuid::UUID_TYPE_RANDOM) {
-            throw new InvalidArgumentException(
-                'Fields used to create a UuidV4 must represent a '
-                . 'version 4 (random) UUID'
-            );
+            throw new InvalidArgumentException('Fields used to create a UuidV4 must represent a ' . 'version 4 (random) UUID');
         }
-
         parent::__construct($fields, $numberConverter, $codec, $timeConverter);
     }
 }

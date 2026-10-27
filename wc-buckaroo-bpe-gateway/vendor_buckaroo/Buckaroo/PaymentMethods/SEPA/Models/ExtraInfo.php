@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,22 +15,19 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\SEPA\Models;
 
 use BuckarooDeps\Buckaroo\PaymentMethods\Paypal\Models\Address;
 use BuckarooDeps\Buckaroo\PaymentMethods\SEPA\Service\ParameterKeys\AddressAdapter;
-
 class ExtraInfo extends Pay
 {
     /**
      * @var AddressAdapter
      */
     protected AddressAdapter $address;
-
     /**
      * @var string
      */
@@ -46,7 +44,6 @@ class ExtraInfo extends Pay
      * @var string
      */
     protected string $contractID;
-
     /**
      * @param $address
      * @return AddressAdapter
@@ -56,7 +53,6 @@ class ExtraInfo extends Pay
         if (is_array($address)) {
             $this->address = new AddressAdapter(new Address($address));
         }
-
         return $this->address;
     }
 }

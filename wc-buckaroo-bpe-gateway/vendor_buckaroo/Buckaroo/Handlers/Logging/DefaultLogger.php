@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,24 +15,21 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Handlers\Logging;
 
 use BuckarooDeps\Buckaroo\Handlers\Logging\Observers\ErrorReporter;
 use BuckarooDeps\Buckaroo\Handlers\Logging\Observers\Monolog;
 use BuckarooDeps\Psr\Log\LoggerInterface;
-use BuckarooDeps_BuckarooDeps_BuckarooDeps_Stringable;
-
+use Stringable;
 class DefaultLogger implements Subject, LoggerInterface
 {
     /**
      * @var array
      */
     protected array $observers = [];
-
     /**
      *
      */
@@ -40,12 +38,10 @@ class DefaultLogger implements Subject, LoggerInterface
         if (($_ENV['BPE_LOG'] ?? false) === 'true') {
             $this->attach(new Monolog());
         }
-
         if (($_ENV['BPE_REPORT_ERROR'] ?? false) === 'true') {
             $this->attach(new ErrorReporter());
         }
     }
-
     /**
      * @param $observer
      * @return $this
@@ -56,17 +52,13 @@ class DefaultLogger implements Subject, LoggerInterface
             foreach ($observer as $singleObserver) {
                 $this->attach($singleObserver);
             }
-
             return $this;
         }
-
         if ($observer instanceof Observer) {
             $this->observers[] = $observer;
         }
-
         return $this;
     }
-
     /**
      * @param Observer $observer
      * @return $this
@@ -76,12 +68,10 @@ class DefaultLogger implements Subject, LoggerInterface
         $this->observers = array_filter($this->observers, function ($value) use ($observer) {
             return get_class($value) != get_class($observer);
         });
-
         return $this;
     }
-
     /**
-     * @param string|BuckarooDeps_BuckarooDeps_BuckarooDeps_Stringable $message The log message
+     * @param string|Stringable $message The log message
      * @param array $context
      * @return void
      */
@@ -89,9 +79,8 @@ class DefaultLogger implements Subject, LoggerInterface
     {
         $this->notify('emergency', $message, $context);
     }
-
     /**
-     * @param string|BuckarooDeps_BuckarooDeps_BuckarooDeps_Stringable $message The log message
+     * @param string|Stringable $message The log message
      * @param array $context
      * @return void
      */
@@ -99,7 +88,6 @@ class DefaultLogger implements Subject, LoggerInterface
     {
         $this->notify('alert', $message, $context);
     }
-
     /**
      * @param $message
      * @param array $context
@@ -109,7 +97,6 @@ class DefaultLogger implements Subject, LoggerInterface
     {
         $this->notify('critical', $message, $context);
     }
-
     /**
      * @param $message
      * @param array $context
@@ -119,7 +106,6 @@ class DefaultLogger implements Subject, LoggerInterface
     {
         $this->notify('error', $message, $context);
     }
-
     /**
      * @param $message
      * @param array $context
@@ -129,7 +115,6 @@ class DefaultLogger implements Subject, LoggerInterface
     {
         $this->notify('warning', $message, $context);
     }
-
     /**
      * @param $message
      * @param array $context
@@ -139,7 +124,6 @@ class DefaultLogger implements Subject, LoggerInterface
     {
         $this->notify('notice', $message, $context);
     }
-
     /**
      * @param $message
      * @param array $context
@@ -149,7 +133,6 @@ class DefaultLogger implements Subject, LoggerInterface
     {
         $this->notify('info', $message, $context);
     }
-
     /**
      * @param $message
      * @param array $context
@@ -161,7 +144,6 @@ class DefaultLogger implements Subject, LoggerInterface
             $this->notify('debug', $message, $context);
         }
     }
-
     /**
      * @param $level
      * @param $message
@@ -172,7 +154,6 @@ class DefaultLogger implements Subject, LoggerInterface
     {
         $this->notify('log', $message, $context);
     }
-
     /**
      * @param string $method
      * @param string $message
@@ -184,7 +165,6 @@ class DefaultLogger implements Subject, LoggerInterface
         foreach ($this->observers as $observer) {
             $observer->handle($method, $message, $context);
         }
-
         return $this;
     }
 }

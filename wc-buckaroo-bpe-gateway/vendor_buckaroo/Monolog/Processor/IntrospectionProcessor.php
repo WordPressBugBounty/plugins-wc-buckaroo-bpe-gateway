@@ -1,19 +1,18 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Processor;
 
 use BuckarooDeps\Monolog\Logger;
 use BuckarooDeps\Psr\Log\LogLevel;
-
 /**
  * Injects line/file:class/function where the log message came from
  *
@@ -37,11 +36,7 @@ class IntrospectionProcessor implements ProcessorInterface
     /** @var int */
     private $skipStackFramesCount;
     /** @var string[] */
-    private $skipFunctions = [
-        'call_user_func',
-        'call_user_func_array',
-    ];
-
+    private $skipFunctions = ['call_user_func', 'call_user_func_array'];
     /**
      * @param string|int $level               The minimum logging level at which this Processor will be triggered
      * @param string[]   $skipClassesPartials
@@ -51,10 +46,9 @@ class IntrospectionProcessor implements ProcessorInterface
     public function __construct($level = Logger::DEBUG, array $skipClassesPartials = [], int $skipStackFramesCount = 0)
     {
         $this->level = Logger::toMonologLevel($level);
-        $this->skipClassesPartials = array_merge(['BuckarooDeps\Monolog\\'], $skipClassesPartials);
+        $this->skipClassesPartials = array_merge(['Monolog\\'], $skipClassesPartials);
         $this->skipStackFramesCount = $skipStackFramesCount;
     }
-
     /**
      * {@inheritDoc}
      */
@@ -64,51 +58,31 @@ class IntrospectionProcessor implements ProcessorInterface
         if ($record['level'] < $this->level) {
             return $record;
         }
-
         $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
-
         // skip first since it's always the current method
         array_shift($trace);
         // the call_user_func call is also skipped
         array_shift($trace);
-
         $i = 0;
-
         while ($this->isTraceClassOrSkippedFunction($trace, $i)) {
             if (isset($trace[$i]['class'])) {
                 foreach ($this->skipClassesPartials as $part) {
                     if (strpos($trace[$i]['class'], $part) !== false) {
                         $i++;
-
                         continue 2;
                     }
                 }
             } elseif (in_array($trace[$i]['function'], $this->skipFunctions)) {
                 $i++;
-
                 continue;
             }
-
             break;
         }
-
         $i += $this->skipStackFramesCount;
-
         // we should have the call source now
-        $record['extra'] = array_merge(
-            $record['extra'],
-            [
-                'file'      => isset($trace[$i - 1]['file']) ? $trace[$i - 1]['file'] : null,
-                'line'      => isset($trace[$i - 1]['line']) ? $trace[$i - 1]['line'] : null,
-                'class'     => isset($trace[$i]['class']) ? $trace[$i]['class'] : null,
-                'callType'  => isset($trace[$i]['type']) ? $trace[$i]['type'] : null,
-                'function'  => isset($trace[$i]['function']) ? $trace[$i]['function'] : null,
-            ]
-        );
-
+        $record['extra'] = array_merge($record['extra'], ['file' => isset($trace[$i - 1]['file']) ? $trace[$i - 1]['file'] : null, 'line' => isset($trace[$i - 1]['line']) ? $trace[$i - 1]['line'] : null, 'class' => isset($trace[$i]['class']) ? $trace[$i]['class'] : null, 'callType' => isset($trace[$i]['type']) ? $trace[$i]['type'] : null, 'function' => isset($trace[$i]['function']) ? $trace[$i]['function'] : null]);
         return $record;
     }
-
     /**
      * @param array[] $trace
      */
@@ -117,7 +91,6 @@ class IntrospectionProcessor implements ProcessorInterface
         if (!isset($trace[$index])) {
             return false;
         }
-
         return isset($trace[$index]['class']) || in_array($trace[$index]['function'], $this->skipFunctions);
     }
 }

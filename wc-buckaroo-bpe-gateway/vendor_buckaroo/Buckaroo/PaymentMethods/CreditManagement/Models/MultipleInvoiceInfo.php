@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,29 +15,24 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\CreditManagement\Models;
 
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Traits\CountableGroupKey;
-
 class MultipleInvoiceInfo extends ServiceParameter
 {
     use CountableGroupKey;
-
     /**
      * @var array|string[]
      */
     private array $countableProperties = ['invoices'];
-
     /**
      * @var array
      */
     protected array $invoices = [];
-
     /**
      * @param array|null $invoices
      * @return array
@@ -48,7 +44,6 @@ class MultipleInvoiceInfo extends ServiceParameter
                 $this->invoices[] = new Invoice($invoice);
             }
         }
-
         return $this->invoices;
     }
 }

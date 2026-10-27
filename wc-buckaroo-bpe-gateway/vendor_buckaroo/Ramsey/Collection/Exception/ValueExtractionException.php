@@ -9,13 +9,10 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Collection\Exception;
 
 use RuntimeException;
-
 /**
  * Thrown when attempting to extract a value for a method or property that does not exist.
  */

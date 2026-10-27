@@ -3,7 +3,6 @@
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Subscriptions\Models;
 
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
-
 class Configuration extends ServiceParameter
 {
     /**

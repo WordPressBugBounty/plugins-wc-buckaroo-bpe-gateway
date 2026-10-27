@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,15 +15,13 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Handlers\Reply;
 
 use BuckarooDeps\Buckaroo\Config\Config;
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
-
 class ReplyHandler
 {
     /**
@@ -33,12 +32,10 @@ class ReplyHandler
      * @var ReplyStrategy
      */
     private ReplyStrategy $strategy;
-
     /**
      * @var
      */
     private $data;
-
     /**
      * @var string|mixed|null
      */
@@ -47,12 +44,10 @@ class ReplyHandler
      * @var string|mixed|null
      */
     private ?string $uri;
-
     /**
      * @var bool
      */
     private bool $isValid = false;
-
     /**
      * @param Config $config
      * @param $data
@@ -66,7 +61,6 @@ class ReplyHandler
         $this->auth_header = $auth_header;
         $this->uri = $uri;
     }
-
     /**
      * @return $this
      * @throws \Exception
@@ -75,12 +69,9 @@ class ReplyHandler
     {
         $this->isValid = false;
         $this->setStrategy();
-
         $this->isValid = $this->strategy->validate();
-
         return $this;
     }
-
     /**
      * @return $this
      * @throws \Exception
@@ -88,30 +79,22 @@ class ReplyHandler
     private function setStrategy()
     {
         $data = $this->data;
-
         if (is_string($data)) {
             $data = json_decode($data, true);
         }
-
         if (!is_array($data)) {
             throw new BuckarooException($this->config->getLogger(), "Reply data must be an array or a JSON object.");
         }
-
         if ($this->contains('Transaction', $data, true) || $this->contains('DataRequest', $data, true)) {
             $this->strategy = new Json($this->config, $data, $this->auth_header ?? '', $this->uri ?? '');
-
             return $this;
         }
-
         if ($this->contains('brq_', $data)) {
             $this->strategy = new HttpPost($this->config, $data);
-
             return $this;
         }
-
         throw new BuckarooException($this->config->getLogger(), "No reply handler strategy applied.");
     }
-
     /**
      * @param string $needle
      * @param array $data
@@ -124,15 +107,12 @@ class ReplyHandler
             if ($strict && $key === $needle) {
                 return true;
             }
-
             if (!$strict && stripos((string) $key, $needle) === 0) {
                 return true;
             }
         }
-
         return false;
     }
-
     /**
      * @return bool
      */
@@ -140,7 +120,6 @@ class ReplyHandler
     {
         return $this->isValid;
     }
-
     /**
      * @return mixed
      */
@@ -149,7 +128,6 @@ class ReplyHandler
         if ($key) {
             return $this->data[$key] ?? $this->data[strtolower($key)] ?? $this->data[strtoupper($key)] ?? null;
         }
-
         return $this->data;
     }
 }

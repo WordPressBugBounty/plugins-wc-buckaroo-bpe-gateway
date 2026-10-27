@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,23 +15,20 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Surepay\Models;
 
 use BuckarooDeps\Buckaroo\Models\BankAccount;
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Surepay\Service\ParameterKeys\BankAccountAdapter;
-
 class Verify extends ServiceParameter
 {
     /**
      * @var BankAccountAdapter
      */
     protected BankAccountAdapter $bankAccount;
-
     /**
      * @param $bankAccount
      * @return BankAccountAdapter
@@ -40,7 +38,6 @@ class Verify extends ServiceParameter
         if (is_array($bankAccount)) {
             $this->bankAccount = new BankAccountAdapter(new BankAccount($bankAccount));
         }
-
         return $this->bankAccount;
     }
 }

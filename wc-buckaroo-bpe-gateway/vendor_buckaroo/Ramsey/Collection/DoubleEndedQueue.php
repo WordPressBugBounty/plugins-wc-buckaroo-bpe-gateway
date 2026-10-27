@@ -9,14 +9,11 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Collection;
 
 use BuckarooDeps\Ramsey\Collection\Exception\InvalidArgumentException;
 use BuckarooDeps\Ramsey\Collection\Exception\NoSuchElementException;
-
 /**
  * This class provides a basic implementation of `DoubleEndedQueueInterface`, to
  * minimize the effort required to implement this interface.
@@ -31,24 +28,17 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
      * Index of the last element in the queue.
      */
     private int $tail = -1;
-
     /**
      * @inheritDoc
      */
     public function offsetSet($offset, $value): void
     {
         if ($this->checkType($this->getType(), $value) === false) {
-            throw new InvalidArgumentException(
-                'Value must be of type ' . $this->getType() . '; value is '
-                . $this->toolValueToString($value),
-            );
+            throw new InvalidArgumentException('Value must be of type ' . $this->getType() . '; value is ' . $this->toolValueToString($value));
         }
-
         $this->tail++;
-
         $this->data[$this->tail] = $value;
     }
-
     /**
      * @throws InvalidArgumentException if $element is of the wrong type
      *
@@ -57,19 +47,12 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
     public function addFirst($element): bool
     {
         if ($this->checkType($this->getType(), $element) === false) {
-            throw new InvalidArgumentException(
-                'Value must be of type ' . $this->getType() . '; value is '
-                . $this->toolValueToString($element),
-            );
+            throw new InvalidArgumentException('Value must be of type ' . $this->getType() . '; value is ' . $this->toolValueToString($element));
         }
-
         $this->index--;
-
         $this->data[$this->index] = $element;
-
         return true;
     }
-
     /**
      * @inheritDoc
      */
@@ -77,7 +60,6 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
     {
         return $this->add($element);
     }
-
     /**
      * @inheritDoc
      */
@@ -89,7 +71,6 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
             return false;
         }
     }
-
     /**
      * @inheritDoc
      */
@@ -97,7 +78,6 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
     {
         return $this->offer($element);
     }
-
     /**
      * @inheritDoc
      */
@@ -105,21 +85,17 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
     {
         return $this->remove();
     }
-
     /**
      * @inheritDoc
      */
     public function removeLast()
     {
         $tail = $this->pollLast();
-
         if ($tail === null) {
             throw new NoSuchElementException('Can\'t return element from Queue. Queue is empty.');
         }
-
         return $tail;
     }
-
     /**
      * @inheritDoc
      */
@@ -127,7 +103,6 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
     {
         return $this->poll();
     }
-
     /**
      * @inheritDoc
      */
@@ -136,15 +111,11 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
         if ($this->count() === 0) {
             return null;
         }
-
         $tail = $this[$this->tail];
-
         unset($this[$this->tail]);
         $this->tail--;
-
         return $tail;
     }
-
     /**
      * @inheritDoc
      */
@@ -152,7 +123,6 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
     {
         return $this->element();
     }
-
     /**
      * @inheritDoc
      */
@@ -161,10 +131,8 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
         if ($this->count() === 0) {
             throw new NoSuchElementException('Can\'t return element from Queue. Queue is empty.');
         }
-
         return $this->data[$this->tail];
     }
-
     /**
      * @inheritDoc
      */
@@ -172,7 +140,6 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
     {
         return $this->peek();
     }
-
     /**
      * @inheritDoc
      */
@@ -181,7 +148,6 @@ class DoubleEndedQueue extends Queue implements DoubleEndedQueueInterface
         if ($this->count() === 0) {
             return null;
         }
-
         return $this->data[$this->tail];
     }
 }

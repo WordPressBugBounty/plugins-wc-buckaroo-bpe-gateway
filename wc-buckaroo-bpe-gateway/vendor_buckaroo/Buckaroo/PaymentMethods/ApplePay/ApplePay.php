@@ -7,14 +7,12 @@ use BuckarooDeps\Buckaroo\PaymentMethods\ApplePay\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\ApplePay\Models\PayPayload;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class ApplePay extends PayablePaymentMethod
 {
     /**
      * @var string
      */
     protected string $paymentName = 'applepay';
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -23,15 +21,11 @@ class ApplePay extends PayablePaymentMethod
     {
         return parent::pay($model ?? new Pay($this->payload));
     }
-
     public function payRedirect(): TransactionResponse
     {
         $this->payModel = PayPayload::class;
-
         $pay = new PayPayload($this->payload);
-
         $this->setPayPayload();
-        
         return $this->postRequest();
     }
 }

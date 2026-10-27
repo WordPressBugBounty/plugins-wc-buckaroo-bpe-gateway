@@ -9,15 +9,12 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Provider\Node;
 
 use BuckarooDeps\Ramsey\Uuid\Exception\NodeException;
 use BuckarooDeps\Ramsey\Uuid\Provider\NodeProviderInterface;
 use BuckarooDeps\Ramsey\Uuid\Type\Hexadecimal;
-
 /**
  * FallbackNodeProvider retrieves the system node ID by stepping through a list
  * of providers until a node ID can be obtained
@@ -28,7 +25,6 @@ class FallbackNodeProvider implements NodeProviderInterface
      * @var NodeProviderCollection
      */
     private $nodeProviders;
-
     /**
      * @param NodeProviderCollection $providers Array of node providers
      */
@@ -36,25 +32,17 @@ class FallbackNodeProvider implements NodeProviderInterface
     {
         $this->nodeProviders = $providers;
     }
-
     public function getNode(): Hexadecimal
     {
         $lastProviderException = null;
-
         foreach ($this->nodeProviders as $provider) {
             try {
                 return $provider->getNode();
             } catch (NodeException $exception) {
                 $lastProviderException = $exception;
-
                 continue;
             }
         }
-
-        throw new NodeException(
-            'Unable to find a suitable node provider',
-            0,
-            $lastProviderException
-        );
+        throw new NodeException('Unable to find a suitable node provider', 0, $lastProviderException);
     }
 }

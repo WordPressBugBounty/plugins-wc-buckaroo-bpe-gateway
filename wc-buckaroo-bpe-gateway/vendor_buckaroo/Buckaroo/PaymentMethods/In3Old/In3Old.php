@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\In3Old;
 
 use BuckarooDeps\Buckaroo\Models\Model;
@@ -25,19 +25,16 @@ use BuckarooDeps\Buckaroo\PaymentMethods\In3Old\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\In3Old\Models\PayPayload;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class In3Old extends PayablePaymentMethod
 {
     /**
      * @var string
      */
     protected string $paymentName = 'Capayable';
-
     /**
      * @var string
      */
     protected string $payModel = PayPayload::class;
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -46,18 +43,14 @@ class In3Old extends PayablePaymentMethod
     {
         return parent::pay($model ?? new Pay($this->payload));
     }
-
     /**
      * @return In3Old|mixed
      */
     public function payInInstallments()
     {
         $pay = new Pay($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('PayInInstallments', $pay);
-
         return $this->postRequest();
     }
 }

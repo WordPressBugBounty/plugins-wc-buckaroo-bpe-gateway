@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,24 +15,19 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\Services\TransactionHeaders;
 
 use BuckarooDeps\Buckaroo\Config\Config;
-
 class SoftwareHeader extends TransactionHeader
 {
     protected Config $config;
-
     public function __construct(TransactionHeader $transactionHeader, Config $config)
     {
         $this->config = $config;
-
         parent::__construct($transactionHeader);
     }
     /**
@@ -40,15 +36,7 @@ class SoftwareHeader extends TransactionHeader
     public function getHeaders(): array
     {
         $headers = $this->transactionHeader->getHeaders();
-
-        $headers[] = "Software: " .  json_encode([
-            "PlatformName" => $this->config->platformName(),
-            "PlatformVersion" => $this->config->platformVersion(),
-            "ModuleSupplier" => $this->config->moduleSupplier(),
-            "ModuleName" => $this->config->moduleName(),
-            "ModuleVersion" => $this->config->moduleVersion(),
-        ]);
-
+        $headers[] = "Software: " . json_encode(["PlatformName" => $this->config->platformName(), "PlatformVersion" => $this->config->platformVersion(), "ModuleSupplier" => $this->config->moduleSupplier(), "ModuleName" => $this->config->moduleName(), "ModuleVersion" => $this->config->moduleVersion()]);
         return $headers;
     }
 }

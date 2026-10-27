@@ -9,23 +9,18 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Rfc4122;
 
 use BuckarooDeps\Ramsey\Uuid\Exception\InvalidBytesException;
 use BuckarooDeps\Ramsey\Uuid\Uuid;
-
 use function decbin;
 use function str_pad;
 use function strlen;
 use function strpos;
 use function substr;
 use function unpack;
-
 use const STR_PAD_LEFT;
-
 /**
  * Provides common functionality for handling the variant, as defined by RFC 4122
  *
@@ -37,7 +32,6 @@ trait VariantTrait
      * Returns the bytes that comprise the fields
      */
     abstract public function getBytes(): string;
-
     /**
      * Returns the variant identifier, according to RFC 4122, for the given bytes
      *
@@ -57,24 +51,15 @@ trait VariantTrait
         if (strlen($this->getBytes()) !== 16) {
             throw new InvalidBytesException('Invalid number of bytes');
         }
-
         /** @var array $parts */
         $parts = unpack('n*', $this->getBytes());
-
         // $parts[5] is a 16-bit, unsigned integer containing the variant bits
         // of the UUID. We convert this integer into a string containing a
         // binary representation, padded to 16 characters. We analyze the first
         // three characters (three most-significant bits) to determine the
         // variant.
-        $binary = str_pad(
-            decbin((int) $parts[5]),
-            16,
-            '0',
-            STR_PAD_LEFT
-        );
-
+        $binary = str_pad(decbin((int) $parts[5]), 16, '0', STR_PAD_LEFT);
         $msb = substr($binary, 0, 3);
-
         if ($msb === '111') {
             $variant = Uuid::RESERVED_FUTURE;
         } elseif ($msb === '110') {
@@ -84,7 +69,6 @@ trait VariantTrait
         } else {
             $variant = Uuid::RESERVED_NCS;
         }
-
         return $variant;
     }
 }

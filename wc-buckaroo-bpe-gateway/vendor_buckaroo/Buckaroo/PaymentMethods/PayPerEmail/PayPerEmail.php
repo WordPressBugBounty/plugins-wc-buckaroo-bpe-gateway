@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,36 +15,29 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\PayPerEmail;
 
 use BuckarooDeps\Buckaroo\Models\Payload\PayPayload;
 use BuckarooDeps\Buckaroo\PaymentMethods\PaymentMethod;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayPerEmail\Models\PaymentInvitation;
-
 class PayPerEmail extends PaymentMethod
 {
     /**
      * @var string
      */
     protected string $paymentName = 'payperemail';
-
     /**
      * @return PayPerEmail|mixed
      */
     public function paymentInvitation()
     {
         $paymentInvitation = new PaymentInvitation($this->payload);
-
         $payPayload = new PayPayload($this->payload);
-
         $this->request->setPayload($payPayload);
-
         $this->setServiceList('PaymentInvitation', $paymentInvitation);
-
         return $this->postRequest();
     }
 }

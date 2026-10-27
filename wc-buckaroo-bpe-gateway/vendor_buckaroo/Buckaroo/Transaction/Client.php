@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,12 +15,10 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\Transaction;
 
 use BuckarooDeps\Buckaroo\Config\Config;
@@ -36,12 +35,10 @@ use BuckarooDeps\Buckaroo\Transaction\Request\HttpClient\HttpClientInterface;
 use BuckarooDeps\Buckaroo\Transaction\Request\Request;
 use BuckarooDeps\Buckaroo\Transaction\Response\Response;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class Client
 {
     private const METHOD_GET = 'GET';
     private const METHOD_POST = 'POST';
-
     /**
      * @var HttpClientInterface
      */
@@ -54,7 +51,6 @@ class Client
      * @var Config|null
      */
     protected ?Config $config;
-
     /**
      * @param Config|null $config
      */
@@ -63,7 +59,6 @@ class Client
         $this->config = $config;
         $this->httpClient = HttpClientFactory::createClient($config);
     }
-
     /**
      * @return string
      */
@@ -71,7 +66,6 @@ class Client
     {
         return $this->getEndpoint('json/Transaction/');
     }
-
     /**
      * @param $path
      * @return string
@@ -79,11 +73,9 @@ class Client
      */
     public function getEndpoint($path): string
     {
-        $baseUrl = ($this->config()->isLiveMode())? Endpoints::LIVE : Endpoints::TEST;
-
+        $baseUrl = $this->config()->isLiveMode() ? Endpoints::LIVE : Endpoints::TEST;
         return $baseUrl . $path;
     }
-
     /**
      * @param string $url
      * @param string $data
@@ -92,21 +84,14 @@ class Client
      */
     protected function getHeaders(string $url, string $data, string $method): array
     {
-        $headers = new DefaultHeader([
-            'Content-Type: application/json; charset=utf-8',
-            'Accept: application/json',
-        ]);
-
+        $headers = new DefaultHeader(['Content-Type: application/json; charset=utf-8', 'Accept: application/json']);
         $headers = new HmacHeader($headers, $this->config, $url, $data, $method);
         $headers = new CultureHeader($headers, $this->config);
         $headers = new ChannelHeader($headers, $this->config);
         $headers = new SoftwareHeader($headers, $this->config);
-
         return $headers->getHeaders();
     }
-
     //WIP
-
     /**
      * @param $responseClass
      * @return mixed
@@ -115,7 +100,6 @@ class Client
     {
         return $this->call(self::METHOD_GET, $responseClass, null, $endPoint);
     }
-
     /**
      * @param Request|null $data
      * @param $responseClass
@@ -125,7 +109,6 @@ class Client
     {
         return $this->call(self::METHOD_POST, $responseClass, $data);
     }
-
     /**
      * @param Request|null $data
      * @param $responseClass
@@ -135,10 +118,8 @@ class Client
     public function dataRequest(?Request $data = null, $responseClass = TransactionResponse::class)
     {
         $endPoint = $this->getEndpoint('json/DataRequest/');
-
         return $this->call(self::METHOD_POST, $responseClass, $data, $endPoint);
     }
-
     /**
      * @param Request|null $data
      * @param $responseClass
@@ -148,10 +129,8 @@ class Client
     public function dataBatchRequest(?Request $data = null, $responseClass = TransactionResponse::class)
     {
         $endPoint = $this->getEndpoint('json/batch/DataRequests');
-
         return $this->call(self::METHOD_POST, $responseClass, $data, $endPoint);
     }
-
     /**
      * @param Request|null $data
      * @param $responseClass
@@ -161,10 +140,8 @@ class Client
     public function transactionBatchRequest(?Request $data = null, $responseClass = TransactionResponse::class)
     {
         $endPoint = $this->getEndpoint('json/batch/Transactions');
-
         return $this->call(self::METHOD_POST, $responseClass, $data, $endPoint);
     }
-
     /**
      * @param string $paymentName
      * @param int $serviceVersion
@@ -174,14 +151,9 @@ class Client
      */
     public function specification(string $paymentName, int $serviceVersion = 0, ?Request $data = null)
     {
-        $endPoint = $this->getEndpoint(
-            'json/Transaction/Specification/' . $paymentName .
-            '?serviceVersion=' . $serviceVersion
-        );
-
+        $endPoint = $this->getEndpoint('json/Transaction/Specification/' . $paymentName . '?serviceVersion=' . $serviceVersion);
         return $this->call(self::METHOD_GET, TransactionResponse::class, $data, $endPoint);
     }
-
     /**
      * @param $method
      * @param string $responseClass
@@ -194,32 +166,18 @@ class Client
     protected function call($method, string $responseClass, ?Request $data = null, ?string $endPoint = null)
     {
         $endPoint = $endPoint ?? $this->getTransactionUrl();
-
         // all headers have to be set at once
-        $headers = $this->getHeaders($endPoint, ($data)? $data->toJson() : '', $method);
-        $headers = array_merge($headers, ($data)? $data->getHeaders() : []);
-
+        $headers = $this->getHeaders($endPoint, $data ? $data->toJson() : '', $method);
+        $headers = array_merge($headers, $data ? $data->getHeaders() : []);
         $this->config->getLogger()->info($method . ' ' . $endPoint);
         $this->config->getLogger()->info('HEADERS: ' . json_encode($headers));
-
         if ($data) {
-            $this->config->getLogger()->info(
-                'PAYLOAD: ' . $data->toJson()
-            );
+            $this->config->getLogger()->info('PAYLOAD: ' . $data->toJson());
         }
-
-        list($response, $decodedResult) = $this->httpClient->call(
-            $endPoint,
-            $headers,
-            $method,
-            ($data)? $data->toJson() : ''
-        );
-
+        list($response, $decodedResult) = $this->httpClient->call($endPoint, $headers, $method, $data ? $data->toJson() : '');
         $response = new $responseClass($response, $decodedResult);
-
         return $response;
     }
-
     /**
      * @param Config|null $config
      * @return Config|null
@@ -230,15 +188,9 @@ class Client
         if ($config) {
             $this->config = $config;
         }
-
         if (!$this->config) {
-            throw new BuckarooException(
-                $this->logger,
-                "No config has been configured.
-                 Please pass your credentials to the constructor or set up a Config object."
-            );
+            throw new BuckarooException($this->logger, "No config has been configured.\n                 Please pass your credentials to the constructor or set up a Config object.");
         }
-
         return $this->config;
     }
 }

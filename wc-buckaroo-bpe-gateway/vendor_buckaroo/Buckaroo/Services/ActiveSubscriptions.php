@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Services;
 
 use BuckarooDeps\Buckaroo\Models\ServiceList;
@@ -25,67 +25,41 @@ use BuckarooDeps\Buckaroo\Transaction\Client;
 use BuckarooDeps\Buckaroo\Transaction\Request\TransactionRequest;
 use Exception;
 use SimpleXMLElement;
-
 class ActiveSubscriptions
 {
     private const SERVICE_CODE_AND_ACTION = 'GetActiveSubscriptions';
-
     private const VERSION_ZERO = 0;
-
     private const SERVICE_PARAM_KEY = 'activesubscriptions';
-
     private Client $client;
-
     public function __construct(Client $client)
     {
         $this->client = $client;
     }
-
     public function get(): array
     {
         try {
-            $xmlString = $this->client
-                ->dataRequest($this->buildTransaction())
-                ->getServiceParameters()[self::SERVICE_PARAM_KEY] ?? null;
-
+            $xmlString = $this->client->dataRequest($this->buildTransaction())->getServiceParameters()[self::SERVICE_PARAM_KEY] ?? null;
             if (!is_string($xmlString)) {
                 return [];
             }
-
             $xml = new SimpleXMLElement($xmlString, LIBXML_NOCDATA);
-
-            return $this->format(
-                $xml->xpath('/ArrayOfServiceCurrencies/ServiceCurrencies')
-            );
+            return $this->format($xml->xpath('/ArrayOfServiceCurrencies/ServiceCurrencies'));
         } catch (Exception $e) {
             return [];
         }
     }
-
     private function buildTransaction(): TransactionRequest
     {
         $transaction = new TransactionRequest();
-
-        $transaction
-            ->getServices()
-            ->pushServiceList(
-                new ServiceList(
-                    self::SERVICE_CODE_AND_ACTION,
-                    self::VERSION_ZERO,
-                    self::SERVICE_CODE_AND_ACTION
-                )
-            );
-
+        $transaction->getServices()->pushServiceList(new ServiceList(self::SERVICE_CODE_AND_ACTION, self::VERSION_ZERO, self::SERVICE_CODE_AND_ACTION));
         return $transaction;
     }
-
     private function format($data): array
     {
         $decoded = json_decode(json_encode($data), true);
         if (!is_array($decoded)) {
             return [];
         }
-
         $formated = [];
         foreach ($decoded as $subscription) {
             $formatedSubscription = [];
@@ -95,10 +69,8 @@ class ActiveSubscriptions
             }
             $formated[] = $formatedSubscription;
         }
-
         return $formated;
     }
-
     /**
      * Format value for currency
      *
@@ -115,7 +87,6 @@ class ActiveSubscriptions
                 $value = [$value];
             }
         }
-
         return $value;
     }
 }

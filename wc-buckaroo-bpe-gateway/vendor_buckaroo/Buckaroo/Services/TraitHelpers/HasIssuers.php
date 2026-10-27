@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,15 +15,13 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Services\TraitHelpers;
 
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
 use BuckarooDeps\Buckaroo\Transaction\Request\TransactionRequest;
-
 trait HasIssuers
 {
     /**
@@ -31,14 +30,12 @@ trait HasIssuers
      */
     public function issuers(): array
     {
-        $request = new TransactionRequest;
-
+        $request = new TransactionRequest();
         try {
             $response = $this->client->specification($this->paymentName, $this->serviceVersion(), $request);
         } catch (BuckarooException $e) {
             return [];
         }
-
         $issuerList = [];
         if (isset($response->data()['Actions']['0']['RequestParameters'][0]['ListItemDescriptions'])) {
             $issuersData = $response->data()['Actions']['0']['RequestParameters'][0]['ListItemDescriptions'];
@@ -48,7 +45,6 @@ trait HasIssuers
                 }
             }
         }
-
         return $issuerList;
     }
 }

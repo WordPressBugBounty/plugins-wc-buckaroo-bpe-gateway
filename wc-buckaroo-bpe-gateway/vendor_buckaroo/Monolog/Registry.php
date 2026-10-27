@@ -1,20 +1,19 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog;
 
 use InvalidArgumentException;
-
 /**
- * BuckarooDeps\Monolog log registry
+ * Monolog log registry
  *
  * Allows to get `Logger` instances in the global scope
  * via static method calls on this class.
@@ -43,7 +42,6 @@ class Registry
      * @var Logger[]
      */
     private static $loggers = [];
-
     /**
      * Adds new logging channel to the registry
      *
@@ -56,14 +54,11 @@ class Registry
     public static function addLogger(Logger $logger, ?string $name = null, bool $overwrite = false)
     {
         $name = $name ?: $logger->getName();
-
         if (isset(self::$loggers[$name]) && !$overwrite) {
             throw new InvalidArgumentException('Logger with the given name already exists');
         }
-
         self::$loggers[$name] = $logger;
     }
-
     /**
      * Checks if such logging channel exists by name or instance
      *
@@ -73,13 +68,10 @@ class Registry
     {
         if ($logger instanceof Logger) {
             $index = array_search($logger, self::$loggers, true);
-
             return false !== $index;
         }
-
         return isset(self::$loggers[$logger]);
     }
-
     /**
      * Removes instance from registry by name or instance
      *
@@ -88,14 +80,13 @@ class Registry
     public static function removeLogger($logger): void
     {
         if ($logger instanceof Logger) {
-            if (false !== ($idx = array_search($logger, self::$loggers, true))) {
+            if (false !== $idx = array_search($logger, self::$loggers, true)) {
                 unset(self::$loggers[$idx]);
             }
         } else {
             unset(self::$loggers[$logger]);
         }
     }
-
     /**
      * Clears the registry
      */
@@ -103,7 +94,6 @@ class Registry
     {
         self::$loggers = [];
     }
-
     /**
      * Gets Logger instance from the registry
      *
@@ -115,10 +105,8 @@ class Registry
         if (!isset(self::$loggers[$name])) {
             throw new InvalidArgumentException(sprintf('Requested "%s" logger instance is not in the registry', $name));
         }
-
         return self::$loggers[$name];
     }
-
     /**
      * Gets Logger instance from the registry via static method call
      *

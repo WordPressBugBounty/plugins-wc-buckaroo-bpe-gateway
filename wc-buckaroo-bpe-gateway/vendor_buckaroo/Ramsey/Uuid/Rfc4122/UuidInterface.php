@@ -9,13 +9,10 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Rfc4122;
 
 use BuckarooDeps\Ramsey\Uuid\UuidInterface as BaseUuidInterface;
-
 /**
  * Also known as a Leach-Salz variant UUID, an RFC 4122 variant UUID is a
  * universally unique identifier defined by RFC 4122

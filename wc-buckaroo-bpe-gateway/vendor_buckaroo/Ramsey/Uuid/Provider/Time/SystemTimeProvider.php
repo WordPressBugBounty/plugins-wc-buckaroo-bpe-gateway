@@ -9,16 +9,12 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Provider\Time;
 
 use BuckarooDeps\Ramsey\Uuid\Provider\TimeProviderInterface;
 use BuckarooDeps\Ramsey\Uuid\Type\Time;
-
 use function gettimeofday;
-
 /**
  * SystemTimeProvider retrieves the current time using built-in PHP functions
  */
@@ -27,7 +23,6 @@ class SystemTimeProvider implements TimeProviderInterface
     public function getTime(): Time
     {
         $time = gettimeofday();
-
         return new Time($time['sec'], $time['usec']);
     }
 }

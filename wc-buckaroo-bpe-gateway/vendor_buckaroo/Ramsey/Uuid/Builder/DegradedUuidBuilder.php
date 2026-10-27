@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Builder;
 
 use BuckarooDeps\Ramsey\Uuid\Codec\CodecInterface;
@@ -21,7 +19,6 @@ use BuckarooDeps\Ramsey\Uuid\Converter\TimeConverterInterface;
 use BuckarooDeps\Ramsey\Uuid\DegradedUuid;
 use BuckarooDeps\Ramsey\Uuid\Rfc4122\Fields as Rfc4122Fields;
 use BuckarooDeps\Ramsey\Uuid\UuidInterface;
-
 /**
  * @deprecated DegradedUuid instances are no longer necessary to support 32-bit
  *     systems. Transition to {@see DefaultUuidBuilder}.
@@ -34,26 +31,21 @@ class DegradedUuidBuilder implements UuidBuilderInterface
      * @var NumberConverterInterface
      */
     private $numberConverter;
-
     /**
      * @var TimeConverterInterface
      */
     private $timeConverter;
-
     /**
      * @param NumberConverterInterface $numberConverter The number converter to
      *     use when constructing the DegradedUuid
      * @param TimeConverterInterface|null $timeConverter The time converter to use
      *     for converting timestamps extracted from a UUID to Unix timestamps
      */
-    public function __construct(
-        NumberConverterInterface $numberConverter,
-        ?TimeConverterInterface $timeConverter = null
-    ) {
+    public function __construct(NumberConverterInterface $numberConverter, ?TimeConverterInterface $timeConverter = null)
+    {
         $this->numberConverter = $numberConverter;
         $this->timeConverter = $timeConverter ?: new DegradedTimeConverter();
     }
-
     /**
      * Builds and returns a DegradedUuid
      *
@@ -66,11 +58,6 @@ class DegradedUuidBuilder implements UuidBuilderInterface
      */
     public function build(CodecInterface $codec, string $bytes): UuidInterface
     {
-        return new DegradedUuid(
-            new Rfc4122Fields($bytes),
-            $this->numberConverter,
-            $codec,
-            $this->timeConverter
-        );
+        return new DegradedUuid(new Rfc4122Fields($bytes), $this->numberConverter, $codec, $this->timeConverter);
     }
 }

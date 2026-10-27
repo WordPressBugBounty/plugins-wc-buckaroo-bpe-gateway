@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\BuckarooVoucher;
 
 use BuckarooDeps\Buckaroo\Models\Model;
@@ -28,14 +28,12 @@ use BuckarooDeps\Buckaroo\PaymentMethods\BuckarooVoucher\Models\GetBalance;
 use BuckarooDeps\Buckaroo\PaymentMethods\BuckarooVoucher\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class BuckarooVoucher extends PayablePaymentMethod
 {
     /**
      * @var string
      */
     protected string $paymentName = 'buckaroovoucher';
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -43,12 +41,9 @@ class BuckarooVoucher extends PayablePaymentMethod
     public function pay(?Model $model = null): TransactionResponse
     {
         $this->setPayPayload();
-
         $pay = new Pay($this->payload);
-
         return parent::pay($model ?? $pay);
     }
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -56,25 +51,18 @@ class BuckarooVoucher extends PayablePaymentMethod
     public function payRemainder(?Model $model = null): TransactionResponse
     {
         $this->setPayPayload();
-
         $pay = new Pay($this->payload);
-
         return parent::payRemainder($model ?? $pay);
     }
-
     /**
      * @return TransactionResponse
      */
     public function getBalance(): TransactionResponse
     {
         $this->payModel = DataRequestPayload::class;
-
         $data = new GetBalance($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('GetBalance', $data);
-
         return $this->dataRequest();
     }
     /**
@@ -83,29 +71,20 @@ class BuckarooVoucher extends PayablePaymentMethod
     public function create(): TransactionResponse
     {
         $this->payModel = DataRequestPayload::class;
-
         $data = new Create($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('CreateApplication', $data);
-
         return $this->dataRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function deactivate(): TransactionResponse
     {
         $this->payModel = DataRequestPayload::class;
-        
         $data = new Deactivate($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('DeactivateVoucher', $data);
-
         return $this->dataRequest();
     }
 }

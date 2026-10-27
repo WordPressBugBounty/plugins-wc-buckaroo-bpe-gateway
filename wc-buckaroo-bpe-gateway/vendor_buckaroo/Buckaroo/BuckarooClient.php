@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo;
 
 use BuckarooDeps\Buckaroo\Config\Config;
@@ -30,7 +30,6 @@ use BuckarooDeps\Buckaroo\PaymentMethods\PaymentFacade;
 use BuckarooDeps\Buckaroo\Services\ActiveSubscriptions;
 use BuckarooDeps\Buckaroo\Services\TransactionService;
 use BuckarooDeps\Buckaroo\Transaction\Client;
-
 /**
  *
  */
@@ -44,7 +43,6 @@ class BuckarooClient
      * @var Config|null
      */
     private Config $config;
-
     /**
      * @param string|Config $websiteKey
      * @param string $secretKey
@@ -56,14 +54,11 @@ class BuckarooClient
         if ($websiteKey instanceof Config) {
             $this->config = $websiteKey;
         }
-
         if (is_string($websiteKey)) {
             $this->config = $this->getConfig($websiteKey, $secretKey, $mode);
         }
-
         $this->client = new Client($this->config);
     }
-
     /**
      * @param string|null $method
      * @return PaymentFacade
@@ -72,12 +67,10 @@ class BuckarooClient
     {
         return new PaymentFacade($this->client, $method);
     }
-
     public function getActiveSubscriptions(): array
     {
         return (new ActiveSubscriptions($this->client))->get();
     }
-
     /**
      * @param array $transactions
      * @return BatchTransactions
@@ -86,7 +79,6 @@ class BuckarooClient
     {
         return new BatchTransactions($this->client, $transactions);
     }
-
     /**
      * @param string $transactionKey
      * @return TransactionService
@@ -95,17 +87,14 @@ class BuckarooClient
     {
         return new TransactionService($this->client, $transactionKey);
     }
-
     /**
      * @return bool
      */
     public function confirmCredential(): bool
     {
         $credentialHandler = new Credentials($this->client, $this->config);
-
         return $credentialHandler->confirm();
     }
-
     /**
      * @param LoggingObserver $observer
      * @return $this
@@ -113,10 +102,8 @@ class BuckarooClient
     public function attachLogger(LoggingObserver $observer)
     {
         $this->config->getLogger()->attach($observer);
-
         return $this;
     }
-
     /**
      * @param Config $config
      * @return $this
@@ -124,10 +111,8 @@ class BuckarooClient
     public function setConfig(Config $config)
     {
         $this->client->config($config);
-
         return $this;
     }
-
     /**
      * @return Client
      */
@@ -135,7 +120,6 @@ class BuckarooClient
     {
         return $this->client;
     }
-
     /**
      * @param string $websiteKey
      * @param string $secretKey
@@ -148,7 +132,6 @@ class BuckarooClient
         if ($websiteKey && $secretKey) {
             return new DefaultConfig($websiteKey, $secretKey, $mode);
         }
-
         throw new BuckarooException(null, "Config is missing.");
     }
 }

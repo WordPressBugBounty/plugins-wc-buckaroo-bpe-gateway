@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,14 +15,12 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Services\ServiceListParameters;
 
 use BuckarooDeps\Buckaroo\Models\ServiceList;
-
 abstract class ServiceListParameter
 {
     /**
@@ -36,7 +35,6 @@ abstract class ServiceListParameter
      * @var array
      */
     protected array $data;
-
     /**
      * @param ServiceListParameter $serviceListParameter
      */
@@ -45,7 +43,6 @@ abstract class ServiceListParameter
         $this->serviceListParameter = $serviceListParameter;
         $this->serviceList = $this->serviceListParameter->data();
     }
-
     /**
      * @return ServiceList
      */
@@ -53,7 +50,6 @@ abstract class ServiceListParameter
     {
         return $this->serviceList;
     }
-
     /**
      * @param int|null $groupKey
      * @param string|null $groupType
@@ -64,14 +60,8 @@ abstract class ServiceListParameter
     protected function appendParameter(?int $groupKey, ?string $groupType, string $name, $value)
     {
         if (!is_null($value)) {
-            $this->serviceList->appendParameter([
-                "Name" => $name,
-                "Value" => $value,
-                "GroupType" => (is_null($groupType))? "" : $groupType,
-                "GroupID" => (is_null($groupKey))? "" : $groupKey,
-            ]);
+            $this->serviceList->appendParameter(["Name" => $name, "Value" => $value, "GroupType" => is_null($groupType) ? "" : $groupType, "GroupID" => is_null($groupKey) ? "" : $groupKey]);
         }
-
         return $this;
     }
 }

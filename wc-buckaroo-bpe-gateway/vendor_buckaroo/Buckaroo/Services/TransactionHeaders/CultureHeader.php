@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,14 +15,12 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Services\TransactionHeaders;
 
 use BuckarooDeps\Buckaroo\Config\Config;
-
 /**
  *
  */
@@ -42,19 +41,15 @@ class CultureHeader extends TransactionHeader
     public function __construct(TransactionHeader $transactionHeader, Config $config)
     {
         $this->config = $config;
-
         parent::__construct($transactionHeader);
     }
-
     /**
      * @return array
      */
     public function getHeaders(): array
     {
         $headers = $this->transactionHeader->getHeaders();
-
         $headers[] = "Culture: " . $this->config->culture();
-
         return $headers;
     }
 }

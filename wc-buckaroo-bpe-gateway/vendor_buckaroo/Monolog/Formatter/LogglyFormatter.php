@@ -1,14 +1,14 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Formatter;
 
 /**
@@ -26,7 +26,6 @@ class LogglyFormatter extends JsonFormatter
     {
         parent::__construct($batchMode, $appendNewline);
     }
-
     /**
      * Appends the 'timestamp' parameter for indexing by Loggly.
      *
@@ -35,11 +34,10 @@ class LogglyFormatter extends JsonFormatter
      */
     public function format(array $record): string
     {
-        if (isset($record["datetime"]) && ($record["datetime"] instanceof \DateTimeInterface)) {
-            $record["timestamp"] = $record["datetime"]->format("Y-m-d\TH:i:s.uO");
+        if (isset($record["datetime"]) && $record["datetime"] instanceof \DateTimeInterface) {
+            $record["timestamp"] = $record["datetime"]->format("Y-m-d\\TH:i:s.uO");
             unset($record["datetime"]);
         }
-
         return parent::format($record);
     }
 }

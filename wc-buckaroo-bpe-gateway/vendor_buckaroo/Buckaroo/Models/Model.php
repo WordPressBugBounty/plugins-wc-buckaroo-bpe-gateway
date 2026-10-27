@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,14 +15,12 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Models;
 
 use BuckarooDeps\Buckaroo\Resources\Arrayable;
-
 abstract class Model implements Arrayable
 {
     /**
@@ -31,20 +30,17 @@ abstract class Model implements Arrayable
     {
         $this->setProperties($values);
     }
-
     /**
      * @param $property
      * @return null
      */
     public function __get($property)
     {
-        if (property_exists($this, $property) && isset($this->$property)) {
-            return $this->$property;
+        if (property_exists($this, $property) && isset($this->{$property})) {
+            return $this->{$property};
         }
-
         return null;
     }
-
     /**
      * @param $property
      * @param $value
@@ -53,12 +49,10 @@ abstract class Model implements Arrayable
     public function __set($property, $value)
     {
         if (property_exists($this, $property)) {
-            $this->$property = $value;
+            $this->{$property} = $value;
         }
-
         return $this;
     }
-
     /**
      * @return array
      */
@@ -66,7 +60,6 @@ abstract class Model implements Arrayable
     {
         return get_object_vars($this);
     }
-
     /**
      * @param array|null $data
      * @return $this
@@ -75,13 +68,11 @@ abstract class Model implements Arrayable
     {
         if ($data) {
             foreach ($data ?? [] as $property => $value) {
-                $this->$property = $value;
+                $this->{$property} = $value;
             }
         }
-
         return $this;
     }
-
     /**
      * @param $propertyName
      * @return string
@@ -90,31 +81,27 @@ abstract class Model implements Arrayable
     {
         return ucfirst($propertyName);
     }
-
     /**
      * @return array
      */
-    public function toArray() : array
+    public function toArray(): array
     {
         return $this->recursiveToArray(get_object_vars($this));
     }
-
     /**
      * @param array $array
      * @return array
      */
-    private function recursiveToArray(array $array) : array
+    private function recursiveToArray(array $array): array
     {
         foreach ($array as $key => $value) {
             if (is_array($value)) {
                 $array[$key] = $this->recursiveToArray($value);
             }
-
             if (is_a($value, Arrayable::class)) {
                 $array[$key] = $value->toArray();
             }
         }
-
         return $array;
     }
 }

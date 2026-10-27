@@ -1,14 +1,14 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Handler;
 
 use BuckarooDeps\Monolog\Logger;
@@ -17,14 +17,13 @@ use BuckarooDeps\Monolog\Formatter\FormatterInterface;
 use BuckarooDeps\Monolog\Formatter\LineFormatter;
 use Swift_Message;
 use Swift;
-
 /**
  * SwiftMailerHandler uses Swift_Mailer to send the emails
  *
  * @author Gyula Sallai
  *
  * @phpstan-import-type Record from \BuckarooDeps\Monolog\Logger
- * @deprecated Since BuckarooDeps\Monolog 2.6. Use SymfonyMailerHandler instead.
+ * @deprecated Since Monolog 2.6. Use SymfonyMailerHandler instead.
  */
 class SwiftMailerHandler extends MailHandler
 {
@@ -32,7 +31,6 @@ class SwiftMailerHandler extends MailHandler
     protected $mailer;
     /** @var Swift_Message|callable(string, Record[]): Swift_Message */
     private $messageTemplate;
-
     /**
      * @psalm-param Swift_Message|callable(string, Record[]): Swift_Message $message
      *
@@ -42,13 +40,10 @@ class SwiftMailerHandler extends MailHandler
     public function __construct(\Swift_Mailer $mailer, $message, $level = Logger::ERROR, bool $bubble = true)
     {
         parent::__construct($level, $bubble);
-
-        @trigger_error('The SwiftMailerHandler is deprecated since BuckarooDeps\Monolog 2.6. Use SymfonyMailerHandler instead.', E_USER_DEPRECATED);
-
+        @trigger_error('The SwiftMailerHandler is deprecated since Monolog 2.6. Use SymfonyMailerHandler instead.', E_USER_DEPRECATED);
         $this->mailer = $mailer;
         $this->messageTemplate = $message;
     }
-
     /**
      * {@inheritDoc}
      */
@@ -56,7 +51,6 @@ class SwiftMailerHandler extends MailHandler
     {
         $this->mailer->send($this->buildMessage($content, $records));
     }
-
     /**
      * Gets the formatter for the Swift_Message subject.
      *
@@ -66,7 +60,6 @@ class SwiftMailerHandler extends MailHandler
     {
         return new LineFormatter($format);
     }
-
     /**
      * Creates instance of Swift_Message to be sent
      *
@@ -85,22 +78,18 @@ class SwiftMailerHandler extends MailHandler
         } elseif (is_callable($this->messageTemplate)) {
             $message = ($this->messageTemplate)($content, $records);
         }
-
         if (!$message instanceof Swift_Message) {
             $record = reset($records);
             throw new \InvalidArgumentException('Could not resolve message as instance of Swift_Message or a callable returning it' . ($record ? Utils::getRecordMessageForException($record) : ''));
         }
-
         if ($records) {
             $subjectFormatter = $this->getSubjectFormatter($message->getSubject());
             $message->setSubject($subjectFormatter->format($this->getHighestRecord($records)));
         }
-
         $mime = 'text/plain';
         if ($this->isHtmlBody($content)) {
             $mime = 'text/html';
         }
-
         $message->setBody($content, $mime);
         /** @phpstan-ignore-next-line */
         if (version_compare(Swift::VERSION, '6.0.0', '>=')) {
@@ -109,7 +98,6 @@ class SwiftMailerHandler extends MailHandler
             /** @phpstan-ignore-next-line */
             $message->setDate(time());
         }
-
         return $message;
     }
 }

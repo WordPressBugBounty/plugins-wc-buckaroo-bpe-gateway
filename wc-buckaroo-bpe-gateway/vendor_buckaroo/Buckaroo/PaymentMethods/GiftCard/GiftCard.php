@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\GiftCard;
 
 use BuckarooDeps\Buckaroo\Models\Model;
@@ -26,7 +26,6 @@ use BuckarooDeps\Buckaroo\PaymentMethods\GiftCard\Models\PayPayload;
 use BuckarooDeps\Buckaroo\PaymentMethods\GiftCard\Models\Refund;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class GiftCard extends PayablePaymentMethod
 {
     /**
@@ -36,12 +35,9 @@ class GiftCard extends PayablePaymentMethod
     public function pay(?Model $model = null): TransactionResponse
     {
         $this->setPayPayload();
-
         $pay = new Pay($this->payload);
-
         return parent::pay($model ?? $pay);
     }
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -50,21 +46,16 @@ class GiftCard extends PayablePaymentMethod
     {
         return parent::refund($model ?? new Refund($this->payload));
     }
-
     /**
      * @return TransactionResponse
      */
     public function payRedirect(): TransactionResponse
     {
         $this->payModel = PayPayload::class;
-
         $pay = new PayPayload($this->payload);
-
         $this->setPayPayload();
-
         return $this->postRequest();
     }
-
     /**
      * @param Model|null $model
      * @return PayablePaymentMethod|mixed
@@ -73,7 +64,6 @@ class GiftCard extends PayablePaymentMethod
     {
         return parent::payRemainder(new Pay($this->payload));
     }
-
     /**
      * @return string
      * @throws \Exception
@@ -83,7 +73,6 @@ class GiftCard extends PayablePaymentMethod
         if (isset($this->payload['name'])) {
             return $this->payload['name'];
         }
-
         return 'giftcard';
     }
 }

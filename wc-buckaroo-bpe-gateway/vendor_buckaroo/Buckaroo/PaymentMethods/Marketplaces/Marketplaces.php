@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,63 +15,49 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Marketplaces;
 
 use BuckarooDeps\Buckaroo\Models\Payload\DataRequestPayload;
 use BuckarooDeps\Buckaroo\PaymentMethods\Interfaces\Combinable;
 use BuckarooDeps\Buckaroo\PaymentMethods\Marketplaces\Models\ServiceList;
 use BuckarooDeps\Buckaroo\PaymentMethods\PaymentMethod;
-
 class Marketplaces extends PaymentMethod implements Combinable
 {
     /**
      * @var string
      */
     protected string $paymentName = 'Marketplaces';
-
     /**
      * @return Marketplaces|mixed
      */
     public function split()
     {
         $serviceList = new ServiceList($this->payload);
-
         $this->setServiceList('Split', $serviceList);
-
         $this->request->setPayload(new DataRequestPayload($this->payload));
-
         return $this->dataRequest();
     }
-
     /**
      * @return Marketplaces|mixed
      */
     public function transfer()
     {
         $serviceList = new ServiceList($this->payload);
-
         $this->setServiceList('Transfer', $serviceList);
-
         $this->request->setPayload(new DataRequestPayload($this->payload));
-
         return $this->dataRequest();
     }
-
     /**
      * @return Marketplaces|mixed
      */
     public function refundSupplementary()
     {
         $serviceList = new ServiceList($this->payload);
-
         $this->setServiceList('RefundSupplementary', $serviceList);
-
         $this->request->setPayload(new DataRequestPayload($this->payload));
-
         return $this->dataRequest();
     }
 }

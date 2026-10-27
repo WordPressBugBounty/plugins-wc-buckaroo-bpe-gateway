@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Rfc4122;
 
 use DateTimeImmutable;
@@ -25,12 +23,9 @@ use BuckarooDeps\Ramsey\Uuid\Rfc4122\FieldsInterface as Rfc4122FieldsInterface;
 use BuckarooDeps\Ramsey\Uuid\Type\Integer as IntegerObject;
 use BuckarooDeps\Ramsey\Uuid\Uuid;
 use Throwable;
-
 use function hexdec;
 use function str_pad;
-
 use const STR_PAD_LEFT;
-
 /**
  * DCE Security version, or version 2, UUIDs include local domain identifier,
  * local ID for the specified domain, and node values that are combined into a
@@ -58,22 +53,13 @@ final class UuidV2 extends Uuid implements UuidInterface
      * @param TimeConverterInterface $timeConverter The time converter to use
      *     for converting timestamps extracted from a UUID to unix timestamps
      */
-    public function __construct(
-        Rfc4122FieldsInterface $fields,
-        NumberConverterInterface $numberConverter,
-        CodecInterface $codec,
-        TimeConverterInterface $timeConverter
-    ) {
+    public function __construct(Rfc4122FieldsInterface $fields, NumberConverterInterface $numberConverter, CodecInterface $codec, TimeConverterInterface $timeConverter)
+    {
         if ($fields->getVersion() !== Uuid::UUID_TYPE_DCE_SECURITY) {
-            throw new InvalidArgumentException(
-                'Fields used to create a UuidV2 must represent a '
-                . 'version 2 (DCE Security) UUID'
-            );
+            throw new InvalidArgumentException('Fields used to create a UuidV2 must represent a ' . 'version 2 (DCE Security) UUID');
         }
-
         parent::__construct($fields, $numberConverter, $codec, $timeConverter);
     }
-
     /**
      * Returns a DateTimeInterface object representing the timestamp associated
      * with the UUID
@@ -96,19 +82,12 @@ final class UuidV2 extends Uuid implements UuidInterface
     public function getDateTime(): DateTimeInterface
     {
         $time = $this->timeConverter->convertTime($this->fields->getTimestamp());
-
         try {
-            return new DateTimeImmutable(
-                '@'
-                . $time->getSeconds()->toString()
-                . '.'
-                . str_pad($time->getMicroseconds()->toString(), 6, '0', STR_PAD_LEFT)
-            );
+            return new DateTimeImmutable('@' . $time->getSeconds()->toString() . '.' . str_pad($time->getMicroseconds()->toString(), 6, '0', STR_PAD_LEFT));
         } catch (Throwable $e) {
             throw new DateTimeException($e->getMessage(), (int) $e->getCode(), $e);
         }
     }
-
     /**
      * Returns the local domain used to create this version 2 UUID
      */
@@ -116,10 +95,8 @@ final class UuidV2 extends Uuid implements UuidInterface
     {
         /** @var Rfc4122FieldsInterface $fields */
         $fields = $this->getFields();
-
         return (int) hexdec($fields->getClockSeqLow()->toString());
     }
-
     /**
      * Returns the string name of the local domain
      */
@@ -127,7 +104,6 @@ final class UuidV2 extends Uuid implements UuidInterface
     {
         return Uuid::DCE_DOMAIN_NAMES[$this->getLocalDomain()];
     }
-
     /**
      * Returns the local identifier for the domain used to create this version 2 UUID
      */
@@ -135,9 +111,6 @@ final class UuidV2 extends Uuid implements UuidInterface
     {
         /** @var Rfc4122FieldsInterface $fields */
         $fields = $this->getFields();
-
-        return new IntegerObject(
-            $this->numberConverter->fromHex($fields->getTimeLow()->toString())
-        );
+        return new IntegerObject($this->numberConverter->fromHex($fields->getTimeLow()->toString()));
     }
 }

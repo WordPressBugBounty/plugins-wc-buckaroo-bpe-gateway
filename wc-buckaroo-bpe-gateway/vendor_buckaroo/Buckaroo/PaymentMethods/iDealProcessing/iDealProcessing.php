@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,12 +15,10 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\PaymentMethods\iDealProcessing;
 
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
@@ -28,13 +27,11 @@ use BuckarooDeps\Buckaroo\PaymentMethods\iDealProcessing\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Services\TraitHelpers\HasIssuers;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class iDealProcessing extends PayablePaymentMethod
 {
     use HasIssuers {
         issuers as traitIssuers;
     }
-
     /**
      * @var string
      */
@@ -43,7 +40,6 @@ class iDealProcessing extends PayablePaymentMethod
      * @var array|string[]
      */
     protected array $requiredConfigFields = ['currency', 'returnURL', 'returnURLCancel', 'pushURL'];
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -52,7 +48,6 @@ class iDealProcessing extends PayablePaymentMethod
     {
         return parent::pay($model ?? new Pay($this->payload));
     }
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -61,7 +56,6 @@ class iDealProcessing extends PayablePaymentMethod
     {
         return parent::payRemainder($model ?? new Pay($this->payload));
     }
-
     /**
      * @return array
      * @throws BuckarooException
@@ -69,7 +63,6 @@ class iDealProcessing extends PayablePaymentMethod
     public function issuers(): array
     {
         $this->serviceVersion = 2;
-
         return $this->traitIssuers();
     }
 }

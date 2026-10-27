@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,12 +15,10 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\Resources\Constants;
 
 class ResponseStatus
@@ -36,7 +35,6 @@ class ResponseStatus
     public const BUCKAROO_STATUSCODE_PENDING_APPROVAL = '794';
     public const BUCKAROO_STATUSCODE_CANCELLED_BY_USER = '890';
     public const BUCKAROO_STATUSCODE_CANCELLED_BY_MERCHANT = '891';
-
     public const BUCKAROO_AUTHORIZE_TYPE_CANCEL = 'I014';
     public const BUCKAROO_AUTHORIZE_TYPE_ACCEPT = 'I013';
     public const BUCKAROO_AUTHORIZE_TYPE_GROUP_TRANSACTION = 'I150';

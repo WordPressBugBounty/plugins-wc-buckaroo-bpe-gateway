@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,43 +15,28 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
- * Class to create the security header for BuckarooDeps\Buckaroo
+ * Class to create the security header for Buckaroo
  * https://dev.buckaroo.nl/Apis/Description/json
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\Services\TransactionHeaders;
 
 use BuckarooDeps\Buckaroo\Config\Config;
 use BuckarooDeps\Buckaroo\Handlers\HMAC\Generator;
-
 class HmacHeader extends TransactionHeader
 {
     protected Generator $hmacGenerator;
-
-    public function __construct(
-        TransactionHeader $transactionHeader,
-        Config $config,
-        string $requestUri,
-        string $content,
-        string $httpMethod,
-        string $nonce = '',
-        int $timeStamp = 0
-    ) {
+    public function __construct(TransactionHeader $transactionHeader, Config $config, string $requestUri, string $content, string $httpMethod, string $nonce = '', int $timeStamp = 0)
+    {
         $this->hmacGenerator = new Generator($config, $content, $requestUri, $httpMethod);
-
         parent::__construct($transactionHeader);
     }
-
     public function getHeaders(): array
     {
         $headers = $this->transactionHeader->getHeaders();
-
         $headers[] = "Authorization: hmac " . $this->hmacGenerator->generate();
-
         return $headers;
     }
 }

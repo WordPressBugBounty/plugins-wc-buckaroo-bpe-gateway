@@ -4,7 +4,6 @@ namespace BuckarooDeps\Psr\Http\Client;
 
 use BuckarooDeps\Psr\Http\Message\RequestInterface;
 use BuckarooDeps\Psr\Http\Message\ResponseInterface;
-
 interface ClientInterface
 {
     /**

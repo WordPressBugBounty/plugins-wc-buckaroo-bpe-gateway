@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,16 +15,13 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\Transaction\Response;
 
 use BuckarooDeps\Buckaroo\Resources\Constants\ResponseStatus;
-
 class TransactionResponse extends Response
 {
     /**
@@ -33,7 +31,6 @@ class TransactionResponse extends Response
     {
         return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_SUCCESS;
     }
-
     /**
      * @return bool
      */
@@ -41,16 +38,13 @@ class TransactionResponse extends Response
     {
         return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_FAILED;
     }
-
     /**
      * @return bool
      */
     public function isCanceled(): bool
     {
-        return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_CANCELLED_BY_USER
-            || $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_CANCELLED_BY_MERCHANT;
+        return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_CANCELLED_BY_USER || $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_CANCELLED_BY_MERCHANT;
     }
-
     /**
      * @return bool
      */
@@ -58,7 +52,6 @@ class TransactionResponse extends Response
     {
         return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_WAITING_ON_CONSUMER;
     }
-
     /**
      * @return bool
      */
@@ -66,7 +59,6 @@ class TransactionResponse extends Response
     {
         return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_PENDING_PROCESSING;
     }
-
     /**
      * @return bool
      */
@@ -74,7 +66,6 @@ class TransactionResponse extends Response
     {
         return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_WAITING_ON_USER_INPUT;
     }
-
     /**
      * @return bool
      */
@@ -82,7 +73,6 @@ class TransactionResponse extends Response
     {
         return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_REJECTED;
     }
-
     /**
      * @return bool
      */
@@ -90,7 +80,6 @@ class TransactionResponse extends Response
     {
         return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_PENDING_APPROVAL;
     }
-
     /**
      * @return bool
      */
@@ -98,7 +87,6 @@ class TransactionResponse extends Response
     {
         return $this->getStatusCode() == ResponseStatus::BUCKAROO_STATUSCODE_VALIDATION_FAILURE;
     }
-
     /**
      * @param string|null $key
      * @return array|mixed
@@ -109,22 +97,17 @@ class TransactionResponse extends Response
             if (isset($this->data[$key])) {
                 return $this->data[$key];
             }
-
             return null;
         }
-
         return $this->data;
     }
-
     /**
      * @return bool
      */
     public function hasRedirect(): bool
     {
-        return !empty($this->data['RequiredAction']['RedirectURL'])
-            && $this->data['RequiredAction']['Name'] == 'Redirect';
+        return !empty($this->data['RequiredAction']['RedirectURL']) && $this->data['RequiredAction']['Name'] == 'Redirect';
     }
-
     /**
      * @return string
      */
@@ -133,10 +116,8 @@ class TransactionResponse extends Response
         if ($this->hasRedirect()) {
             return $this->data['RequiredAction']['RedirectURL'];
         }
-
         return '';
     }
-
     /**
      * @return string
      */
@@ -144,7 +125,6 @@ class TransactionResponse extends Response
     {
         return $this->data['Services'][0]['Name'];
     }
-
     /**
      * @return string
      */
@@ -152,7 +132,6 @@ class TransactionResponse extends Response
     {
         return $this->data['Services'][0]['Action'];
     }
-
     /**
      * Get the returned service parameters
      *
@@ -162,20 +141,15 @@ class TransactionResponse extends Response
     {
         if (!empty($this->data['Services'][0]['Parameters'])) {
             $parameters = $this->data['Services'][0]['Parameters'];
-
             $params = [];
-
             foreach ($parameters as $key => $parameter) {
                 // key to lowercase to be consistent with PaymentResult version of getServiceParameters
                 $params[strtolower($parameter['Name'])] = $parameter['Value'];
             }
-
             return $params;
         }
-
         return [];
     }
-
     /**
      * @return array
      */
@@ -183,19 +157,14 @@ class TransactionResponse extends Response
     {
         if (!empty($this->data['CustomParameters']['List'])) {
             $parameters = $this->data['CustomParameters']['List'];
-
             $params = [];
-
             foreach ($parameters as $key => $parameter) {
                 $params[$parameter['Name']] = $parameter['Value'];
             }
-
             return $params;
         }
-
         return [];
     }
-
     /**
      * @return array
      */
@@ -203,19 +172,14 @@ class TransactionResponse extends Response
     {
         if (!empty($this->data['AdditionalParameters']['AdditionalParameter'])) {
             $parameters = $this->data['AdditionalParameters']['AdditionalParameter'];
-
             $params = [];
-
             foreach ($parameters as $key => $parameter) {
                 $params[$parameter['Name']] = $parameter['Value'];
             }
-
             return $params;
         }
-
         return [];
     }
-
     /**
      * @return string
      */
@@ -223,7 +187,6 @@ class TransactionResponse extends Response
     {
         return $this->data['Key'];
     }
-
     /**
      * @return string
      */
@@ -231,35 +194,29 @@ class TransactionResponse extends Response
     {
         return $this->data['PaymentKey'];
     }
-
     /**
      * @return string
      */
     public function getToken(): string
     {
         $params = $this->getAdditionalParameters();
-
         return trim($params['token']);
     }
-
     /**
      * @return string
      */
     public function getSignature(): string
     {
         $params = $this->getAdditionalParameters();
-
         return trim($params['signature']);
     }
-
     /**
      * @return string
      */
     public function getAmount(): string
     {
-        return (string)$this->data['AmountDebit'];
+        return (string) $this->data['AmountDebit'];
     }
-
     /**
      * @return string
      */
@@ -267,7 +224,6 @@ class TransactionResponse extends Response
     {
         return $this->data['Currency'];
     }
-
     /**
      * @return string
      */
@@ -275,7 +231,6 @@ class TransactionResponse extends Response
     {
         return $this->data['Invoice'];
     }
-
     /**
      * @return int|null
      */
@@ -284,10 +239,8 @@ class TransactionResponse extends Response
         if (!empty($this->data['Status']['Code']['Code'])) {
             return $this->data['Status']['Code']['Code'];
         }
-
         return null;
     }
-
     /**
      * @return string|null
      */
@@ -296,20 +249,16 @@ class TransactionResponse extends Response
         if (!empty($this->data['Status']['SubCode']['Code'])) {
             return $this->data['Status']['SubCode']['Code'];
         }
-
         return null;
     }
-
     /**
      * @return bool
      */
     public function hasSomeError(): bool
     {
         $getError = $this->getSomeError();
-
         return !empty($getError);
     }
-
     /**
      * @return string
      */
@@ -317,46 +266,32 @@ class TransactionResponse extends Response
     {
         if ($this->hasError()) {
             $error = $this->getFirstError();
-
             return $error['ErrorMessage'];
         }
-
         if ($this->hasConsumerMessage()) {
             return $this->getConsumerMessage();
         }
-
         if ($this->hasMessage()) {
             return $this->getMessage();
         }
-
         if ($this->hasSubCodeMessage()) {
             return $this->getSubCodeMessage();
         }
-
         return '';
     }
-
     /**
      * @return bool
      */
     public function hasError(): bool
     {
-        return !empty($this->data['RequestErrors']) && (
-            !empty($this->data['RequestErrors']['ChannelErrors']) ||
-            !empty($this->data['RequestErrors']['ServiceErrors']) ||
-            !empty($this->data['RequestErrors']['ActionErrors']) ||
-            !empty($this->data['RequestErrors']['ParameterErrors']) ||
-            !empty($this->data['RequestErrors']['CustomParameterErrors'])
-        );
+        return !empty($this->data['RequestErrors']) && (!empty($this->data['RequestErrors']['ChannelErrors']) || !empty($this->data['RequestErrors']['ServiceErrors']) || !empty($this->data['RequestErrors']['ActionErrors']) || !empty($this->data['RequestErrors']['ParameterErrors']) || !empty($this->data['RequestErrors']['CustomParameterErrors']));
     }
-
     /**
      * @return array
      */
     public function getFirstError(): array
     {
         $errorTypes = ['ChannelErrors', 'ServiceErrors', 'ActionErrors', 'ParameterErrors', 'CustomParameterErrors'];
-
         if ($this->hasError()) {
             foreach ($errorTypes as $errorType) {
                 if (!empty($this->data['RequestErrors'][$errorType])) {
@@ -364,10 +299,8 @@ class TransactionResponse extends Response
                 }
             }
         }
-
         return [];
     }
-
     /**
      * @return bool
      */
@@ -375,7 +308,6 @@ class TransactionResponse extends Response
     {
         return !empty($this->data['Message']);
     }
-
     /**
      * @return string
      */
@@ -383,7 +315,6 @@ class TransactionResponse extends Response
     {
         return $this->hasMessage() ? $this->data['Message'] : '';
     }
-
     /**
      * @return bool
      */
@@ -391,7 +322,6 @@ class TransactionResponse extends Response
     {
         return !empty($this->data['ConsumerMessage']['HtmlText']);
     }
-
     /**
      * @return string
      */
@@ -400,10 +330,8 @@ class TransactionResponse extends Response
         if ($this->hasConsumerMessage()) {
             return $this->data['ConsumerMessage']['HtmlText'];
         }
-
         return '';
     }
-
     /**
      * @return bool
      */
@@ -411,7 +339,6 @@ class TransactionResponse extends Response
     {
         return !empty($this->data['Status']['SubCode']['Description']);
     }
-
     /**
      * @return string
      */
@@ -420,10 +347,8 @@ class TransactionResponse extends Response
         if ($this->hasSubCodeMessage()) {
             return $this->data['Status']['SubCode']['Description'];
         }
-
         return '';
     }
-
     /**
      * @return string
      */
@@ -431,7 +356,6 @@ class TransactionResponse extends Response
     {
         return $this->data['CustomerName'];
     }
-
     /**
      * @param string $key
      * @return mixed

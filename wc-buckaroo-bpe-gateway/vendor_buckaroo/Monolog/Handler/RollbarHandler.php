@@ -1,20 +1,19 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Handler;
 
 use Rollbar\RollbarLogger;
 use Throwable;
 use BuckarooDeps\Monolog\Logger;
-
 /**
  * Sends errors to Rollbar
  *
@@ -37,39 +36,24 @@ class RollbarHandler extends AbstractProcessingHandler
      * @var RollbarLogger
      */
     protected $rollbarLogger;
-
     /** @var string[] */
-    protected $levelMap = [
-        Logger::DEBUG     => 'debug',
-        Logger::INFO      => 'info',
-        Logger::NOTICE    => 'info',
-        Logger::WARNING   => 'warning',
-        Logger::ERROR     => 'error',
-        Logger::CRITICAL  => 'critical',
-        Logger::ALERT     => 'critical',
-        Logger::EMERGENCY => 'critical',
-    ];
-
+    protected $levelMap = [Logger::DEBUG => 'debug', Logger::INFO => 'info', Logger::NOTICE => 'info', Logger::WARNING => 'warning', Logger::ERROR => 'error', Logger::CRITICAL => 'critical', Logger::ALERT => 'critical', Logger::EMERGENCY => 'critical'];
     /**
      * Records whether any log records have been added since the last flush of the rollbar notifier
      *
      * @var bool
      */
     private $hasRecords = false;
-
     /** @var bool */
     protected $initialized = false;
-
     /**
      * @param RollbarLogger $rollbarLogger RollbarLogger object constructed with valid token
      */
     public function __construct(RollbarLogger $rollbarLogger, $level = Logger::ERROR, bool $bubble = true)
     {
         $this->rollbarLogger = $rollbarLogger;
-
         parent::__construct($level, $bubble);
     }
-
     /**
      * {@inheritDoc}
      */
@@ -80,15 +64,8 @@ class RollbarHandler extends AbstractProcessingHandler
             register_shutdown_function(array($this, 'close'));
             $this->initialized = true;
         }
-
         $context = $record['context'];
-        $context = array_merge($context, $record['extra'], [
-            'level' => $this->levelMap[$record['level']],
-            'monolog_level' => $record['level_name'],
-            'channel' => $record['channel'],
-            'datetime' => $record['datetime']->format('U'),
-        ]);
-
+        $context = array_merge($context, $record['extra'], ['level' => $this->levelMap[$record['level']], 'monolog_level' => $record['level_name'], 'channel' => $record['channel'], 'datetime' => $record['datetime']->format('U')]);
         if (isset($context['exception']) && $context['exception'] instanceof Throwable) {
             $exception = $context['exception'];
             unset($context['exception']);
@@ -96,13 +73,10 @@ class RollbarHandler extends AbstractProcessingHandler
         } else {
             $toLog = $record['message'];
         }
-
         // @phpstan-ignore-next-line
         $this->rollbarLogger->log($context['level'], $toLog, $context);
-
         $this->hasRecords = true;
     }
-
     public function flush(): void
     {
         if ($this->hasRecords) {
@@ -110,7 +84,6 @@ class RollbarHandler extends AbstractProcessingHandler
             $this->hasRecords = false;
         }
     }
-
     /**
      * {@inheritDoc}
      */
@@ -118,14 +91,12 @@ class RollbarHandler extends AbstractProcessingHandler
     {
         $this->flush();
     }
-
     /**
      * {@inheritDoc}
      */
     public function reset()
     {
         $this->flush();
-
         parent::reset();
     }
 }

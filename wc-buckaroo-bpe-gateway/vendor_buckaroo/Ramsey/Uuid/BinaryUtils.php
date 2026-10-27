@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid;
 
 /**
@@ -35,10 +33,8 @@ class BinaryUtils
     {
         $clockSeq = $clockSeq & 0x3fff;
         $clockSeq |= 0x8000;
-
         return $clockSeq;
     }
-
     /**
      * Applies the RFC 4122 version number to the 16-bit `time_hi_and_version` field
      *
@@ -55,9 +51,8 @@ class BinaryUtils
      */
     public static function applyVersion(int $timeHi, int $version): int
     {
-        $timeHi = $timeHi & 0x0fff;
+        $timeHi = $timeHi & 0xfff;
         $timeHi |= $version << 12;
-
         return $timeHi;
     }
 }

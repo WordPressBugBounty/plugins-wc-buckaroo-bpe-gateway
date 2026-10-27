@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods;
 
 use BuckarooDeps\Buckaroo\Models\Model;
@@ -27,7 +27,6 @@ use BuckarooDeps\Buckaroo\Transaction\Client;
 use BuckarooDeps\Buckaroo\Transaction\Request\TransactionRequest;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
 use BuckarooDeps\Psr\Log\LoggerInterface;
-
 /**
  *
  */
@@ -41,7 +40,6 @@ abstract class PaymentMethod implements PaymentInterface
      * @var Client
      */
     protected Client $client;
-
     /**
      * @var string
      */
@@ -54,7 +52,6 @@ abstract class PaymentMethod implements PaymentInterface
      * @var array
      */
     protected array $payload;
-
     /**
      * @var array|string[]
      */
@@ -67,7 +64,6 @@ abstract class PaymentMethod implements PaymentInterface
      * @var int
      */
     protected int $serviceVersion = 0;
-
     /**
      * @var Combinable
      */
@@ -76,12 +72,10 @@ abstract class PaymentMethod implements PaymentInterface
      * @var bool
      */
     protected bool $isManually = false;
-
     /**
      * @var string|null
      */
     protected ?string $serviceCode;
-
     /**
      * @param Client $client
      * @param string|null $serviceCode
@@ -89,11 +83,9 @@ abstract class PaymentMethod implements PaymentInterface
     public function __construct(Client $client, ?string $serviceCode)
     {
         $this->client = $client;
-
-        $this->request = new TransactionRequest;
+        $this->request = new TransactionRequest();
         $this->serviceCode = $serviceCode;
     }
-
     /**
      * @param array $payload
      * @return $this
@@ -103,12 +95,9 @@ abstract class PaymentMethod implements PaymentInterface
     {
         //When custom config pass into the payload
         $this->client->config()->merge($payload);
-
         $this->payload = array_merge($this->client->config()->get($this->requiredConfigFields), $payload);
-
         return $this;
     }
-
     /**
      * @return $this|mixed
      */
@@ -117,13 +106,8 @@ abstract class PaymentMethod implements PaymentInterface
         if ($this->isManually) {
             return $this;
         }
-
-        return $this->client->post(
-            $this->request,
-            TransactionResponse::class
-        );
+        return $this->client->post($this->request, TransactionResponse::class);
     }
-
     /**
      * @return $this|mixed
      */
@@ -132,13 +116,8 @@ abstract class PaymentMethod implements PaymentInterface
         if ($this->isManually) {
             return $this;
         }
-
-        return $this->client->dataRequest(
-            $this->request,
-            TransactionResponse::class
-        );
+        return $this->client->dataRequest($this->request, TransactionResponse::class);
     }
-
     /**
      * @param string $action
      * @param Model|null $model
@@ -147,12 +126,9 @@ abstract class PaymentMethod implements PaymentInterface
     protected function setServiceList(?string $action, ?Model $model = null): PaymentMethod
     {
         $serviceList = new ServiceList($this->paymentName(), $this->serviceVersion(), $action, $model);
-
         $this->request->getServices()->pushServiceList($serviceList);
-
         return $this;
     }
-
     /**
      * @return string
      */
@@ -160,7 +136,6 @@ abstract class PaymentMethod implements PaymentInterface
     {
         return $this->paymentName;
     }
-
     /**
      * @return int
      */
@@ -168,17 +143,14 @@ abstract class PaymentMethod implements PaymentInterface
     {
         return $this->serviceVersion;
     }
-
     /**
      * @return PaymentInterface
      */
     public function setServiceVersion(int $serviceVersion): PaymentInterface
     {
         $this->serviceVersion = $serviceVersion;
-
         return $this;
     }
-
     /**
      * @param bool|null $isManually
      * @return $this
@@ -188,10 +160,8 @@ abstract class PaymentMethod implements PaymentInterface
         if ($isManually !== null) {
             $this->isManually = $isManually;
         }
-
         return $this;
     }
-
     /**
      * @param Combinable $combinablePayment
      * @return $this
@@ -199,22 +169,17 @@ abstract class PaymentMethod implements PaymentInterface
     public function combinePayment(Combinable $combinablePayment)
     {
         $this->combinablePayment = $combinablePayment;
-
         $payload_data = array_filter($combinablePayment->request->data(), function ($key) {
             return !in_array($key, ['Services']);
         }, ARRAY_FILTER_USE_KEY);
-
         foreach ($payload_data as $key => $value) {
             $this->request->setData($key, $value);
         }
-
         foreach ($this->combinablePayment->request->getServices()->serviceList() as $serviceList) {
             $this->request->getServices()->pushServiceList($serviceList);
         }
-
         return $this;
     }
-
     public function request(): TransactionRequest
     {
         return $this->request;

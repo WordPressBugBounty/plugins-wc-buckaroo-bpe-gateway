@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Lazy;
 
 use DateTimeInterface;
@@ -24,15 +22,13 @@ use BuckarooDeps\Ramsey\Uuid\Type\Hexadecimal;
 use BuckarooDeps\Ramsey\Uuid\Type\Integer as IntegerObject;
 use BuckarooDeps\Ramsey\Uuid\UuidFactory;
 use BuckarooDeps\Ramsey\Uuid\UuidInterface;
-use BuckarooDeps_BuckarooDeps_BuckarooDeps_ValueError;
-
+use ValueError;
 use function assert;
 use function bin2hex;
 use function hex2bin;
 use function sprintf;
 use function str_replace;
 use function substr;
-
 /**
  * Lazy version of a UUID: its format has not been determined yet, so it is mostly only usable for string/bytes
  * conversion. This object optimizes instantiation, serialization and string conversion time, at the cost of
@@ -62,36 +58,21 @@ final class LazyUuidFromString implements UuidInterface
     private $uuid;
     /** @var UuidInterface|null */
     private $unwrapped;
-
     /** @psalm-param non-empty-string $uuid */
     public function __construct(string $uuid)
     {
         $this->uuid = $uuid;
     }
-
     /** @psalm-pure */
     public static function fromBytes(string $bytes): self
     {
         $base16Uuid = bin2hex($bytes);
-
-        return new self(
-            substr($base16Uuid, 0, 8)
-            . '-'
-            . substr($base16Uuid, 8, 4)
-            . '-'
-            . substr($base16Uuid, 12, 4)
-            . '-'
-            . substr($base16Uuid, 16, 4)
-            . '-'
-            . substr($base16Uuid, 20, 12)
-        );
+        return new self(substr($base16Uuid, 0, 8) . '-' . substr($base16Uuid, 8, 4) . '-' . substr($base16Uuid, 12, 4) . '-' . substr($base16Uuid, 16, 4) . '-' . substr($base16Uuid, 20, 12));
     }
-
     public function serialize(): string
     {
         return $this->uuid;
     }
-
     /**
      * @return array{string: string}
      *
@@ -101,7 +82,6 @@ final class LazyUuidFromString implements UuidInterface
     {
         return ['string' => $this->uuid];
     }
-
     /**
      * {@inheritDoc}
      *
@@ -113,7 +93,6 @@ final class LazyUuidFromString implements UuidInterface
     {
         $this->uuid = $serialized;
     }
-
     /**
      * @param array{string: string} $data
      *
@@ -123,20 +102,16 @@ final class LazyUuidFromString implements UuidInterface
     {
         // @codeCoverageIgnoreStart
         if (!isset($data['string'])) {
-            throw new BuckarooDeps_BuckarooDeps_BuckarooDeps_ValueError(sprintf('%s(): Argument #1 ($data) is invalid', __METHOD__));
+            throw new ValueError(sprintf('%s(): Argument #1 ($data) is invalid', __METHOD__));
         }
         // @codeCoverageIgnoreEnd
-
         $this->unserialize($data['string']);
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getNumberConverter(): NumberConverterInterface
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getNumberConverter();
+        return ($this->unwrapped ?? $this->unwrap())->getNumberConverter();
     }
-
     /**
      * {@inheritDoc}
      *
@@ -144,123 +119,89 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getFieldsHex(): array
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getFieldsHex();
+        return ($this->unwrapped ?? $this->unwrap())->getFieldsHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getClockSeqHiAndReservedHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getClockSeqHiAndReservedHex();
+        return ($this->unwrapped ?? $this->unwrap())->getClockSeqHiAndReservedHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getClockSeqLowHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getClockSeqLowHex();
+        return ($this->unwrapped ?? $this->unwrap())->getClockSeqLowHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getClockSequenceHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getClockSequenceHex();
+        return ($this->unwrapped ?? $this->unwrap())->getClockSequenceHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getDateTime(): DateTimeInterface
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getDateTime();
+        return ($this->unwrapped ?? $this->unwrap())->getDateTime();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getLeastSignificantBitsHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getLeastSignificantBitsHex();
+        return ($this->unwrapped ?? $this->unwrap())->getLeastSignificantBitsHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getMostSignificantBitsHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getMostSignificantBitsHex();
+        return ($this->unwrapped ?? $this->unwrap())->getMostSignificantBitsHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getNodeHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getNodeHex();
+        return ($this->unwrapped ?? $this->unwrap())->getNodeHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getTimeHiAndVersionHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getTimeHiAndVersionHex();
+        return ($this->unwrapped ?? $this->unwrap())->getTimeHiAndVersionHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getTimeLowHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getTimeLowHex();
+        return ($this->unwrapped ?? $this->unwrap())->getTimeLowHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getTimeMidHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getTimeMidHex();
+        return ($this->unwrapped ?? $this->unwrap())->getTimeMidHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getTimestampHex(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getTimestampHex();
+        return ($this->unwrapped ?? $this->unwrap())->getTimestampHex();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getUrn(): string
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getUrn();
+        return ($this->unwrapped ?? $this->unwrap())->getUrn();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getVariant(): ?int
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getVariant();
+        return ($this->unwrapped ?? $this->unwrap())->getVariant();
     }
-
     /** @psalm-suppress DeprecatedMethod */
     public function getVersion(): ?int
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getVersion();
+        return ($this->unwrapped ?? $this->unwrap())->getVersion();
     }
-
     public function compareTo(UuidInterface $other): int
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->compareTo($other);
+        return ($this->unwrapped ?? $this->unwrap())->compareTo($other);
     }
-
     public function equals(?object $other): bool
     {
-        if (! $other instanceof UuidInterface) {
+        if (!$other instanceof UuidInterface) {
             return false;
         }
-
         return $this->uuid === $other->toString();
     }
-
     /**
      * {@inheritDoc}
      *
@@ -273,40 +214,30 @@ final class LazyUuidFromString implements UuidInterface
         /** @phpstan-ignore-next-line PHPStan complains that this is not a non-empty-string. */
         return (string) hex2bin(str_replace('-', '', $this->uuid));
     }
-
     public function getFields(): FieldsInterface
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getFields();
+        return ($this->unwrapped ?? $this->unwrap())->getFields();
     }
-
     public function getHex(): Hexadecimal
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getHex();
+        return ($this->unwrapped ?? $this->unwrap())->getHex();
     }
-
     public function getInteger(): IntegerObject
     {
-        return ($this->unwrapped ?? $this->unwrap())
-            ->getInteger();
+        return ($this->unwrapped ?? $this->unwrap())->getInteger();
     }
-
     public function toString(): string
     {
         return $this->uuid;
     }
-
     public function __toString(): string
     {
         return $this->uuid;
     }
-
     public function jsonSerialize(): string
     {
         return $this->uuid;
     }
-
     /**
      * @deprecated Use {@see UuidInterface::getFields()} to get a
      *     {@see FieldsInterface} instance. If it is a {@see Rfc4122FieldsInterface}
@@ -321,16 +252,9 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getClockSeqHiAndReserved(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
-        return $instance->getNumberConverter()
-            ->fromHex(
-                $instance->getFields()
-                    ->getClockSeqHiAndReserved()
-                    ->toString()
-            );
+        $instance = $this->unwrapped ?? $this->unwrap();
+        return $instance->getNumberConverter()->fromHex($instance->getFields()->getClockSeqHiAndReserved()->toString());
     }
-
     /**
      * @deprecated Use {@see UuidInterface::getFields()} to get a
      *     {@see FieldsInterface} instance. If it is a {@see Rfc4122FieldsInterface}
@@ -345,16 +269,9 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getClockSeqLow(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
-        return $instance->getNumberConverter()
-            ->fromHex(
-                $instance->getFields()
-                    ->getClockSeqLow()
-                    ->toString()
-            );
+        $instance = $this->unwrapped ?? $this->unwrap();
+        return $instance->getNumberConverter()->fromHex($instance->getFields()->getClockSeqLow()->toString());
     }
-
     /**
      * @deprecated Use {@see UuidInterface::getFields()} to get a
      *     {@see FieldsInterface} instance. If it is a {@see Rfc4122FieldsInterface}
@@ -369,16 +286,9 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getClockSequence(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
-        return $instance->getNumberConverter()
-            ->fromHex(
-                $instance->getFields()
-                    ->getClockSeq()
-                    ->toString()
-            );
+        $instance = $this->unwrapped ?? $this->unwrap();
+        return $instance->getNumberConverter()->fromHex($instance->getFields()->getClockSeq()->toString());
     }
-
     /**
      * @deprecated This method will be removed in 5.0.0. There is no direct
      *     alternative, but the same information may be obtained by splitting
@@ -391,12 +301,9 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getLeastSignificantBits(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
-        return $instance->getNumberConverter()
-            ->fromHex(substr($instance->getHex()->toString(), 16));
+        $instance = $this->unwrapped ?? $this->unwrap();
+        return $instance->getNumberConverter()->fromHex(substr($instance->getHex()->toString(), 16));
     }
-
     /**
      * @deprecated This method will be removed in 5.0.0. There is no direct
      *     alternative, but the same information may be obtained by splitting
@@ -409,12 +316,9 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getMostSignificantBits(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
-        return $instance->getNumberConverter()
-            ->fromHex(substr($instance->getHex()->toString(), 0, 16));
+        $instance = $this->unwrapped ?? $this->unwrap();
+        return $instance->getNumberConverter()->fromHex(substr($instance->getHex()->toString(), 0, 16));
     }
-
     /**
      * @deprecated Use {@see UuidInterface::getFields()} to get a
      *     {@see FieldsInterface} instance. If it is a {@see Rfc4122FieldsInterface}
@@ -429,16 +333,9 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getNode(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
-        return $instance->getNumberConverter()
-            ->fromHex(
-                $instance->getFields()
-                    ->getNode()
-                    ->toString()
-            );
+        $instance = $this->unwrapped ?? $this->unwrap();
+        return $instance->getNumberConverter()->fromHex($instance->getFields()->getNode()->toString());
     }
-
     /**
      * @deprecated Use {@see UuidInterface::getFields()} to get a
      *     {@see FieldsInterface} instance. If it is a {@see Rfc4122FieldsInterface}
@@ -453,16 +350,9 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getTimeHiAndVersion(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
-        return $instance->getNumberConverter()
-            ->fromHex(
-                $instance->getFields()
-                    ->getTimeHiAndVersion()
-                    ->toString()
-            );
+        $instance = $this->unwrapped ?? $this->unwrap();
+        return $instance->getNumberConverter()->fromHex($instance->getFields()->getTimeHiAndVersion()->toString());
     }
-
     /**
      * @deprecated Use {@see UuidInterface::getFields()} to get a
      *     {@see FieldsInterface} instance. If it is a {@see Rfc4122FieldsInterface}
@@ -477,16 +367,9 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getTimeLow(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
-        return $instance->getNumberConverter()
-            ->fromHex(
-                $instance->getFields()
-                    ->getTimeLow()
-                    ->toString()
-            );
+        $instance = $this->unwrapped ?? $this->unwrap();
+        return $instance->getNumberConverter()->fromHex($instance->getFields()->getTimeLow()->toString());
     }
-
     /**
      * @deprecated Use {@see UuidInterface::getFields()} to get a
      *     {@see FieldsInterface} instance. If it is a {@see Rfc4122FieldsInterface}
@@ -501,16 +384,9 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getTimeMid(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
-        return $instance->getNumberConverter()
-            ->fromHex(
-                $instance->getFields()
-                    ->getTimeMid()
-                    ->toString()
-            );
+        $instance = $this->unwrapped ?? $this->unwrap();
+        return $instance->getNumberConverter()->fromHex($instance->getFields()->getTimeMid()->toString());
     }
-
     /**
      * @deprecated Use {@see UuidInterface::getFields()} to get a
      *     {@see FieldsInterface} instance. If it is a {@see Rfc4122FieldsInterface}
@@ -525,39 +401,28 @@ final class LazyUuidFromString implements UuidInterface
      */
     public function getTimestamp(): string
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
+        $instance = $this->unwrapped ?? $this->unwrap();
         $fields = $instance->getFields();
-
         if ($fields->getVersion() !== 1) {
             throw new UnsupportedOperationException('Not a time-based UUID');
         }
-
-        return $instance->getNumberConverter()
-            ->fromHex($fields->getTimestamp()->toString());
+        return $instance->getNumberConverter()->fromHex($fields->getTimestamp()->toString());
     }
-
     public function toUuidV1(): UuidV1
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
+        $instance = $this->unwrapped ?? $this->unwrap();
         if ($instance instanceof UuidV1) {
             return $instance;
         }
-
         assert($instance instanceof UuidV6);
-
         return $instance->toUuidV1();
     }
-
     public function toUuidV6(): UuidV6
     {
-        $instance = ($this->unwrapped ?? $this->unwrap());
-
+        $instance = $this->unwrapped ?? $this->unwrap();
         assert($instance instanceof UuidV6);
-
         return $instance;
     }
-
     /**
      * @psalm-suppress ImpureMethodCall the retrieval of the factory is a clear violation of purity here: this is a
      *                                  known pitfall of the design of this library, where a value object contains
@@ -569,7 +434,6 @@ final class LazyUuidFromString implements UuidInterface
      */
     private function unwrap(): UuidInterface
     {
-        return $this->unwrapped = (new UuidFactory())
-            ->fromString($this->uuid);
+        return $this->unwrapped = (new UuidFactory())->fromString($this->uuid);
     }
 }

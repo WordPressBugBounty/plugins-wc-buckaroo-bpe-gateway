@@ -5,40 +5,29 @@ namespace BuckarooDeps\Buckaroo\PaymentMethods\Afterpay\Models;
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Afterpay\Service\ParameterKeys\ArticleAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Traits\CountableGroupKey;
-
 class Refund extends ServiceParameter
 {
     use CountableGroupKey;
-
     /**
      * @var array|string[]
      */
     private array $countableProperties = ['articles'];
-
     /**
      * @var string
      */
     protected string $merchantImageUrl;
-
     /**
      * @var string
      */
     protected string $summaryImageUrl;
-
     /**
      * @var array
      */
     protected array $articles = [];
-
     /**
      * @var array|\string[][]
      */
-    protected array $groupData = [
-        'articles' => [
-            'groupType' => 'Article',
-        ],
-    ];
-
+    protected array $groupData = ['articles' => ['groupType' => 'Article']];
     /**
      * @param array|null $articles
      * @return array
@@ -50,7 +39,6 @@ class Refund extends ServiceParameter
                 $this->articles[] = new ArticleAdapter(new Article($article));
             }
         }
-
         return $this->articles;
     }
 }

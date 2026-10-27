@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Paypal\Models;
 
 use BuckarooDeps\Buckaroo\Models\Person;
@@ -25,7 +25,6 @@ use BuckarooDeps\Buckaroo\Models\Phone;
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Paypal\Service\ParameterKeys\AddressAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Paypal\Service\ParameterKeys\PhoneAdapter;
-
 class ExtraInfo extends ServiceParameter
 {
     /**
@@ -40,7 +39,6 @@ class ExtraInfo extends ServiceParameter
      * @var Person
      */
     protected Person $customer;
-
     /**
      * @var string
      */
@@ -49,7 +47,6 @@ class ExtraInfo extends ServiceParameter
      * @var bool
      */
     protected bool $addressOverride;
-
     /**
      * @param $address
      * @return AddressAdapter
@@ -59,10 +56,8 @@ class ExtraInfo extends ServiceParameter
         if (is_array($address)) {
             $this->address = new AddressAdapter(new Address($address));
         }
-
         return $this->address;
     }
-
     /**
      * @param $customer
      * @return Person
@@ -72,10 +67,8 @@ class ExtraInfo extends ServiceParameter
         if (is_array($customer)) {
             $this->customer = new Person($customer);
         }
-
         return $this->customer;
     }
-
     /**
      * @param $phone
      * @return PhoneAdapter
@@ -85,7 +78,6 @@ class ExtraInfo extends ServiceParameter
         if (is_array($phone)) {
             $this->phone = new PhoneAdapter(new Phone($phone));
         }
-
         return $this->phone;
     }
 }

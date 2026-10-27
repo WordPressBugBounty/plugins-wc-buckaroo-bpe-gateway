@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Rfc4122;
 
 /**
@@ -25,12 +23,10 @@ trait VersionTrait
      * Returns the version
      */
     abstract public function getVersion(): ?int;
-
     /**
      * Returns true if these fields represent a nil UUID
      */
     abstract public function isNil(): bool;
-
     /**
      * Returns true if the version matches one of those defined by RFC 4122
      *
@@ -41,7 +37,6 @@ trait VersionTrait
         if ($this->isNil()) {
             return true;
         }
-
         switch ($this->getVersion()) {
             case 1:
             case 2:
@@ -51,7 +46,6 @@ trait VersionTrait
             case 6:
                 return true;
         }
-
         return false;
     }
 }

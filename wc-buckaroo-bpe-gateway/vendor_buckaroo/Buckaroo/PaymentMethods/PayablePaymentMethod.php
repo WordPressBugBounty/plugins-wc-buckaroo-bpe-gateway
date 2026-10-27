@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,16 +15,14 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods;
 
 use BuckarooDeps\Buckaroo\Models\Model;
 use BuckarooDeps\Buckaroo\Models\Payload\PayPayload;
 use BuckarooDeps\Buckaroo\Models\Payload\RefundPayload;
-
 /**
  *
  */
@@ -37,7 +36,6 @@ abstract class PayablePaymentMethod extends PaymentMethod
      * @var string
      */
     protected string $refundModel = RefundPayload::class;
-
     /**
      * @param Model|null $model
      * @return PayablePaymentMethod|mixed
@@ -45,15 +43,12 @@ abstract class PayablePaymentMethod extends PaymentMethod
     public function pay(?Model $model = null)
     {
         $this->setPayPayload();
-
         $this->setServiceList('Pay', $model);
-
         //TODO
         //Create validator class that validates specific request
         //$request->validate();
         return $this->postRequest();
     }
-
     /**
      * @param Model|null $model
      * @return PayablePaymentMethod|mixed
@@ -61,12 +56,9 @@ abstract class PayablePaymentMethod extends PaymentMethod
     public function payRemainder(?Model $model = null)
     {
         $this->setPayPayload();
-
         $this->setServiceList('PayRemainder', $model);
-
         return $this->postRequest();
     }
-
     /**
      * @param Model|null $model
      * @return PayablePaymentMethod|mixed
@@ -74,33 +66,25 @@ abstract class PayablePaymentMethod extends PaymentMethod
     public function refund(?Model $model = null)
     {
         $this->setRefundPayload();
-
         $this->setServiceList('Refund', $model);
-
         return $this->postRequest();
     }
-
     /**
      * @return $this
      */
     protected function setPayPayload()
     {
         $payPayload = new $this->payModel($this->payload);
-
         $this->request->setPayload($payPayload);
-
         return $this;
     }
-
     /**
      * @return $this
      */
     protected function setRefundPayload()
     {
         $refundPayload = new $this->refundModel($this->payload);
-
         $this->request->setPayload($refundPayload);
-
         return $this;
     }
 }

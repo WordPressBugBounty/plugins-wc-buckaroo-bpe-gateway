@@ -1,20 +1,19 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Handler;
 
 use BuckarooDeps\Monolog\Logger;
 use BuckarooDeps\Monolog\ResettableInterface;
 use BuckarooDeps\Psr\Log\LogLevel;
-
 /**
  * Base Handler class providing basic level/bubble support
  *
@@ -32,7 +31,6 @@ abstract class AbstractHandler extends Handler implements ResettableInterface
     protected $level = Logger::DEBUG;
     /** @var bool */
     protected $bubble = true;
-
     /**
      * @param int|string $level  The minimum logging level at which this handler will be triggered
      * @param bool       $bubble Whether the messages that are handled can bubble up the stack or not
@@ -44,7 +42,6 @@ abstract class AbstractHandler extends Handler implements ResettableInterface
         $this->setLevel($level);
         $this->bubble = $bubble;
     }
-
     /**
      * {@inheritDoc}
      */
@@ -52,7 +49,6 @@ abstract class AbstractHandler extends Handler implements ResettableInterface
     {
         return $record['level'] >= $this->level;
     }
-
     /**
      * Sets minimum logging level at which this handler will be triggered.
      *
@@ -62,10 +58,8 @@ abstract class AbstractHandler extends Handler implements ResettableInterface
     public function setLevel($level): self
     {
         $this->level = Logger::toMonologLevel($level);
-
         return $this;
     }
-
     /**
      * Gets minimum logging level at which this handler will be triggered.
      *
@@ -77,7 +71,6 @@ abstract class AbstractHandler extends Handler implements ResettableInterface
     {
         return $this->level;
     }
-
     /**
      * Sets the bubbling behavior.
      *
@@ -88,10 +81,8 @@ abstract class AbstractHandler extends Handler implements ResettableInterface
     public function setBubble(bool $bubble): self
     {
         $this->bubble = $bubble;
-
         return $this;
     }
-
     /**
      * Gets the bubbling behavior.
      *
@@ -102,7 +93,6 @@ abstract class AbstractHandler extends Handler implements ResettableInterface
     {
         return $this->bubble;
     }
-
     /**
      * {@inheritDoc}
      */

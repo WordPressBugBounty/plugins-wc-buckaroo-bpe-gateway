@@ -9,13 +9,10 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Generator;
 
 use BuckarooDeps\Ramsey\Uuid\UuidInterface;
-
 /**
  * A name generator generates strings of binary data created by hashing together
  * a namespace with a name, according to a hashing algorithm

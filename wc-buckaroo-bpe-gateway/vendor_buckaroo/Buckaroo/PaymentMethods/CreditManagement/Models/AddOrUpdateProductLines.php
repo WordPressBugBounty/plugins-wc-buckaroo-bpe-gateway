@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,25 +15,21 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\CreditManagement\Models;
 
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\CreditManagement\Service\ParameterKeys\ArticleAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Traits\CountableGroupKey;
-
 class AddOrUpdateProductLines extends ServiceParameter
 {
     use CountableGroupKey;
-
     /**
      * @var array|string[]
      */
     private array $countableProperties = ['articles'];
-
     /**
      * @var string
      */
@@ -41,16 +38,10 @@ class AddOrUpdateProductLines extends ServiceParameter
      * @var array
      */
     protected array $articles = [];
-
     /**
      * @var array|\string[][]
      */
-    protected array $groupData = [
-        'articles' => [
-            'groupType' => 'ProductLine',
-        ],
-    ];
-
+    protected array $groupData = ['articles' => ['groupType' => 'ProductLine']];
     /**
      * @param array|null $articles
      * @return array
@@ -62,7 +53,6 @@ class AddOrUpdateProductLines extends ServiceParameter
                 $this->articles[] = new ArticleAdapter(new Article($article));
             }
         }
-
         return $this->articles;
     }
 }

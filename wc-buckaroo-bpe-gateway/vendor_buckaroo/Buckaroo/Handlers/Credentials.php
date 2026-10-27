@@ -1,4 +1,5 @@
 <?php
+
 /*
  *
  *  * NOTICE OF LICENSE
@@ -15,11 +16,10 @@
  *  * versions in the future. If you wish to customize this module for your
  *  * needs please contact support@buckaroo.nl for more information.
  *  *
- *  * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ *  * @copyright Copyright (c) Buckaroo B.V.
  *  * @license   https://tldrlegal.com/license/mit-license
  *
  */
-
 namespace BuckarooDeps\Buckaroo\Handlers;
 
 use BuckarooDeps\Buckaroo\Config\Config;
@@ -27,7 +27,6 @@ use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
 use BuckarooDeps\Buckaroo\Models\ServiceList;
 use BuckarooDeps\Buckaroo\Transaction\Client;
 use BuckarooDeps\Buckaroo\Transaction\Request\TransactionRequest;
-
 class Credentials
 {
     /**
@@ -38,7 +37,6 @@ class Credentials
      * @var Config
      */
     protected Config $config;
-
     /**
      * @param Client $client
      * @param Config $config
@@ -48,26 +46,21 @@ class Credentials
         $this->client = $client;
         $this->config = $config;
     }
-
     /**
      * @return bool
      */
     public function confirm(): bool
     {
         $serviceList = new ServiceList('ideal', 2, 'Specification');
-
-        $request = new TransactionRequest;
-
+        $request = new TransactionRequest();
         try {
             $response = $this->client->specification('ideal', 2, $request);
         } catch (BuckarooException $e) {
             return false;
         }
-
         if ($response->getHttpResponse()->getStatusCode() == 200) {
             return true;
         }
-
         return false;
     }
 }

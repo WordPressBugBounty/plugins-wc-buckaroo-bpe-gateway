@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,32 +15,24 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\CreditManagement\Models;
 
 use BuckarooDeps\Buckaroo\Models\Debtor;
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\CreditManagement\Service\ParameterKeys\DebtorInfoAdapter;
-
 class DebtorInfo extends ServiceParameter
 {
     /**
      * @var DebtorInfoAdapter
      */
     protected DebtorInfoAdapter $debtor;
-
     /**
      * @var array|\string[][]
      */
-    protected array $groupData = [
-        'debtor' => [
-            'groupType' => 'Debtor',
-        ],
-    ];
-
+    protected array $groupData = ['debtor' => ['groupType' => 'Debtor']];
     /**
      * @param $debtor
      * @return DebtorInfoAdapter
@@ -49,7 +42,6 @@ class DebtorInfo extends ServiceParameter
         if (is_array($debtor)) {
             $this->debtor = new DebtorInfoAdapter(new Debtor($debtor));
         }
-
         return $this->debtor;
     }
 }

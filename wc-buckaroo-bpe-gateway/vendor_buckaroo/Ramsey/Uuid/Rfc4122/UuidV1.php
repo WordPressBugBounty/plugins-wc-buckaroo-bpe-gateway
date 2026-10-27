@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Rfc4122;
 
 use DateTimeImmutable;
@@ -24,11 +22,8 @@ use BuckarooDeps\Ramsey\Uuid\Exception\InvalidArgumentException;
 use BuckarooDeps\Ramsey\Uuid\Rfc4122\FieldsInterface as Rfc4122FieldsInterface;
 use BuckarooDeps\Ramsey\Uuid\Uuid;
 use Throwable;
-
 use function str_pad;
-
 use const STR_PAD_LEFT;
-
 /**
  * Time-based, or version 1, UUIDs include timestamp, clock sequence, and node
  * values that are combined into a 128-bit unsigned integer
@@ -48,22 +43,13 @@ final class UuidV1 extends Uuid implements UuidInterface
      * @param TimeConverterInterface $timeConverter The time converter to use
      *     for converting timestamps extracted from a UUID to unix timestamps
      */
-    public function __construct(
-        Rfc4122FieldsInterface $fields,
-        NumberConverterInterface $numberConverter,
-        CodecInterface $codec,
-        TimeConverterInterface $timeConverter
-    ) {
+    public function __construct(Rfc4122FieldsInterface $fields, NumberConverterInterface $numberConverter, CodecInterface $codec, TimeConverterInterface $timeConverter)
+    {
         if ($fields->getVersion() !== Uuid::UUID_TYPE_TIME) {
-            throw new InvalidArgumentException(
-                'Fields used to create a UuidV1 must represent a '
-                . 'version 1 (time-based) UUID'
-            );
+            throw new InvalidArgumentException('Fields used to create a UuidV1 must represent a ' . 'version 1 (time-based) UUID');
         }
-
         parent::__construct($fields, $numberConverter, $codec, $timeConverter);
     }
-
     /**
      * Returns a DateTimeInterface object representing the timestamp associated
      * with the UUID
@@ -77,14 +63,8 @@ final class UuidV1 extends Uuid implements UuidInterface
     public function getDateTime(): DateTimeInterface
     {
         $time = $this->timeConverter->convertTime($this->fields->getTimestamp());
-
         try {
-            return new DateTimeImmutable(
-                '@'
-                . $time->getSeconds()->toString()
-                . '.'
-                . str_pad($time->getMicroseconds()->toString(), 6, '0', STR_PAD_LEFT)
-            );
+            return new DateTimeImmutable('@' . $time->getSeconds()->toString() . '.' . str_pad($time->getMicroseconds()->toString(), 6, '0', STR_PAD_LEFT));
         } catch (Throwable $e) {
             throw new DateTimeException($e->getMessage(), (int) $e->getCode(), $e);
         }

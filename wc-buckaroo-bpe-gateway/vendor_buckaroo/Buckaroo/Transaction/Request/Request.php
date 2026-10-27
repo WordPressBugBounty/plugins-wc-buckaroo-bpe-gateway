@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,18 +15,15 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\Transaction\Request;
 
 use ArrayAccess;
 use BuckarooDeps\Buckaroo\Resources\Arrayable;
 use JsonSerializable;
-
 class Request implements JsonSerializable, ArrayAccess, Arrayable
 {
     /**
@@ -36,7 +34,6 @@ class Request implements JsonSerializable, ArrayAccess, Arrayable
      * @var array
      */
     protected array $headers = [];
-
     /**
      * @param $offset
      * @param $value
@@ -50,39 +47,33 @@ class Request implements JsonSerializable, ArrayAccess, Arrayable
             $this->data[$offset] = $value;
         }
     }
-
     /** Implement ArrayAccess */
     public function offsetExists($offset): bool
     {
         return isset($this->data[$offset]);
     }
-
     /** Implement ArrayAccess */
     public function offsetUnset($offset): void
     {
         unset($this->data[$offset]);
     }
-
     /** Implement ArrayAccess */
-    #[\BuckarooDeps_ReturnTypeWillChange]
+    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         return isset($this->data[$offset]) ? $this->data[$offset] : null;
     }
-
     /** Implement JsonSerializable */
-    #[\BuckarooDeps_ReturnTypeWillChange]
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return $this->data;
     }
-
     /** Implement Arrayable */
     public function toArray(): array
     {
         return $this->data;
     }
-
     /**
      * @return string
      */
@@ -90,7 +81,6 @@ class Request implements JsonSerializable, ArrayAccess, Arrayable
     {
         return json_encode($this->toArray());
     }
-
     /**
      * @param string $name
      * @param string $value
@@ -99,7 +89,6 @@ class Request implements JsonSerializable, ArrayAccess, Arrayable
     {
         $this->headers[strtolower($name)] = $value;
     }
-
     /**
      * @param  string $name
      * @return string
@@ -109,10 +98,8 @@ class Request implements JsonSerializable, ArrayAccess, Arrayable
         if (isset($this->headers[strtolower($name)])) {
             return $this->headers[strtolower($name)];
         }
-
         return null;
     }
-
     /**
      * @return array [ string ]
      */
@@ -122,7 +109,6 @@ class Request implements JsonSerializable, ArrayAccess, Arrayable
             return $key . ': ' . $value;
         }, $this->headers);
     }
-
     /**
      * @return array
      */

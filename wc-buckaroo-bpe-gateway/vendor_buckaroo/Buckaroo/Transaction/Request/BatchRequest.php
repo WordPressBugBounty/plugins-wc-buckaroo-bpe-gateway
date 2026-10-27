@@ -11,7 +11,6 @@ class BatchRequest extends Request
      * @var array
      */
     protected array $transactions;
-
     /**
      * @param array $transactions
      */
@@ -19,7 +18,6 @@ class BatchRequest extends Request
     {
         $this->transactions = $transactions;
     }
-
     /**
      * @return string
      */
@@ -28,7 +26,6 @@ class BatchRequest extends Request
         $data = array_map(function ($transaction) {
             return $transaction->request()->toArray();
         }, $this->transactions);
-
         return json_encode($data);
     }
 }

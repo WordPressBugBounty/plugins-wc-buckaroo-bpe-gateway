@@ -9,19 +9,15 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Generator;
 
 use BuckarooDeps\Ramsey\Uuid\Exception\NameException;
 use BuckarooDeps\Ramsey\Uuid\UuidInterface;
-
 use function sprintf;
 use function uuid_generate_md5;
 use function uuid_generate_sha1;
 use function uuid_parse;
-
 /**
  * PeclUuidNameGenerator generates strings of binary data from a namespace and a
  * name, using ext-uuid
@@ -36,19 +32,13 @@ class PeclUuidNameGenerator implements NameGeneratorInterface
         switch ($hashAlgorithm) {
             case 'md5':
                 $uuid = uuid_generate_md5($ns->toString(), $name);
-
                 break;
             case 'sha1':
                 $uuid = uuid_generate_sha1($ns->toString(), $name);
-
                 break;
             default:
-                throw new NameException(sprintf(
-                    'Unable to hash namespace and name with algorithm \'%s\'',
-                    $hashAlgorithm
-                ));
+                throw new NameException(sprintf('Unable to hash namespace and name with algorithm \'%s\'', $hashAlgorithm));
         }
-
         return uuid_parse($uuid);
     }
 }

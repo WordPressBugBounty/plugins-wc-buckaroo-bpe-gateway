@@ -1,18 +1,17 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Formatter;
 
 use BuckarooDeps\Monolog\Logger;
-
 /**
  * Serializes a log message according to Wildfire's header requirements
  *
@@ -25,32 +24,20 @@ use BuckarooDeps\Monolog\Logger;
 class WildfireFormatter extends NormalizerFormatter
 {
     /**
-     * Translates BuckarooDeps\Monolog log levels to Wildfire levels.
+     * Translates Monolog log levels to Wildfire levels.
      *
      * @var array<Level, string>
      */
-    private $logLevels = [
-        Logger::DEBUG     => 'LOG',
-        Logger::INFO      => 'INFO',
-        Logger::NOTICE    => 'INFO',
-        Logger::WARNING   => 'WARN',
-        Logger::ERROR     => 'ERROR',
-        Logger::CRITICAL  => 'ERROR',
-        Logger::ALERT     => 'ERROR',
-        Logger::EMERGENCY => 'ERROR',
-    ];
-
+    private $logLevels = [Logger::DEBUG => 'LOG', Logger::INFO => 'INFO', Logger::NOTICE => 'INFO', Logger::WARNING => 'WARN', Logger::ERROR => 'ERROR', Logger::CRITICAL => 'ERROR', Logger::ALERT => 'ERROR', Logger::EMERGENCY => 'ERROR'];
     /**
      * @param string|null $dateFormat The format of the timestamp: one supported by DateTime::format
      */
     public function __construct(?string $dateFormat = null)
     {
         parent::__construct($dateFormat);
-
         // http headers do not like non-ISO-8559-1 characters
         $this->removeJsonEncodeOption(JSON_UNESCAPED_UNICODE);
     }
-
     /**
      * {@inheritDoc}
      *
@@ -68,7 +55,6 @@ class WildfireFormatter extends NormalizerFormatter
             $line = $record['extra']['line'];
             unset($record['extra']['line']);
         }
-
         /** @var mixed[] $record */
         $record = $this->normalize($record);
         $message = ['message' => $record['message']];
@@ -84,35 +70,19 @@ class WildfireFormatter extends NormalizerFormatter
         if (count($message) === 1) {
             $message = reset($message);
         }
-
         if (isset($record['context']['table'])) {
-            $type  = 'TABLE';
-            $label = $record['channel'] .': '. $record['message'];
+            $type = 'TABLE';
+            $label = $record['channel'] . ': ' . $record['message'];
             $message = $record['context']['table'];
         } else {
-            $type  = $this->logLevels[$record['level']];
+            $type = $this->logLevels[$record['level']];
             $label = $record['channel'];
         }
-
         // Create JSON object describing the appearance of the message in the console
-        $json = $this->toJson([
-            [
-                'Type'  => $type,
-                'File'  => $file,
-                'Line'  => $line,
-                'Label' => $label,
-            ],
-            $message,
-        ], $handleError);
-
+        $json = $this->toJson([['Type' => $type, 'File' => $file, 'Line' => $line, 'Label' => $label], $message], $handleError);
         // The message itself is a serialization of the above JSON object + it's length
-        return sprintf(
-            '%d|%s|',
-            strlen($json),
-            $json
-        );
+        return sprintf('%d|%s|', strlen($json), $json);
     }
-
     /**
      * {@inheritDoc}
      *
@@ -122,7 +92,6 @@ class WildfireFormatter extends NormalizerFormatter
     {
         throw new \BadMethodCallException('Batch formatting does not make sense for the WildfireFormatter');
     }
-
     /**
      * {@inheritDoc}
      *
@@ -133,7 +102,6 @@ class WildfireFormatter extends NormalizerFormatter
         if (is_object($data) && !$data instanceof \DateTimeInterface) {
             return $data;
         }
-
         return parent::normalize($data, $depth);
     }
 }

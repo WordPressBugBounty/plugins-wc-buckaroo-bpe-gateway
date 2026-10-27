@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d
+class ComposerStaticInite0767d6efdc4346792a5053a5dcd793b
 {
     public static $prefixLengthsPsr4 = array (
         'B' =>
@@ -217,8 +217,6 @@ class ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d
         'BuckarooDeps\\Buckaroo\\PaymentMethods\\Klarna\\Service\\ParameterKeys\\PhoneAdapter' => __DIR__ . '/../..' . '/vendor_buckaroo/Buckaroo/PaymentMethods/Klarna/Service/ParameterKeys/PhoneAdapter.php',
         'BuckarooDeps\\Buckaroo\\PaymentMethods\\Klarna\\Service\\ParameterKeys\\RecipientAdapter' => __DIR__ . '/../..' . '/vendor_buckaroo/Buckaroo/PaymentMethods/Klarna/Service/ParameterKeys/RecipientAdapter.php',
         'BuckarooDeps\\Buckaroo\\PaymentMethods\\Klarna\\Service\\ParameterKeys\\ShippingInfoAdapter' => __DIR__ . '/../..' . '/vendor_buckaroo/Buckaroo/PaymentMethods/Klarna/Service/ParameterKeys/ShippingInfoAdapter.php',
-        'BuckarooDeps\\Buckaroo\\PaymentMethods\\KnakenPay\\KnakenPay' => __DIR__ . '/../..' . '/vendor_buckaroo/Buckaroo/PaymentMethods/KnakenPay/KnakenPay.php',
-        'BuckarooDeps\\Buckaroo\\PaymentMethods\\KnakenPay\\Models\\Pay' => __DIR__ . '/../..' . '/vendor_buckaroo/Buckaroo/PaymentMethods/KnakenPay/Models/Pay.php',
         'BuckarooDeps\\Buckaroo\\PaymentMethods\\MBWay\\MBWay' => __DIR__ . '/../..' . '/vendor_buckaroo/Buckaroo/PaymentMethods/MBWay/MBWay.php',
         'BuckarooDeps\\Buckaroo\\PaymentMethods\\Marketplaces\\Marketplaces' => __DIR__ . '/../..' . '/vendor_buckaroo/Buckaroo/PaymentMethods/Marketplaces/Marketplaces.php',
         'BuckarooDeps\\Buckaroo\\PaymentMethods\\Marketplaces\\Models\\Marketplace' => __DIR__ . '/../..' . '/vendor_buckaroo/Buckaroo/PaymentMethods/Marketplaces/Models/Marketplace.php',
@@ -379,6 +377,7 @@ class ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d
         'BuckarooDeps\\GuzzleHttp\\Promise\\PromisorInterface' => __DIR__ . '/../..' . '/vendor_buckaroo/GuzzleHttp/Promise/PromisorInterface.php',
         'BuckarooDeps\\GuzzleHttp\\Promise\\RejectedPromise' => __DIR__ . '/../..' . '/vendor_buckaroo/GuzzleHttp/Promise/RejectedPromise.php',
         'BuckarooDeps\\GuzzleHttp\\Promise\\RejectionException' => __DIR__ . '/../..' . '/vendor_buckaroo/GuzzleHttp/Promise/RejectionException.php',
+        'BuckarooDeps\\GuzzleHttp\\Promise\\State' => __DIR__ . '/../..' . '/vendor_buckaroo/GuzzleHttp/Promise/State.php',
         'BuckarooDeps\\GuzzleHttp\\Promise\\TaskQueue' => __DIR__ . '/../..' . '/vendor_buckaroo/GuzzleHttp/Promise/TaskQueue.php',
         'BuckarooDeps\\GuzzleHttp\\Promise\\TaskQueueInterface' => __DIR__ . '/../..' . '/vendor_buckaroo/GuzzleHttp/Promise/TaskQueueInterface.php',
         'BuckarooDeps\\GuzzleHttp\\Promise\\Utils' => __DIR__ . '/../..' . '/vendor_buckaroo/GuzzleHttp/Promise/Utils.php',
@@ -749,6 +748,9 @@ class ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d
         'Buckaroo\\Woocommerce\\Gateways\\Eps\\EpsGateway' => __DIR__ . '/../..' . '/src/Gateways/Eps/EpsGateway.php',
         'Buckaroo\\Woocommerce\\Gateways\\ExpressPaymentManager' => __DIR__ . '/../..' . '/src/Gateways/ExpressPaymentManager.php',
         'Buckaroo\\Woocommerce\\Gateways\\ExpressProductCart' => __DIR__ . '/../..' . '/src/Gateways/ExpressProductCart.php',
+        'Buckaroo\\Woocommerce\\Gateways\\Express\\ExpressAvailability' => __DIR__ . '/../..' . '/src/Gateways/Express/ExpressAvailability.php',
+        'Buckaroo\\Woocommerce\\Gateways\\Express\\ExpressPlacements' => __DIR__ . '/../..' . '/src/Gateways/Express/ExpressPlacements.php',
+        'Buckaroo\\Woocommerce\\Gateways\\Express\\ExpressSettings' => __DIR__ . '/../..' . '/src/Gateways/Express/ExpressSettings.php',
         'Buckaroo\\Woocommerce\\Gateways\\GiftCard\\GiftCardGateway' => __DIR__ . '/../..' . '/src/Gateways/GiftCard/GiftCardGateway.php',
         'Buckaroo\\Woocommerce\\Gateways\\GiftCard\\GiftCardProcessor' => __DIR__ . '/../..' . '/src/Gateways/GiftCard/GiftCardProcessor.php',
         'Buckaroo\\Woocommerce\\Gateways\\Googlepay\\GooglepayButtons' => __DIR__ . '/../..' . '/src/Gateways/Googlepay/GooglepayButtons.php',
@@ -783,7 +785,6 @@ class ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d
         'Buckaroo\\Woocommerce\\Gateways\\PayByBank\\PayByBankProcessor' => __DIR__ . '/../..' . '/src/Gateways/PayByBank/PayByBankProcessor.php',
         'Buckaroo\\Woocommerce\\Gateways\\PayPerEmail\\PayPerEmailGateway' => __DIR__ . '/../..' . '/src/Gateways/PayPerEmail/PayPerEmailGateway.php',
         'Buckaroo\\Woocommerce\\Gateways\\PayPerEmail\\PayPerEmailProcessor' => __DIR__ . '/../..' . '/src/Gateways/PayPerEmail/PayPerEmailProcessor.php',
-        'Buckaroo\\Woocommerce\\Gateways\\Payconiq\\PayconiqGateway' => __DIR__ . '/../..' . '/src/Gateways/Payconiq/PayconiqGateway.php',
         'Buckaroo\\Woocommerce\\Gateways\\PaypalExpress\\PaypalExpressController' => __DIR__ . '/../..' . '/src/Gateways/PaypalExpress/PaypalExpressController.php',
         'Buckaroo\\Woocommerce\\Gateways\\PaypalExpress\\PaypalExpressException' => __DIR__ . '/../..' . '/src/Gateways/PaypalExpress/PaypalExpressException.php',
         'Buckaroo\\Woocommerce\\Gateways\\PaypalExpress\\PaypalExpressOrder' => __DIR__ . '/../..' . '/src/Gateways/PaypalExpress/PaypalExpressOrder.php',
@@ -862,6 +863,7 @@ class ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d
         'Buckaroo\\Woocommerce\\Services\\Logger' => __DIR__ . '/../..' . '/src/Services/Logger.php',
         'Buckaroo\\Woocommerce\\Services\\LoggerStorage' => __DIR__ . '/../..' . '/src/Services/LoggerStorage.php',
         'Buckaroo\\Woocommerce\\Services\\NamedLock' => __DIR__ . '/../..' . '/src/Services/NamedLock.php',
+        'Buckaroo\\Woocommerce\\Services\\PaymentFee' => __DIR__ . '/../..' . '/src/Services/PaymentFee.php',
         'Buckaroo\\Woocommerce\\Services\\Request' => __DIR__ . '/../..' . '/src/Services/Request.php',
         'Buckaroo\\Woocommerce\\Traits\\HandlesWalletPaymentData' => __DIR__ . '/../..' . '/src/Traits/HandlesWalletPaymentData.php',
         'Buckaroo\\Woocommerce\\Traits\\HasDateValidation' => __DIR__ . '/../..' . '/src/Traits/HasDateValidation.php',
@@ -871,9 +873,9 @@ class ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit1dc6f7f7dc3b6af89f173351b9bef42d::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInite0767d6efdc4346792a5053a5dcd793b::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInite0767d6efdc4346792a5053a5dcd793b::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInite0767d6efdc4346792a5053a5dcd793b::$classMap;
 
         }, null, ClassLoader::class);
     }

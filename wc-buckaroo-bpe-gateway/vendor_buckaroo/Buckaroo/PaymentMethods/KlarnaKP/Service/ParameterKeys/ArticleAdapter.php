@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,24 +15,13 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\KlarnaKP\Service\ParameterKeys;
 
 use BuckarooDeps\Buckaroo\Models\Adapters\ServiceParametersKeysAdapter;
-
 class ArticleAdapter extends ServiceParametersKeysAdapter
 {
-    protected array $keys = [
-        'type' => 'ArticleType',
-        'description' => 'ArticleTitle',
-        'identifier' => 'ArticleNumber',
-        'price' => 'ArticlePrice',
-        'quantity' => 'ArticleQuantity',
-        'vatPercentage' => 'ArticleVat',
-        'imageUrl' => 'ArticleImageUrl',
-        'productUrl' => 'ArticleProductUrl',
-    ];
+    protected array $keys = ['type' => 'ArticleType', 'description' => 'ArticleTitle', 'identifier' => 'ArticleNumber', 'price' => 'ArticlePrice', 'quantity' => 'ArticleQuantity', 'vatPercentage' => 'ArticleVat', 'imageUrl' => 'ArticleImageUrl', 'productUrl' => 'ArticleProductUrl'];
 }

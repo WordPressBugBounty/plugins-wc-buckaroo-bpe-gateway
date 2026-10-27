@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,12 +15,10 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\PaymentMethods\SEPA;
 
 use BuckarooDeps\Buckaroo\Models\Model;
@@ -29,7 +28,6 @@ use BuckarooDeps\Buckaroo\PaymentMethods\SEPA\Models\ExtraInfo;
 use BuckarooDeps\Buckaroo\PaymentMethods\SEPA\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\SEPA\Service\ParameterKeys\PayAdapter;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class SEPA extends PayablePaymentMethod implements Combinable
 {
     /**
@@ -40,7 +38,6 @@ class SEPA extends PayablePaymentMethod implements Combinable
      * @var int
      */
     protected int $serviceVersion = 1;
-
     /**
      * @param Model|null $model
      * @return PayablePaymentMethod|mixed
@@ -49,60 +46,44 @@ class SEPA extends PayablePaymentMethod implements Combinable
     {
         return parent::pay($model ?? new PayAdapter(new Pay($this->payload)));
     }
-
     /**
      * @return TransactionResponse
      */
     public function authorize(): TransactionResponse
     {
         $pay = new PayAdapter(new Pay($this->payload));
-
         $this->setPayPayload();
-
         $this->setServiceList('Authorize', $pay);
-
         return $this->postRequest();
     }
-
     /**
      * @return SEPA|mixed
      */
     public function payRecurrent()
     {
         $pay = new PayAdapter(new Pay($this->payload));
-
         $this->setPayPayload();
-
         $this->setServiceList('PayRecurrent', $pay);
-
         return $this->postRequest();
     }
-
     /**
      * @return SEPA|mixed
      */
     public function extraInfo()
     {
         $extraInfo = new PayAdapter(new ExtraInfo($this->payload));
-
         $this->setPayPayload();
-
         $this->setServiceList('Pay,ExtraInfo', $extraInfo);
-
         return $this->postRequest();
     }
-
     /**
      * @return SEPA|mixed
      */
     public function payWithEmandate()
     {
         $pay = new Pay($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('PayWithEmandate', $pay);
-
         return $this->postRequest();
     }
 }

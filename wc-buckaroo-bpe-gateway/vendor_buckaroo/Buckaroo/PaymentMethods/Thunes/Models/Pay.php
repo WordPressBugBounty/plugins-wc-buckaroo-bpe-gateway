@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,33 +15,24 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Thunes\Models;
 
 use BuckarooDeps\Buckaroo\Models\Article;
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Thunes\Service\ParameterKeys\ArticleAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Traits\CountableGroupKey;
-
 class Pay extends ServiceParameter
 {
     use CountableGroupKey;
-
     /**
      * @var array|string[]
      */
     private array $countableProperties = ['articles'];
-
     protected array $articles = [];
-
-    protected array $groupData = [
-        'articles' => [
-            'groupType' => 'Article',
-        ],
-    ];
+    protected array $groupData = ['articles' => ['groupType' => 'Article']];
     public function articles(?array $articles = null)
     {
         if (is_array($articles)) {
@@ -48,7 +40,6 @@ class Pay extends ServiceParameter
                 $this->articles[] = new ArticleAdapter(new Article($article));
             }
         }
-
         return $this->articles;
     }
 }

@@ -1,14 +1,14 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Handler;
 
 use MongoDB\Client;
@@ -18,7 +18,6 @@ use MongoDB\Driver\Manager;
 use BuckarooDeps\Monolog\Formatter\FormatterInterface;
 use BuckarooDeps\Monolog\Formatter\MongoDBFormatter;
 use BuckarooDeps\Monolog\Logger;
-
 /**
  * Logs to a MongoDB database.
  *
@@ -40,7 +39,6 @@ class MongoDBHandler extends AbstractProcessingHandler
     private $manager;
     /** @var string|null */
     private $namespace = null;
-
     /**
      * Constructor.
      *
@@ -53,35 +51,30 @@ class MongoDBHandler extends AbstractProcessingHandler
         if (!($mongodb instanceof Client || $mongodb instanceof Manager)) {
             throw new \InvalidArgumentException('MongoDB\Client or MongoDB\Driver\Manager instance required');
         }
-
         if ($mongodb instanceof Client) {
             $this->collection = method_exists($mongodb, 'getCollection') ? $mongodb->getCollection($database, $collection) : $mongodb->selectCollection($database, $collection);
         } else {
             $this->manager = $mongodb;
             $this->namespace = $database . '.' . $collection;
         }
-
         parent::__construct($level, $bubble);
     }
-
     protected function write(array $record): void
     {
         if (isset($this->collection)) {
             $this->collection->insertOne($record['formatted']);
         }
-
         if (isset($this->manager, $this->namespace)) {
-            $bulk = new BulkWrite;
+            $bulk = new BulkWrite();
             $bulk->insert($record["formatted"]);
             $this->manager->executeBulkWrite($this->namespace, $bulk);
         }
     }
-
     /**
      * {@inheritDoc}
      */
     protected function getDefaultFormatter(): FormatterInterface
     {
-        return new MongoDBFormatter;
+        return new MongoDBFormatter();
     }
 }

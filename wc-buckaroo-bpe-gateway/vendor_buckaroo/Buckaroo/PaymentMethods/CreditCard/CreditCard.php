@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\CreditCard;
 
 use BuckarooDeps\Buckaroo\PaymentMethods\CreditCard\Models\CardData;
@@ -26,7 +26,6 @@ use BuckarooDeps\Buckaroo\PaymentMethods\CreditCard\Models\SessionData;
 use BuckarooDeps\Buckaroo\PaymentMethods\Interfaces\Combinable;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class CreditCard extends PayablePaymentMethod implements Combinable
 {
     /**
@@ -35,160 +34,116 @@ class CreditCard extends PayablePaymentMethod implements Combinable
     public function payEncrypted(): TransactionResponse
     {
         $cardData = new CardData($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('PayEncrypted', $cardData);
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function authorizeWithToken(): TransactionResponse
     {
         $cardData = new SessionData($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('AuthorizeWithToken', $cardData);
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function payWithToken(): TransactionResponse
     {
         $cardData = new SessionData($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('PayWithToken', $cardData);
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function payRemainderWithToken(): TransactionResponse
     {
         $cardData = new SessionData($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('PayRemainderWithToken', $cardData);
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function authorizeEncrypted(): TransactionResponse
     {
         $cardData = new CardData($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('AuthorizeEncrypted', $cardData);
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function payWithSecurityCode(): TransactionResponse
     {
         $securityCode = new SecurityCode($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('PayWithSecurityCode', $securityCode);
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function authorizeWithSecurityCode(): TransactionResponse
     {
         $securityCode = new SecurityCode($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('AuthorizeWithSecurityCode', $securityCode);
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function authorize(): TransactionResponse
     {
         $this->setPayPayload();
-
         $this->setServiceList('Authorize');
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function capture(): TransactionResponse
     {
         $this->setPayPayload();
-
         $this->setServiceList('Capture');
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function payRecurrent(): TransactionResponse
     {
         $this->setPayPayload();
-
         $this->setServiceList('PayRecurrent');
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function payRemainderEncrypted(): TransactionResponse
     {
         $cardData = new CardData($this->payload);
-
         $this->setPayPayload();
-
         $this->setServiceList('PayRemainderEncrypted', $cardData);
-
         return $this->postRequest();
     }
-
     /**
      * @return TransactionResponse
      */
     public function cancelAuthorize(): TransactionResponse
     {
         $this->setRefundPayload();
-
         $this->setServiceList('CancelAuthorize');
-
         return $this->postRequest();
     }
-
     /**
      * @return string
      * @throws \Exception
@@ -198,7 +153,6 @@ class CreditCard extends PayablePaymentMethod implements Combinable
         if (isset($this->payload['name'])) {
             return $this->payload['name'];
         }
-
         throw new \Exception('Missing creditcard name');
     }
 }

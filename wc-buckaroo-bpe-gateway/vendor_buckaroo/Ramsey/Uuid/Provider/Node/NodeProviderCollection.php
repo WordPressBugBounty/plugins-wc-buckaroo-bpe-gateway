@@ -9,15 +9,12 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Provider\Node;
 
 use BuckarooDeps\Ramsey\Collection\AbstractCollection;
 use BuckarooDeps\Ramsey\Uuid\Provider\NodeProviderInterface;
 use BuckarooDeps\Ramsey\Uuid\Type\Hexadecimal;
-
 /**
  * A collection of NodeProviderInterface objects
  *
@@ -29,7 +26,6 @@ class NodeProviderCollection extends AbstractCollection
     {
         return NodeProviderInterface::class;
     }
-
     /**
      * Re-constructs the object from its serialized form
      *
@@ -42,20 +38,9 @@ class NodeProviderCollection extends AbstractCollection
     public function unserialize($serialized): void
     {
         /** @var array<array-key, NodeProviderInterface> $data */
-        $data = unserialize($serialized, [
-            'allowed_classes' => [
-                Hexadecimal::class,
-                RandomNodeProvider::class,
-                StaticNodeProvider::class,
-                SystemNodeProvider::class,
-            ],
-        ]);
-
-        $this->data = array_filter(
-            $data,
-            function ($unserialized): bool {
-                return $unserialized instanceof NodeProviderInterface;
-            }
-        );
+        $data = unserialize($serialized, ['allowed_classes' => [Hexadecimal::class, RandomNodeProvider::class, StaticNodeProvider::class, SystemNodeProvider::class]]);
+        $this->data = array_filter($data, function ($unserialized): bool {
+            return $unserialized instanceof NodeProviderInterface;
+        });
     }
 }

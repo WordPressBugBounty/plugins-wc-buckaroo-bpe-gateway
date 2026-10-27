@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,17 +15,15 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\iDin;
 
 use BuckarooDeps\Buckaroo\Models\Payload\DataRequestPayload;
 use BuckarooDeps\Buckaroo\PaymentMethods\iDin\Models\Issuer;
 use BuckarooDeps\Buckaroo\PaymentMethods\iDin\Service\ParameterKeys\IssuerAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\PaymentMethod;
-
 class iDin extends PaymentMethod
 {
     /**
@@ -35,46 +34,34 @@ class iDin extends PaymentMethod
      * @var array|string[]
      */
     protected array $requiredConfigFields = ['returnURL', 'returnURLCancel', 'returnURLError', 'returnURLReject'];
-
     /**
      * @return iDin|mixed
      */
     public function identify()
     {
         $issuer = new IssuerAdapter(new Issuer($this->payload));
-
         $this->setServiceList('identify', $issuer);
-
         $this->request->setPayload(new DataRequestPayload($this->payload));
-
         return $this->dataRequest();
     }
-
     /**
      * @return iDin|mixed
      */
     public function verify()
     {
         $issuer = new IssuerAdapter(new Issuer($this->payload));
-
         $this->setServiceList('verify', $issuer);
-
         $this->request->setPayload(new DataRequestPayload($this->payload));
-
         return $this->dataRequest();
     }
-
     /**
      * @return iDin|mixed
      */
     public function login()
     {
         $issuer = new IssuerAdapter(new Issuer($this->payload));
-
         $this->setServiceList('login', $issuer);
-
         $this->request->setPayload(new DataRequestPayload($this->payload));
-
         return $this->dataRequest();
     }
 }

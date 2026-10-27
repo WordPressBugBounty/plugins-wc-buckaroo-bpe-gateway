@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,28 +15,24 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\In3Old\Models;
 
 use BuckarooDeps\Buckaroo\Models\ClientIP;
-
 class PayPayload extends \BuckarooDeps\Buckaroo\Models\Payload\PayPayload
 {
     /**
      * @var ClientIP
      */
     protected ClientIP $clientIP;
-
     /**
      * @param array|null $payload
      */
     public function __construct(?array $payload)
     {
         $this->clientIP = new ClientIP();
-
         parent::__construct($payload);
     }
 }

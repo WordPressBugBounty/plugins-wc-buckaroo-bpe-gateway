@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Builder;
 
 use BuckarooDeps\Ramsey\Collection\AbstractCollection;
@@ -23,7 +21,6 @@ use BuckarooDeps\Ramsey\Uuid\Math\BrickMathCalculator;
 use BuckarooDeps\Ramsey\Uuid\Nonstandard\UuidBuilder as NonstandardUuidBuilder;
 use BuckarooDeps\Ramsey\Uuid\Rfc4122\UuidBuilder as Rfc4122UuidBuilder;
 use Traversable;
-
 /**
  * A collection of UuidBuilderInterface objects
  *
@@ -35,7 +32,6 @@ class BuilderCollection extends AbstractCollection
     {
         return UuidBuilderInterface::class;
     }
-
     /**
      * @psalm-mutation-free
      * @psalm-suppress ImpureMethodCall
@@ -45,7 +41,6 @@ class BuilderCollection extends AbstractCollection
     {
         return parent::getIterator();
     }
-
     /**
      * Re-constructs the object from its serialized form
      *
@@ -58,23 +53,9 @@ class BuilderCollection extends AbstractCollection
     public function unserialize($serialized): void
     {
         /** @var array<array-key, UuidBuilderInterface> $data */
-        $data = unserialize($serialized, [
-            'allowed_classes' => [
-                BrickMathCalculator::class,
-                GenericNumberConverter::class,
-                GenericTimeConverter::class,
-                GuidBuilder::class,
-                NonstandardUuidBuilder::class,
-                PhpTimeConverter::class,
-                Rfc4122UuidBuilder::class,
-            ],
-        ]);
-
-        $this->data = array_filter(
-            $data,
-            function ($unserialized): bool {
-                return $unserialized instanceof UuidBuilderInterface;
-            }
-        );
+        $data = unserialize($serialized, ['allowed_classes' => [BrickMathCalculator::class, GenericNumberConverter::class, GenericTimeConverter::class, GuidBuilder::class, NonstandardUuidBuilder::class, PhpTimeConverter::class, Rfc4122UuidBuilder::class]]);
+        $this->data = array_filter($data, function ($unserialized): bool {
+            return $unserialized instanceof UuidBuilderInterface;
+        });
     }
 }

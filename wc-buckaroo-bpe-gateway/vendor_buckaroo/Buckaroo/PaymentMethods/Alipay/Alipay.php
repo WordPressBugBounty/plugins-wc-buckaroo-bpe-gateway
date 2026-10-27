@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,24 +15,21 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Alipay;
 
 use BuckarooDeps\Buckaroo\Models\Model;
 use BuckarooDeps\Buckaroo\PaymentMethods\Alipay\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class Alipay extends PayablePaymentMethod
 {
     /**
      * @var string
      */
     protected string $paymentName = 'alipay';
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -40,7 +38,6 @@ class Alipay extends PayablePaymentMethod
     {
         return parent::pay($model ?? new Pay($this->payload));
     }
-    
     /**
      * @param Model|null $model
      * @return TransactionResponse

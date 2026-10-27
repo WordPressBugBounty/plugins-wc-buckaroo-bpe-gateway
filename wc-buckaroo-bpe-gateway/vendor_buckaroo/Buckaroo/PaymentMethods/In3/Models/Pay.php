@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,25 +15,21 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\In3\Models;
 
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\In3\Service\ParameterKeys\ArticleAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Traits\CountableGroupKey;
-
 class Pay extends ServiceParameter
 {
     use CountableGroupKey;
-
     /**
      * @var array|string[]
      */
     private array $countableProperties = ['articles'];
-
     /**
      * @var Recipient
      */
@@ -41,7 +38,6 @@ class Pay extends ServiceParameter
      * @var Recipient
      */
     protected Recipient $shippingRecipient;
-
     /**
      * @var string
      */
@@ -66,26 +62,18 @@ class Pay extends ServiceParameter
      * @var string
      */
     protected string $ourReference;
-
     /**
      * @var array
      */
     protected array $articles = [];
-
     /**
      * @var string|null
      */
     protected ?string $route = null;
-
     /**
      * @var array|\string[][]
      */
-    protected array $groupData = [
-        'articles' => [
-            'groupType' => 'Article',
-        ],
-    ];
-
+    protected array $groupData = ['articles' => ['groupType' => 'Article']];
     /**
      * @param $billing
      * @return Recipient
@@ -96,10 +84,8 @@ class Pay extends ServiceParameter
             $this->billingRecipient = new Recipient('Billing', $billing);
             $this->shippingRecipient = new Recipient('Shipping', $billing);
         }
-
         return $this->billingRecipient;
     }
-
     /**
      * @param $shipping
      * @return Recipient
@@ -109,10 +95,8 @@ class Pay extends ServiceParameter
         if (is_array($shipping)) {
             $this->shippingRecipient = new Recipient('Shipping', $shipping);
         }
-
         return $this->shippingRecipient;
     }
-
     /**
      * @param array|null $articles
      * @return array
@@ -124,7 +108,6 @@ class Pay extends ServiceParameter
                 $this->articles[] = new ArticleAdapter(new Article($article));
             }
         }
-
         return $this->articles;
     }
 }

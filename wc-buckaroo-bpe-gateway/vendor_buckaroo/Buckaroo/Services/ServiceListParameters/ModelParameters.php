@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,16 +15,14 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Services\ServiceListParameters;
 
 use BuckarooDeps\Buckaroo\Models\Model;
 use BuckarooDeps\Buckaroo\Models\ServiceList;
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
-
 class ModelParameters extends ServiceListParameter
 {
     /**
@@ -38,26 +37,19 @@ class ModelParameters extends ServiceListParameter
      * @var int|null
      */
     protected ?int $groupKey;
-
     /**
      * @param ServiceListParameter $serviceListParameter
      * @param Model $model
      * @param string|null $groupType
      * @param int|null $groupKey
      */
-    public function __construct(
-        ServiceListParameter $serviceListParameter,
-        Model $model,
-        ?string $groupType = '',
-        ?int $groupKey = null
-    ) {
+    public function __construct(ServiceListParameter $serviceListParameter, Model $model, ?string $groupType = '', ?int $groupKey = null)
+    {
         $this->model = $model;
         $this->groupType = $groupType;
         $this->groupKey = $groupKey;
-
         parent::__construct($serviceListParameter);
     }
-
     /**
      * @return ServiceList
      */
@@ -65,18 +57,11 @@ class ModelParameters extends ServiceListParameter
     {
         foreach ($this->model->toArray() as $key => $value) {
             if (!is_array($value)) {
-                $this->appendParameter(
-                    $this->groupKey($key),
-                    $this->groupType($key),
-                    $this->model->serviceParameterKeyOf($key),
-                    $value
-                );
+                $this->appendParameter($this->groupKey($key), $this->groupType($key), $this->model->serviceParameterKeyOf($key), $value);
             }
         }
-
         return $this->serviceList;
     }
-
     /**
      * @param $key
      * @return int|null
@@ -86,10 +71,8 @@ class ModelParameters extends ServiceListParameter
         if ($this->model instanceof ServiceParameter && !$this->groupKey) {
             return $this->model->getGroupKey($key);
         }
-
         return $this->groupKey;
     }
-
     /**
      * @param $key
      * @return string|null
@@ -99,7 +82,6 @@ class ModelParameters extends ServiceListParameter
         if ($this->model instanceof ServiceParameter && !$this->groupType) {
             return $this->model->getGroupType($key);
         }
-
         return $this->groupType;
     }
 }

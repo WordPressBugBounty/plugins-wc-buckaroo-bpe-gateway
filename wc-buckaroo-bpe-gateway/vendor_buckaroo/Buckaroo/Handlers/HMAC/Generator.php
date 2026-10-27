@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,22 +15,19 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Handlers\HMAC;
 
 use BuckarooDeps\Buckaroo\Config\Config;
 use BuckarooDeps\Ramsey\Uuid\Uuid;
-
 class Generator extends Hmac
 {
     /**
      * @var Config
      */
     protected Config $config;
-
     /**
      * @var string
      */
@@ -54,7 +52,6 @@ class Generator extends Hmac
      * @var string
      */
     protected string $hash;
-
     /**
      * @param Config $config
      * @param $data
@@ -65,31 +62,19 @@ class Generator extends Hmac
     {
         $this->config = $config;
         $this->method = $method;
-
         $this->base64Data($data);
         $this->uri($uri);
         $this->nonce(Uuid::uuid4());
         $this->time(time());
     }
-
     /**
      * @return string
      */
     public function generate()
     {
-        $hashString = $this->config->websiteKey() .
-            $this->method . $this->uri .
-            $this->time . $this->nonce .
-            $this->base64Data;
-
+        $hashString = $this->config->websiteKey() . $this->method . $this->uri . $this->time . $this->nonce . $this->base64Data;
         $hash = hash_hmac('sha256', $hashString, $this->config->secretKey(), true);
         $hmac = base64_encode($hash);
-
-        return implode(':', [
-            $this->config->websiteKey(),
-            $hmac,
-            $this->nonce,
-            $this->time,
-        ]);
+        return implode(':', [$this->config->websiteKey(), $hmac, $this->nonce, $this->time]);
     }
 }

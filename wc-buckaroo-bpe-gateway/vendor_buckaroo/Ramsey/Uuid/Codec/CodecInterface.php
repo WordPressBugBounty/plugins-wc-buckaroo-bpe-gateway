@@ -9,13 +9,10 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Codec;
 
 use BuckarooDeps\Ramsey\Uuid\UuidInterface;
-
 /**
  * A codec encodes and decodes a UUID according to defined rules
  *
@@ -34,7 +31,6 @@ interface CodecInterface
      * @psalm-return non-empty-string
      */
     public function encode(UuidInterface $uuid): string;
-
     /**
      * Returns a binary string representation of a UuidInterface
      *
@@ -46,7 +42,6 @@ interface CodecInterface
      * @psalm-return non-empty-string
      */
     public function encodeBinary(UuidInterface $uuid): string;
-
     /**
      * Returns a UuidInterface derived from a hexadecimal string representation
      *
@@ -57,7 +52,6 @@ interface CodecInterface
      *     string representation
      */
     public function decode(string $encodedUuid): UuidInterface;
-
     /**
      * Returns a UuidInterface derived from a binary string representation
      *

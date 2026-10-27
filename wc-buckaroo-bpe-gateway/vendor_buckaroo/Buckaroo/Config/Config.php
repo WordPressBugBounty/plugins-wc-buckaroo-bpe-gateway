@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,18 +15,15 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\Config;
 
 use BuckarooDeps\Buckaroo\Handlers\Logging\DefaultLogger;
 use BuckarooDeps\Buckaroo\Handlers\Logging\Loggable;
 use BuckarooDeps\Buckaroo\Handlers\Logging\Subject;
-
 abstract class Config implements Loggable
 {
     /**
@@ -36,7 +34,10 @@ abstract class Config implements Loggable
      *
      */
     const TEST_MODE = 'test';
-
+    /**
+     * Keep in sync with the "version" in composer.json.
+     */
+    const SDK_VERSION = '1.25.0';
     /**
      * @var string
      */
@@ -65,7 +66,6 @@ abstract class Config implements Loggable
      * @var string|mixed
      */
     private string $pushURL;
-
     /**
      * @var string|mixed
      */
@@ -86,7 +86,6 @@ abstract class Config implements Loggable
      * @var string|mixed
      */
     private string $moduleVersion;
-
     /**
      * @var string|mixed
      */
@@ -107,7 +106,6 @@ abstract class Config implements Loggable
      * @var int|null
      */
     private ?int $connectTimeout;
-
     /**
      * @param string $websiteKey
      * @param string $secretKey
@@ -127,46 +125,26 @@ abstract class Config implements Loggable
      * @param int|null $timeout
      * @param int|null $connectTimeout
      */
-    public function __construct(
-        string  $websiteKey,
-        string  $secretKey,
-        ?string $mode = null,
-        ?string $currency = null,
-        ?string $returnURL = null,
-        ?string $returnURLCancel = null,
-        ?string $pushURL = null,
-        ?string $platformName = null,
-        ?string $platformVersion = null,
-        ?string $moduleSupplier = null,
-        ?string $moduleName = null,
-        ?string $moduleVersion = null,
-        ?string $culture = null,
-        ?string $channel = null,
-        ?Subject $logger = null,
-        ?int $timeout = null,
-        ?int $connectTimeout = null
-    ) {
+    public function __construct(string $websiteKey, string $secretKey, ?string $mode = null, ?string $currency = null, ?string $returnURL = null, ?string $returnURLCancel = null, ?string $pushURL = null, ?string $platformName = null, ?string $platformVersion = null, ?string $moduleSupplier = null, ?string $moduleName = null, ?string $moduleVersion = null, ?string $culture = null, ?string $channel = null, ?Subject $logger = null, ?int $timeout = null, ?int $connectTimeout = null)
+    {
         $this->websiteKey = $websiteKey;
         $this->secretKey = $secretKey;
-
         $this->mode = $_ENV['BPE_MODE'] ?? $mode ?? 'test';
         $this->currency = $_ENV['BPE_CURRENCY_CODE'] ?? $currency ?? 'EUR';
         $this->returnURL = $_ENV['BPE_RETURN_URL'] ?? $returnURL ?? '';
         $this->returnURLCancel = $_ENV['BPE_RETURN_URL_CANCEL'] ?? $returnURLCancel ?? '';
         $this->pushURL = $_ENV['BPE_PUSH_URL'] ?? $pushURL ?? '';
-        $this->platformName = $_ENV['PlatformName'] ?? $platformName ?? 'Empty Platform Name';
-        $this->platformVersion = $_ENV['PlatformVersion'] ?? $platformVersion ?? '1.0.0';
-        $this->moduleSupplier = $_ENV['ModuleSupplier'] ?? $moduleSupplier ?? 'Empty Module Supplier';
-        $this->moduleName = $_ENV['ModuleName'] ?? $moduleName ?? 'Empty Module name';
-        $this->moduleVersion = $_ENV['ModuleVersion'] ?? $moduleVersion ?? '1.0.0';
+        $this->platformName = $_ENV['PlatformName'] ?? $platformName ?? 'PHP SDK';
+        $this->platformVersion = $_ENV['PlatformVersion'] ?? $platformVersion ?? self::SDK_VERSION;
+        $this->moduleSupplier = $_ENV['ModuleSupplier'] ?? $moduleSupplier ?? 'Buckaroo';
+        $this->moduleName = $_ENV['ModuleName'] ?? $moduleName ?? 'BuckarooPayments';
+        $this->moduleVersion = $_ENV['ModuleVersion'] ?? $moduleVersion ?? '1.0';
         $this->culture = $_ENV['Culture'] ?? $culture ?? '';
         $this->channel = $_ENV['Channel'] ?? $channel ?? '';
         $this->timeout = $_ENV['BPE_HTTP_TIMEOUT'] ?? $timeout ?? null;
         $this->connectTimeout = $_ENV['BPE_HTTP_CONNECT_TIMEOUT'] ?? $connectTimeout ?? null;
-
         $this->setLogger($logger ?? new DefaultLogger());
     }
-
     /**
      * @return string
      */
@@ -174,7 +152,6 @@ abstract class Config implements Loggable
     {
         return $this->websiteKey;
     }
-
     /**
      * @return string
      */
@@ -182,7 +159,6 @@ abstract class Config implements Loggable
     {
         return $this->secretKey;
     }
-
     /**
      * @return bool
      */
@@ -190,7 +166,6 @@ abstract class Config implements Loggable
     {
         return $this->mode == self::LIVE_MODE;
     }
-
     /**
      * @param string|null $mode
      * @return string
@@ -200,10 +175,8 @@ abstract class Config implements Loggable
         if ($mode && in_array($mode, [self::LIVE_MODE, self::TEST_MODE])) {
             $this->mode = $mode;
         }
-
         return $this->mode;
     }
-
     /**
      * @return string
      */
@@ -211,7 +184,6 @@ abstract class Config implements Loggable
     {
         return $this->currency;
     }
-
     /**
      * @return string
      */
@@ -219,7 +191,6 @@ abstract class Config implements Loggable
     {
         return $this->returnURL;
     }
-
     /**
      * @return string
      */
@@ -227,7 +198,6 @@ abstract class Config implements Loggable
     {
         return $this->returnURLCancel;
     }
-
     /**
      * @return string
      */
@@ -235,7 +205,6 @@ abstract class Config implements Loggable
     {
         return $this->pushURL;
     }
-
     /**
      * @return string
      */
@@ -243,7 +212,6 @@ abstract class Config implements Loggable
     {
         return $this->platformName;
     }
-
     /**
      * @return string
      */
@@ -251,7 +219,6 @@ abstract class Config implements Loggable
     {
         return $this->platformVersion;
     }
-
     /**
      * @return string
      */
@@ -259,7 +226,6 @@ abstract class Config implements Loggable
     {
         return $this->moduleSupplier;
     }
-
     /**
      * @return string
      */
@@ -267,7 +233,6 @@ abstract class Config implements Loggable
     {
         return $this->moduleName;
     }
-
     /**
      * @return string
      */
@@ -275,7 +240,6 @@ abstract class Config implements Loggable
     {
         return $this->moduleVersion;
     }
-
     /**
      * @return string
      */
@@ -284,10 +248,8 @@ abstract class Config implements Loggable
         if (!empty($this->culture)) {
             return $this->culture;
         }
-
         return 'en-GB';
     }
-
     /**
      * @return string
      */
@@ -296,10 +258,8 @@ abstract class Config implements Loggable
         if (!empty($this->channel)) {
             return $this->channel;
         }
-
         return 'Web';
     }
-
     /**
      * @param array $payload
      * @return $this
@@ -307,16 +267,13 @@ abstract class Config implements Loggable
     public function merge(array $payload)
     {
         $payload = $this->filterNonUpdatableKeys($payload);
-
         foreach ($payload as $key => $value) {
             if (property_exists($this, $key)) {
-                $this->$key = $value;
+                $this->{$key} = $value;
             }
         }
-
         return $this;
     }
-
     /**
      * @param $payload
      * @return array
@@ -324,12 +281,10 @@ abstract class Config implements Loggable
     private function filterNonUpdatableKeys($payload)
     {
         $filter = ['websiteKey', 'secretKey'];
-
         return array_filter($payload, function ($k) use ($filter) {
             return !in_array($k, $filter);
         }, ARRAY_FILTER_USE_KEY);
     }
-
     /**
      * @param array $properties
      * @return array
@@ -337,16 +292,13 @@ abstract class Config implements Loggable
     public function get(array $properties = [])
     {
         $values = [];
-
         foreach ($properties as $property) {
             if (method_exists($this, $property)) {
-                $values[$property] = $this->$property();
+                $values[$property] = $this->{$property}();
             }
         }
-
         return $values;
     }
-
     /**
      * @param Subject $logger
      * @return $this
@@ -354,10 +306,8 @@ abstract class Config implements Loggable
     public function setLogger(Subject $logger)
     {
         $this->logger = $logger;
-
         return $this;
     }
-
     /**
      * @return Subject|null
      */
@@ -365,7 +315,6 @@ abstract class Config implements Loggable
     {
         return $this->logger;
     }
-
     /**
      * @return int|null
      */
@@ -373,7 +322,6 @@ abstract class Config implements Loggable
     {
         return $this->timeout;
     }
-
     /**
      * @return int|null
      */

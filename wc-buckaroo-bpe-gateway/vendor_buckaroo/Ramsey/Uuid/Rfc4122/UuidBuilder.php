@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Rfc4122;
 
 use BuckarooDeps\Ramsey\Uuid\Builder\UuidBuilderInterface;
@@ -24,7 +22,6 @@ use BuckarooDeps\Ramsey\Uuid\Nonstandard\UuidV6;
 use BuckarooDeps\Ramsey\Uuid\Rfc4122\UuidInterface as Rfc4122UuidInterface;
 use BuckarooDeps\Ramsey\Uuid\UuidInterface;
 use Throwable;
-
 /**
  * UuidBuilder builds instances of RFC 4122 UUIDs
  *
@@ -36,12 +33,10 @@ class UuidBuilder implements UuidBuilderInterface
      * @var NumberConverterInterface
      */
     private $numberConverter;
-
     /**
      * @var TimeConverterInterface
      */
     private $timeConverter;
-
     /**
      * Constructs the DefaultUuidBuilder
      *
@@ -50,14 +45,11 @@ class UuidBuilder implements UuidBuilderInterface
      * @param TimeConverterInterface $timeConverter The time converter to use
      *     for converting timestamps extracted from a UUID to Unix timestamps
      */
-    public function __construct(
-        NumberConverterInterface $numberConverter,
-        TimeConverterInterface $timeConverter
-    ) {
+    public function __construct(NumberConverterInterface $numberConverter, TimeConverterInterface $timeConverter)
+    {
         $this->numberConverter = $numberConverter;
         $this->timeConverter = $timeConverter;
     }
-
     /**
      * Builds and returns a Uuid
      *
@@ -72,11 +64,9 @@ class UuidBuilder implements UuidBuilderInterface
     {
         try {
             $fields = $this->buildFields($bytes);
-
             if ($fields->isNil()) {
                 return new NilUuid($fields, $this->numberConverter, $codec, $this->timeConverter);
             }
-
             switch ($fields->getVersion()) {
                 case 1:
                     return new UuidV1($fields, $this->numberConverter, $codec, $this->timeConverter);
@@ -91,16 +81,11 @@ class UuidBuilder implements UuidBuilderInterface
                 case 6:
                     return new UuidV6($fields, $this->numberConverter, $codec, $this->timeConverter);
             }
-
-            throw new UnsupportedOperationException(
-                'The UUID version in the given fields is not supported '
-                . 'by this UUID builder'
-            );
+            throw new UnsupportedOperationException('The UUID version in the given fields is not supported ' . 'by this UUID builder');
         } catch (Throwable $e) {
             throw new UnableToBuildUuidException($e->getMessage(), (int) $e->getCode(), $e);
         }
     }
-
     /**
      * Proxy method to allow injecting a mock, for testing
      */

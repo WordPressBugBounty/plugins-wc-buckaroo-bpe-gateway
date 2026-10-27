@@ -15,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Models;
 
 use BuckarooDeps\Buckaroo\Models\Address;
@@ -31,14 +30,12 @@ use BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Service\ParameterKey
 use BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Service\ParameterKeys\EmailAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Service\ParameterKeys\PhoneAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Service\ParameterKeys\RecipientAdapter;
-
 class Recipient extends ServiceParameter
 {
     /**
      * @var string
      */
     private string $type;
-
     /**
      * @var RecipientAdapter
      */
@@ -55,7 +52,6 @@ class Recipient extends ServiceParameter
      * @var EmailAdapter
      */
     protected EmailAdapter $email;
-
     /**
      * @param string $type
      * @param array|null $values
@@ -63,10 +59,8 @@ class Recipient extends ServiceParameter
     public function __construct(string $type, ?array $values = null)
     {
         $this->type = $type;
-
         parent::__construct($values);
     }
-
     /**
      * @param $recipient
      * @return RecipientAdapter
@@ -76,10 +70,8 @@ class Recipient extends ServiceParameter
         if (is_array($recipient)) {
             $this->recipient = $this->getRecipientObject($recipient);
         }
-
         return $this->recipient;
     }
-
     /**
      * @param $address
      * @return AddressAdapter
@@ -89,10 +81,8 @@ class Recipient extends ServiceParameter
         if (is_array($address)) {
             $this->address = new AddressAdapter($this->type, new Address($address));
         }
-
         return $this->address;
     }
-
     /**
      * @param $phone
      * @return PhoneAdapter
@@ -102,10 +92,8 @@ class Recipient extends ServiceParameter
         if (is_array($phone)) {
             $this->phone = new PhoneAdapter($this->type, new Phone($phone));
         }
-
         return $this->phone;
     }
-
     /**
      * @param $email
      * @return EmailAdapter
@@ -115,25 +103,18 @@ class Recipient extends ServiceParameter
         if (is_string($email)) {
             $this->email = new EmailAdapter($this->type, new Email($email));
         }
-
         return $this->email;
     }
-
     /**
      * @param array $recipient
      * @return RecipientAdapter
      */
-    private function getRecipientObject(array $recipient) : RecipientAdapter
+    private function getRecipientObject(array $recipient): RecipientAdapter
     {
         $model = new Person($recipient);
-
-        if (($recipient['companyName'] ?? null) ||
-            ($recipient['chamberOfCommerce'] ?? null) ||
-            ($recipient['vatNumber'] ?? null)
-        ) {
+        if (($recipient['companyName'] ?? null) || ($recipient['chamberOfCommerce'] ?? null) || ($recipient['vatNumber'] ?? null)) {
             $model = new Company($recipient);
         }
-
         return new RecipientAdapter($this->type, $model);
     }
 }

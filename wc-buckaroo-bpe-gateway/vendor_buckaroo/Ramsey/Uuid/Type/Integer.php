@@ -9,20 +9,16 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Type;
 
 use BuckarooDeps\Ramsey\Uuid\Exception\InvalidArgumentException;
-use BuckarooDeps_BuckarooDeps_BuckarooDeps_ValueError;
-
+use ValueError;
 use function ctype_digit;
 use function ltrim;
 use function sprintf;
 use function strpos;
 use function substr;
-
 /**
  * A value object representing an integer
  *
@@ -41,12 +37,10 @@ final class Integer implements NumberInterface
      * @psalm-var numeric-string
      */
     private $value;
-
     /**
      * @var bool
      */
     private $isNegative = false;
-
     /**
      * @param mixed $value The integer value to store
      */
@@ -54,45 +48,33 @@ final class Integer implements NumberInterface
     {
         $value = (string) $value;
         $sign = '+';
-
         // If the value contains a sign, remove it for ctype_digit() check.
         if (strpos($value, '-') === 0 || strpos($value, '+') === 0) {
             $sign = substr($value, 0, 1);
             $value = substr($value, 1);
         }
-
         if (!ctype_digit($value)) {
-            throw new InvalidArgumentException(
-                'Value must be a signed integer or a string containing only '
-                . 'digits 0-9 and, optionally, a sign (+ or -)'
-            );
+            throw new InvalidArgumentException('Value must be a signed integer or a string containing only ' . 'digits 0-9 and, optionally, a sign (+ or -)');
         }
-
         // Trim any leading zeros.
         $value = ltrim($value, '0');
-
         // Set to zero if the string is empty after trimming zeros.
         if ($value === '') {
             $value = '0';
         }
-
         // Add the negative sign back to the value.
         if ($sign === '-' && $value !== '0') {
             $value = $sign . $value;
             $this->isNegative = true;
         }
-
         /** @psalm-var numeric-string $numericValue */
         $numericValue = $value;
-
         $this->value = $numericValue;
     }
-
     public function isNegative(): bool
     {
         return $this->isNegative;
     }
-
     /**
      * @psalm-return numeric-string
      */
@@ -100,22 +82,18 @@ final class Integer implements NumberInterface
     {
         return $this->value;
     }
-
     public function __toString(): string
     {
         return $this->toString();
     }
-
     public function jsonSerialize(): string
     {
         return $this->toString();
     }
-
     public function serialize(): string
     {
         return $this->toString();
     }
-
     /**
      * @return array{string: string}
      */
@@ -123,7 +101,6 @@ final class Integer implements NumberInterface
     {
         return ['string' => $this->toString()];
     }
-
     /**
      * Constructs the object from a serialized string representation
      *
@@ -136,7 +113,6 @@ final class Integer implements NumberInterface
     {
         $this->__construct($serialized);
     }
-
     /**
      * @param array{string: string} $data
      */
@@ -144,10 +120,9 @@ final class Integer implements NumberInterface
     {
         // @codeCoverageIgnoreStart
         if (!isset($data['string'])) {
-            throw new BuckarooDeps_BuckarooDeps_BuckarooDeps_ValueError(sprintf('%s(): Argument #1 ($data) is invalid', __METHOD__));
+            throw new ValueError(sprintf('%s(): Argument #1 ($data) is invalid', __METHOD__));
         }
         // @codeCoverageIgnoreEnd
-
         $this->unserialize($data['string']);
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Billink\Models;
 
 use BuckarooDeps\Buckaroo\Models\Address;
@@ -30,14 +30,12 @@ use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Billink\Service\ParameterKeys\AddressAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Billink\Service\ParameterKeys\PhoneAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Billink\Service\ParameterKeys\RecipientAdapter;
-
 class Recipient extends ServiceParameter
 {
     /**
      * @var string
      */
     private string $type;
-
     /**
      * @var RecipientInterface
      */
@@ -54,7 +52,6 @@ class Recipient extends ServiceParameter
      * @var Email
      */
     protected Email $email;
-
     /**
      * @param string $type
      * @param array|null $values
@@ -62,10 +59,8 @@ class Recipient extends ServiceParameter
     public function __construct(string $type, ?array $values = null)
     {
         $this->type = $type;
-
         parent::__construct($values);
     }
-
     /**
      * @param $recipient
      * @return RecipientInterface|RecipientAdapter
@@ -75,10 +70,8 @@ class Recipient extends ServiceParameter
         if (is_array($recipient)) {
             $this->recipient = $this->getRecipientObject($recipient);
         }
-
         return $this->recipient;
     }
-
     /**
      * @param $address
      * @return AddressAdapter
@@ -88,10 +81,8 @@ class Recipient extends ServiceParameter
         if (is_array($address)) {
             $this->address = new AddressAdapter(new Address($address));
         }
-
         return $this->address;
     }
-
     /**
      * @param $phone
      * @return PhoneAdapter
@@ -101,10 +92,8 @@ class Recipient extends ServiceParameter
         if (is_array($phone)) {
             $this->phone = new PhoneAdapter(new Phone($phone));
         }
-
         return $this->phone;
     }
-
     /**
      * @param $email
      * @return Email
@@ -114,16 +103,14 @@ class Recipient extends ServiceParameter
         if (is_string($email)) {
             $this->email = new Email($email);
         }
-
         return $this->email;
     }
-
     /**
      * @param array $recipient
      * @return RecipientInterface
      * @throws \Exception
      */
-    private function getRecipientObject(array $recipient) : RecipientInterface
+    private function getRecipientObject(array $recipient): RecipientInterface
     {
         if (isset($recipient['category'])) {
             switch ($recipient['category']) {
@@ -133,10 +120,8 @@ class Recipient extends ServiceParameter
                     return new RecipientAdapter(new Person($recipient));
             }
         }
-
         throw new \Exception('No recipient category found.');
     }
-
     /**
      * @param string $key
      * @return string|null

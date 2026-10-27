@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,29 +15,25 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Models;
 
 use BuckarooDeps\Buckaroo\Models\Article;
 use BuckarooDeps\Buckaroo\Models\ServiceParameter;
 use BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Service\ParameterKeys\ArticleAdapter;
 use BuckarooDeps\Buckaroo\PaymentMethods\Traits\CountableGroupKey;
-
 /**
  *
  */
 class Refund extends ServiceParameter
 {
     use CountableGroupKey;
-
     /**
      * @var float
      */
     protected float $shippingCosts;
-
     /**
      * @var array|string[]
      */
@@ -45,7 +42,6 @@ class Refund extends ServiceParameter
      * @var array
      */
     protected array $articles = [];
-
     /**
      * @param array|null $articles
      * @return array
@@ -57,7 +53,6 @@ class Refund extends ServiceParameter
                 $this->articles[] = new ArticleAdapter(new Article($article));
             }
         }
-
         return $this->articles;
     }
 }

@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Nonstandard;
 
 use BuckarooDeps\Ramsey\Uuid\Builder\UuidBuilderInterface;
@@ -21,7 +19,6 @@ use BuckarooDeps\Ramsey\Uuid\Converter\TimeConverterInterface;
 use BuckarooDeps\Ramsey\Uuid\Exception\UnableToBuildUuidException;
 use BuckarooDeps\Ramsey\Uuid\UuidInterface;
 use Throwable;
-
 /**
  * Nonstandard\UuidBuilder builds instances of Nonstandard\Uuid
  *
@@ -33,26 +30,21 @@ class UuidBuilder implements UuidBuilderInterface
      * @var NumberConverterInterface
      */
     private $numberConverter;
-
     /**
      * @var TimeConverterInterface
      */
     private $timeConverter;
-
     /**
      * @param NumberConverterInterface $numberConverter The number converter to
      *     use when constructing the Nonstandard\Uuid
      * @param TimeConverterInterface $timeConverter The time converter to use
      *     for converting timestamps extracted from a UUID to Unix timestamps
      */
-    public function __construct(
-        NumberConverterInterface $numberConverter,
-        TimeConverterInterface $timeConverter
-    ) {
+    public function __construct(NumberConverterInterface $numberConverter, TimeConverterInterface $timeConverter)
+    {
         $this->numberConverter = $numberConverter;
         $this->timeConverter = $timeConverter;
     }
-
     /**
      * Builds and returns a Nonstandard\Uuid
      *
@@ -67,17 +59,11 @@ class UuidBuilder implements UuidBuilderInterface
     public function build(CodecInterface $codec, string $bytes): UuidInterface
     {
         try {
-            return new Uuid(
-                $this->buildFields($bytes),
-                $this->numberConverter,
-                $codec,
-                $this->timeConverter
-            );
+            return new Uuid($this->buildFields($bytes), $this->numberConverter, $codec, $this->timeConverter);
         } catch (Throwable $e) {
             throw new UnableToBuildUuidException($e->getMessage(), (int) $e->getCode(), $e);
         }
     }
-
     /**
      * Proxy method to allow injecting a mock, for testing
      */

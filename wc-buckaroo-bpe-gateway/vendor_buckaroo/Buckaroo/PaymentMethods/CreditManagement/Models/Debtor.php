@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\CreditManagement\Models;
 
 class Debtor extends Invoice
@@ -42,43 +42,8 @@ class Debtor extends Invoice
      * @var bool
      */
     protected bool $faxUnreachable;
-
     /**
      * @var array|\string[][]
      */
-    protected array $groupData = [
-        'address' => [
-            'groupType' => 'Address',
-        ],
-        'company' => [
-            'groupType' => 'Company',
-        ],
-        'person' => [
-            'groupType' => 'Person',
-        ],
-        'debtor' => [
-            'groupType' => 'Debtor',
-        ],
-        'email' => [
-            'groupType' => 'Email',
-        ],
-        'phone' => [
-            'groupType' => 'Phone',
-        ],
-        'addressUnreachable' => [
-            'groupType' => 'Address',
-        ],
-        'emailUnreachable' => [
-            'groupType' => 'Email',
-        ],
-        'mobileUnreachable' => [
-            'groupType' => 'Phone',
-        ],
-        'landlineUnreachable' => [
-            'groupType' => 'Phone',
-        ],
-        'faxUnreachable' => [
-            'groupType' => 'Phone',
-        ],
-    ];
+    protected array $groupData = ['address' => ['groupType' => 'Address'], 'company' => ['groupType' => 'Company'], 'person' => ['groupType' => 'Person'], 'debtor' => ['groupType' => 'Debtor'], 'email' => ['groupType' => 'Email'], 'phone' => ['groupType' => 'Phone'], 'addressUnreachable' => ['groupType' => 'Address'], 'emailUnreachable' => ['groupType' => 'Email'], 'mobileUnreachable' => ['groupType' => 'Phone'], 'landlineUnreachable' => ['groupType' => 'Phone'], 'faxUnreachable' => ['groupType' => 'Phone']];
 }

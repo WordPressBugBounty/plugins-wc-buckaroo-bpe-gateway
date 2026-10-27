@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,23 +15,19 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Buckaroo\PaymentMethods\ClickToPay;
 
 use BuckarooDeps\Buckaroo\Models\Model;
 use BuckarooDeps\Buckaroo\PaymentMethods\ClickToPay\Models\ClickToPayData;
 use BuckarooDeps\Buckaroo\PaymentMethods\Interfaces\Combinable;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
-
 class ClickToPay extends PayablePaymentMethod implements Combinable
 {
     protected string $paymentName = 'ClickToPay';
-
     /**
      * Send the ClickToPay-specific service parameters (Identifier, TransientToken)
      * with the Pay action. The generic PayablePaymentMethod::pay() sends the
@@ -41,15 +38,9 @@ class ClickToPay extends PayablePaymentMethod implements Combinable
      */
     public function pay(?Model $model = null)
     {
-        $clickToPayData = new ClickToPayData([
-            'identifier' => $this->payload['identifier'] ?? null,
-            'transientToken' => $this->payload['transientToken'] ?? null,
-        ]);
-
+        $clickToPayData = new ClickToPayData(['identifier' => $this->payload['identifier'] ?? null, 'transientToken' => $this->payload['transientToken'] ?? null]);
         $this->setPayPayload();
-
         $this->setServiceList('Pay', $clickToPayData);
-
         return $this->postRequest();
     }
 }

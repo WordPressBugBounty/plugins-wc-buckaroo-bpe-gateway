@@ -4,7 +4,6 @@ namespace BuckarooDeps\GuzzleHttp;
 
 use BuckarooDeps\Psr\Http\Message\RequestInterface;
 use BuckarooDeps\Psr\Http\Message\ResponseInterface;
-
 interface MessageFormatterInterface
 {
     /**

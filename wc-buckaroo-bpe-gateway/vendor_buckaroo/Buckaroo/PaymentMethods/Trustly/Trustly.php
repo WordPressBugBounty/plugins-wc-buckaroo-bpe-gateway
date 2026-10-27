@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Trustly;
 
 use BuckarooDeps\Buckaroo\Models\Model;
@@ -25,16 +25,13 @@ use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\PaymentMethods\Trustly\Models\Pay;
 use BuckarooDeps\Buckaroo\PaymentMethods\Trustly\Service\ParameterKeys\PayAdapter;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class Trustly extends PayablePaymentMethod
 {
     protected string $paymentName = 'Trustly';
-
     public function pay(?Model $model = null): TransactionResponse
     {
         return parent::pay($model ?? new PayAdapter(new Pay($this->payload)));
     }
-    
     /**
      * @param Model|null $model
      * @return TransactionResponse

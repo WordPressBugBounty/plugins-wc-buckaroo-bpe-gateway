@@ -1,18 +1,17 @@
-<?php declare(strict_types=1);
+<?php
 
+declare (strict_types=1);
 /*
- * This file is part of the BuckarooDeps\Monolog package.
+ * This file is part of the Monolog package.
  *
  * (c) Jordi Boggiano <j.boggiano@seld.be>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
 namespace BuckarooDeps\Monolog\Handler;
 
 use Throwable;
-
 /**
  * Forwards records to at most one handler
  *
@@ -41,10 +40,8 @@ class FallbackGroupHandler extends GroupHandler
                 // What throwable?
             }
         }
-
         return false === $this->bubble;
     }
-
     /**
      * {@inheritDoc}
      */
@@ -58,7 +55,6 @@ class FallbackGroupHandler extends GroupHandler
             /** @var Record[] $records */
             $records = $processed;
         }
-
         foreach ($this->handlers as $handler) {
             try {
                 $handler->handleBatch($records);

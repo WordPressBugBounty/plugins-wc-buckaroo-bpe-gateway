@@ -8,7 +8,6 @@ use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\PaymentMethods\PaymentInitiation\Models\Pay;
 use BuckarooDeps\Buckaroo\Services\TraitHelpers\HasIssuers;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
-
 class PaymentInitiation extends PayablePaymentMethod
 {
     use HasIssuers {
@@ -16,7 +15,6 @@ class PaymentInitiation extends PayablePaymentMethod
     }
     protected string $paymentName = 'PayByBank';
     protected array $requiredConfigFields = ['currency', 'returnURL', 'returnURLCancel', 'pushURL'];
-
     /**
      * @param Model|null $model
      * @return TransactionResponse
@@ -25,7 +23,6 @@ class PaymentInitiation extends PayablePaymentMethod
     {
         return parent::pay($model ?? new Pay($this->payload));
     }
-
     /**
      * @return array
      * @throws BuckarooException
@@ -33,7 +30,6 @@ class PaymentInitiation extends PayablePaymentMethod
     public function issuers(): array
     {
         $this->serviceVersion = 1;
-
         return $this->traitIssuers();
     }
 }

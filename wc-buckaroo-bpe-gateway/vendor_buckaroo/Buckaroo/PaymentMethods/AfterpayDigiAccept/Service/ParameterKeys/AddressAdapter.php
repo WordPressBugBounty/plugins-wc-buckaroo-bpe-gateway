@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\Service\ParameterKeys;
 
 class AddressAdapter extends ServiceAdapter
@@ -25,11 +25,7 @@ class AddressAdapter extends ServiceAdapter
     /**
      * @var array|string[]
      */
-    protected array $keys = [
-        'houseNumberAdditional' => 'HouseNumberSuffix',
-        'zipcode' => 'PostalCode',
-    ];
-
+    protected array $keys = ['houseNumberAdditional' => 'HouseNumberSuffix', 'zipcode' => 'PostalCode'];
     /**
      * @param $propertyName
      * @return string
@@ -39,9 +35,7 @@ class AddressAdapter extends ServiceAdapter
         if ($this->prefix == 'Shipping' && $propertyName == 'country') {
             return 'ShippingCountryCode';
         }
-
-        $name = (isset($this->keys[$propertyName]))? $this->keys[$propertyName] : ucfirst($propertyName);
-
+        $name = isset($this->keys[$propertyName]) ? $this->keys[$propertyName] : ucfirst($propertyName);
         return $this->prefix . $name;
     }
 }

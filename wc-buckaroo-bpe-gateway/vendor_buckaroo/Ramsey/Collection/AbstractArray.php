@@ -9,18 +9,14 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Collection;
 
 use ArrayIterator;
 use Traversable;
-
 use function count;
 use function serialize;
 use function unserialize;
-
 /**
  * This class provides a basic implementation of `ArrayInterface`, to minimize
  * the effort required to implement this interface.
@@ -36,7 +32,6 @@ abstract class AbstractArray implements ArrayInterface
      * @var array<array-key, T>
      */
     protected array $data = [];
-
     /**
      * Constructs a new array object.
      *
@@ -50,7 +45,6 @@ abstract class AbstractArray implements ArrayInterface
             $this[$key] = $value;
         }
     }
-
     /**
      * Returns an iterator for this array.
      *
@@ -62,7 +56,6 @@ abstract class AbstractArray implements ArrayInterface
     {
         return new ArrayIterator($this->data);
     }
-
     /**
      * Returns `true` if the given offset exists in this array.
      *
@@ -74,7 +67,6 @@ abstract class AbstractArray implements ArrayInterface
     {
         return isset($this->data[$offset]);
     }
-
     /**
      * Returns the value at the specified offset.
      *
@@ -85,12 +77,11 @@ abstract class AbstractArray implements ArrayInterface
      * @return T|null the value stored at the offset, or null if the offset
      *     does not exist.
      */
-    #[\BuckarooDeps_ReturnTypeWillChange] // phpcs:ignore
+    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         return $this->data[$offset] ?? null;
     }
-
     /**
      * Sets the given value to the given offset in the array.
      *
@@ -109,7 +100,6 @@ abstract class AbstractArray implements ArrayInterface
             $this->data[$offset] = $value;
         }
     }
-
     /**
      * Removes the given offset and its value from the array.
      *
@@ -121,7 +111,6 @@ abstract class AbstractArray implements ArrayInterface
     {
         unset($this->data[$offset]);
     }
-
     /**
      * Returns a serialized string representation of this array object.
      *
@@ -135,7 +124,6 @@ abstract class AbstractArray implements ArrayInterface
     {
         return serialize($this->data);
     }
-
     /**
      * Returns data suitable for PHP serialization.
      *
@@ -148,7 +136,6 @@ abstract class AbstractArray implements ArrayInterface
     {
         return $this->data;
     }
-
     /**
      * Converts a serialized string representation into an instance object.
      *
@@ -164,10 +151,8 @@ abstract class AbstractArray implements ArrayInterface
     {
         /** @var array<array-key, T> $data */
         $data = unserialize($serialized, ['allowed_classes' => false]);
-
         $this->data = $data;
     }
-
     /**
      * Adds unserialized data to the object.
      *
@@ -177,7 +162,6 @@ abstract class AbstractArray implements ArrayInterface
     {
         $this->data = $data;
     }
-
     /**
      * Returns the number of items in this array.
      *
@@ -187,12 +171,10 @@ abstract class AbstractArray implements ArrayInterface
     {
         return count($this->data);
     }
-
     public function clear(): void
     {
         $this->data = [];
     }
-
     /**
      * @inheritDoc
      */
@@ -200,7 +182,6 @@ abstract class AbstractArray implements ArrayInterface
     {
         return $this->data;
     }
-
     public function isEmpty(): bool
     {
         return count($this->data) === 0;

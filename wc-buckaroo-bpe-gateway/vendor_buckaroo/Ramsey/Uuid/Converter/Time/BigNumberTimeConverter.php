@@ -9,16 +9,13 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Converter\Time;
 
 use BuckarooDeps\Ramsey\Uuid\Converter\TimeConverterInterface;
 use BuckarooDeps\Ramsey\Uuid\Math\BrickMathCalculator;
 use BuckarooDeps\Ramsey\Uuid\Type\Hexadecimal;
 use BuckarooDeps\Ramsey\Uuid\Type\Time;
-
 /**
  * Previously used to integrate moontoast/math as a bignum arithmetic library,
  * BigNumberTimeConverter is deprecated in favor of GenericTimeConverter
@@ -33,17 +30,14 @@ class BigNumberTimeConverter implements TimeConverterInterface
      * @var TimeConverterInterface
      */
     private $converter;
-
     public function __construct()
     {
         $this->converter = new GenericTimeConverter(new BrickMathCalculator());
     }
-
     public function calculateTime(string $seconds, string $microseconds): Hexadecimal
     {
         return $this->converter->calculateTime($seconds, $microseconds);
     }
-
     public function convertTime(Hexadecimal $uuidTimestamp): Time
     {
         return $this->converter->convertTime($uuidTimestamp);

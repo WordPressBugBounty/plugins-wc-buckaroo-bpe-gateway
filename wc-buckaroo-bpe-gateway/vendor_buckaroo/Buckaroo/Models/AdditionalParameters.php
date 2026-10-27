@@ -1,4 +1,5 @@
 <?php
+
 /*
  * NOTICE OF LICENSE
  *
@@ -14,10 +15,9 @@
  * versions in the future. If you wish to customize this module for your
  * needs please contact support@buckaroo.nl for more information.
  *
- * @copyright Copyright (c) BuckarooDeps\Buckaroo B.V.
+ * @copyright Copyright (c) Buckaroo B.V.
  * @license   https://tldrlegal.com/license/mit-license
  */
-
 namespace BuckarooDeps\Buckaroo\Models;
 
 /**
@@ -29,24 +29,19 @@ class AdditionalParameters extends Model
      * @var array
      */
     protected ?array $AdditionalParameter = [];
-
     /**
      * @var array
      */
     protected ?array $List = [];
-
     /**
      * @var bool
      */
     private bool $isDataRequest;
-
     public function __construct(?array $values = null, $isDataRequest = false)
     {
         $this->isDataRequest = $isDataRequest;
-
         parent::__construct($values);
     }
-
     /**
      * @param array|null $data
      * @return AdditionalParameters
@@ -55,20 +50,11 @@ class AdditionalParameters extends Model
     {
         foreach ($data ?? [] as $name => $value) {
             if ($this->isDataRequest) {
-                $this->List[] = [
-                    'Value' => $value,
-                    'Name' => $name,
-                ];
-
+                $this->List[] = ['Value' => $value, 'Name' => $name];
                 continue;
             }
-
-            $this->AdditionalParameter[] = [
-                'Value' => $value,
-                'Name' => $name,
-            ];
+            $this->AdditionalParameter[] = ['Value' => $value, 'Name' => $name];
         }
-
         return parent::setProperties($data);
     }
 }

@@ -9,9 +9,7 @@
  * @copyright Copyright (c) Ben Ramsey <ben@benramsey.com>
  * @license http://opensource.org/licenses/MIT MIT
  */
-
-declare(strict_types=1);
-
+declare (strict_types=1);
 namespace BuckarooDeps\Ramsey\Uuid\Validator;
 
 /**
@@ -29,7 +27,6 @@ interface ValidatorInterface
      * @psalm-return non-empty-string
      */
     public function getPattern(): string;
-
     /**
      * Returns true if the provided string represents a UUID
      *
