@@ -22,6 +22,7 @@ namespace BuckarooDeps\Buckaroo\Handlers\HMAC;
 
 use BuckarooDeps\Buckaroo\Config\Config;
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
+use BuckarooDeps\Buckaroo\Exceptions\ReplyValidationException;
 class Validator extends Hmac
 {
     /**
@@ -91,7 +92,9 @@ class Validator extends Hmac
         if ($this->validate($header, $uri, $method, $data)) {
             return true;
         }
-        throw new BuckarooException($this->config->getLogger(), "HMAC validation failed.");
+        $exception = new ReplyValidationException("HMAC validation failed.");
+        $this->config->getLogger()->error($exception->getMessage());
+        throw $exception;
     }
     /**
      * @return string

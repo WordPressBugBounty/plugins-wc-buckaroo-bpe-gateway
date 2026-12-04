@@ -2,9 +2,10 @@
 
 namespace BuckarooDeps\Buckaroo\PaymentMethods\PaymentInitiation\Models;
 
-use BuckarooDeps\Buckaroo\Models\ServiceParameter;
-class Pay extends ServiceParameter
+use BuckarooDeps\Buckaroo\PaymentMethods\PayByBank\Models\Pay as PayByBankPay;
+/**
+ * @deprecated Use \BuckarooDeps\Buckaroo\PaymentMethods\PayByBank\Models\Pay instead.
+ */
+class Pay extends PayByBankPay
 {
-    protected string $issuer;
-    protected string $countryCode;
 }

@@ -115,6 +115,9 @@ class StreamHandler
         if (isset($options['on_trailers'])) {
             throw new \InvalidArgumentException('Passing the "on_trailers" request option to the stream handler is not supported because the stream handler cannot observe trailers.');
         }
+        if (\strpbrk($request->getMethod(), "\r\n\x00") !== false) {
+            throw new RequestException('HTTP method must not contain a carriage return, line feed or NUL byte.', $request);
+        }
         $protocolVersion = $request->getProtocolVersion();
         if ('' === $protocolVersion) {
             \buckaroodeps_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Sending a request with an empty protocol version is deprecated; guzzlehttp/guzzle 8.0 will reject empty protocol versions.');
@@ -361,11 +364,16 @@ class StreamHandler
             throw new \InvalidArgumentException('Microsoft NTLM authentication only supported with curl handler');
         }
         $uri = $this->resolveHost($request, $options);
+        // PHP before 7.3.16 and 7.4.4 can miss the header and add the URI
+        // credentials too.
+        if ($request->getHeader('Authorization') !== [] && !isset($options['stream_context']['http']['header'])) {
+            $uri = $uri->withUserInfo('');
+        }
         $contextResource = $this->createResource(static function () use ($context, $params) {
             return \stream_context_create($context, $params);
         });
         return $this->createResource(function () use ($uri, $contextResource, $context, $options, $request) {
-            $resource = @\fopen((string) $uri, 'r', false, $contextResource);
+            $resource = @\fopen((string) $uri->withFragment(''), 'r', false, $contextResource);
             if (false === $resource) {
                 throw new ConnectException(sprintf('Connection refused for URI %s', Psr7\Utils::redactUserInfo($uri)), $request, null, $context);
             }
@@ -502,6 +510,13 @@ class StreamHandler
                 continue;
             }
             foreach ($value as $val) {
+                $val = (string) $val;
+                if (\strpbrk("{$name}{$val}", "\r\n\x00") !== false) {
+                    throw new RequestException('Request header fields must not contain a carriage return, line feed or NUL byte.', $request);
+                }
+                if (1 !== \preg_match('/^[a-zA-Z0-9\'`#$%&*+.^_|~!-]+$/D', (string) $name)) {
+                    throw new RequestException('Request header names must be valid HTTP tokens.', $request);
+                }
                 $headers .= "{$name}: {$val}\r\n";
             }
         }
@@ -707,11 +722,12 @@ class StreamHandler
         if (($managed !== [] || $parsed['auth']) && !isset($options['http']['header'])) {
             $options['http']['header'] = '';
         }
+        // PHP only strips this line from a tunneled request if it is first.
         if ($managed !== []) {
-            $options['http']['header'] .= "\r\nProxy-Authorization: {$managed[0]}";
+            $options['http']['header'] = "Proxy-Authorization: {$managed[0]}\r\n" . $options['http']['header'];
             return true;
         } elseif ($parsed['auth']) {
-            $options['http']['header'] .= "\r\nProxy-Authorization: {$parsed['auth']}";
+            $options['http']['header'] = "Proxy-Authorization: {$parsed['auth']}\r\n" . $options['http']['header'];
             return true;
         }
         return false;
@@ -734,8 +750,9 @@ class StreamHandler
         }
         if (\is_array($parsed) && isset($parsed['scheme']) && Psr7\Utils::caselessEquals($parsed['scheme'], 'http')) {
             if (isset($parsed['host'], $parsed['port'])) {
-                $user = $parsed['user'] ?? '';
-                $pass = $parsed['pass'] ?? '';
+                // Each part is percent-decoded on its own, to match libcurl.
+                $user = \rawurldecode($parsed['user'] ?? '');
+                $pass = \rawurldecode($parsed['pass'] ?? '');
                 $auth = $user !== '' || $pass !== '' ? 'Basic ' . \base64_encode("{$user}:{$pass}") : null;
                 return ['proxy' => "tcp://{$parsed['host']}:{$parsed['port']}", 'auth' => $auth];
             }

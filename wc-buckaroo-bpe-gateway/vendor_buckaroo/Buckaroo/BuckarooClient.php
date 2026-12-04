@@ -22,6 +22,7 @@ namespace BuckarooDeps\Buckaroo;
 
 use BuckarooDeps\Buckaroo\Config\Config;
 use BuckarooDeps\Buckaroo\Config\DefaultConfig;
+use BuckarooDeps\Buckaroo\Exceptions\AuthenticationException;
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
 use BuckarooDeps\Buckaroo\Handlers\Credentials;
 use BuckarooDeps\Buckaroo\Handlers\Logging\Observer as LoggingObserver;
@@ -70,6 +71,14 @@ class BuckarooClient
     public function getActiveSubscriptions(): array
     {
         return (new ActiveSubscriptions($this->client))->get();
+    }
+    /**
+     * @return array
+     * @throws BuckarooException
+     */
+    public function getActiveSubscriptionsOrFail(): array
+    {
+        return (new ActiveSubscriptions($this->client))->getOrFail();
     }
     /**
      * @param array $transactions
@@ -132,6 +141,6 @@ class BuckarooClient
         if ($websiteKey && $secretKey) {
             return new DefaultConfig($websiteKey, $secretKey, $mode);
         }
-        throw new BuckarooException(null, "Config is missing.");
+        throw new AuthenticationException('Config is missing.');
     }
 }

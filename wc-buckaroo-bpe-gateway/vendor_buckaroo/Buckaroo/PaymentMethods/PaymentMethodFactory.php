@@ -21,6 +21,7 @@
 namespace BuckarooDeps\Buckaroo\PaymentMethods;
 
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
+use BuckarooDeps\Buckaroo\Exceptions\ParameterValidationException;
 use BuckarooDeps\Buckaroo\PaymentMethods\Afterpay\Afterpay;
 use BuckarooDeps\Buckaroo\PaymentMethods\AfterpayDigiAccept\AfterpayDigiAccept;
 use BuckarooDeps\Buckaroo\PaymentMethods\Alipay\Alipay;
@@ -55,6 +56,7 @@ use BuckarooDeps\Buckaroo\PaymentMethods\Marketplaces\Marketplaces;
 use BuckarooDeps\Buckaroo\PaymentMethods\MBWay\MBWay;
 use BuckarooDeps\Buckaroo\PaymentMethods\Multibanco\Multibanco;
 use BuckarooDeps\Buckaroo\PaymentMethods\NoServiceSpecifiedPayment\NoServiceSpecifiedPayment;
+use BuckarooDeps\Buckaroo\PaymentMethods\PayByBank\PayByBank;
 use BuckarooDeps\Buckaroo\PaymentMethods\Payconiq\Payconiq;
 use BuckarooDeps\Buckaroo\PaymentMethods\PaymentInitiation\PaymentInitiation;
 use BuckarooDeps\Buckaroo\PaymentMethods\Paypal\Paypal;
@@ -76,7 +78,60 @@ class PaymentMethodFactory
     /**
      * @var array|\string[][]
      */
-    private static array $payments = [ApplePay::class => ['applepay'], GooglePay::class => ['googlepay'], Alipay::class => ['alipay'], Afterpay::class => ['afterpay'], AfterpayDigiAccept::class => ['afterpaydigiaccept'], Bancontact::class => ['bancontact', 'bancontactmrcash'], Banking::class => ['banking'], Bizum::class => ['bizum'], Billink::class => ['billink'], Blik::class => ['blik'], Belfius::class => ['belfius'], BuckarooWallet::class => ['buckaroo_wallet'], ClickToPay::class => ['clicktopay'], CreditCard::class => ['creditcard', 'mastercard', 'visa', 'amex', 'vpay', 'maestro', 'visaelectron', 'cartebleuevisa', 'cartebancaire', 'dankort', 'nexi', 'postepay'], CreditManagement::class => ['credit_management'], iDeal::class => ['ideal'], iDealProcessing::class => ['idealprocessing'], iDealQR::class => ['ideal_qr'], iDin::class => ['idin'], In3::class => ['in3'], In3Old::class => ['in3old'], Klarna::class => ['klarna'], KlarnaKP::class => ['klarnakp'], Multibanco::class => ['multibanco'], MBWay::class => ['mbway'], Surepay::class => ['surepay'], Swish::class => ['swish'], Subscriptions::class => ['subscriptions'], SEPA::class => ['sepadirectdebit', 'sepa'], KBC::class => ['kbc', 'kbcpaymentbutton'], Paypal::class => ['paypal'], PayPerEmail::class => ['payperemail'], PaymentInitiation::class => ['paymentinitiation', 'paybybank'], EPS::class => ['eps'], ExternalPayment::class => ['externalpayment'], Emandates::class => ['emandates'], Marketplaces::class => ['marketplaces'], NoServiceSpecifiedPayment::class => ['noservice'], Payconiq::class => ['payconiq'], Przelewy24::class => ['przelewy24'], PointOfSale::class => ['pospayment'], GiftCard::class => ['giftcard', 'westlandbon', 'babygiftcard', 'babyparkgiftcard', 'beautywellness', 'boekenbon', 'boekenvoordeel', 'designshopsgiftcard', 'fashioncheque', 'fashionucadeaukaart', 'fijncadeau', 'koffiecadeau', 'kokenzo', 'kookcadeau', 'nationaleentertainmentcard', 'naturesgift', 'podiumcadeaukaart', 'shoesaccessories', 'webshopgiftcard', 'wijncadeau', 'wonenzo', 'yourgift', 'vvvgiftcard', 'parfumcadeaukaart'], Thunes::class => ['thunes', 'monizzemealvoucher', 'monizzeecovoucher', 'monizzegiftvoucher', 'sodexomealvoucher', 'sodexoecovoucher', 'sodexogiftvoucher'], Trustly::class => ['trustly'], Twint::class => ['twint'], BankTransfer::class => ['transfer'], WeChatPay::class => ['wechatpay'], BuckarooVoucher::class => ['buckaroovoucher'], Wero::class => ['wero']];
+    private static array $payments = [
+        ApplePay::class => ['applepay'],
+        GooglePay::class => ['googlepay'],
+        Alipay::class => ['alipay'],
+        Afterpay::class => ['afterpay'],
+        AfterpayDigiAccept::class => ['afterpaydigiaccept'],
+        Bancontact::class => ['bancontact', 'bancontactmrcash'],
+        Banking::class => ['banking'],
+        Bizum::class => ['bizum'],
+        Billink::class => ['billink'],
+        Blik::class => ['blik'],
+        Belfius::class => ['belfius'],
+        BuckarooWallet::class => ['buckaroo_wallet'],
+        ClickToPay::class => ['clicktopay'],
+        CreditCard::class => ['creditcard', 'mastercard', 'visa', 'amex', 'vpay', 'maestro', 'visaelectron', 'cartebleuevisa', 'cartebancaire', 'dankort', 'nexi', 'postepay'],
+        CreditManagement::class => ['credit_management'],
+        iDeal::class => ['ideal'],
+        iDealProcessing::class => ['idealprocessing'],
+        iDealQR::class => ['ideal_qr'],
+        iDin::class => ['idin'],
+        In3::class => ['in3'],
+        In3Old::class => ['in3old'],
+        Klarna::class => ['klarna'],
+        KlarnaKP::class => ['klarnakp'],
+        Multibanco::class => ['multibanco'],
+        MBWay::class => ['mbway'],
+        Surepay::class => ['surepay'],
+        Swish::class => ['swish'],
+        Subscriptions::class => ['subscriptions'],
+        SEPA::class => ['sepadirectdebit', 'sepa'],
+        KBC::class => ['kbc', 'kbcpaymentbutton'],
+        Paypal::class => ['paypal'],
+        PayPerEmail::class => ['payperemail'],
+        PayByBank::class => ['paybybank'],
+        // Deprecated alias: still returns PaymentInitiation (a PayByBank subclass) so
+        // existing instanceof checks keep working.
+        PaymentInitiation::class => ['paymentinitiation'],
+        EPS::class => ['eps'],
+        ExternalPayment::class => ['externalpayment'],
+        Emandates::class => ['emandates'],
+        Marketplaces::class => ['marketplaces'],
+        NoServiceSpecifiedPayment::class => ['noservice'],
+        Payconiq::class => ['payconiq'],
+        Przelewy24::class => ['przelewy24'],
+        PointOfSale::class => ['pospayment'],
+        GiftCard::class => ['giftcard', 'westlandbon', 'babygiftcard', 'babyparkgiftcard', 'beautywellness', 'boekenbon', 'boekenvoordeel', 'designshopsgiftcard', 'fashioncheque', 'fashionucadeaukaart', 'fijncadeau', 'koffiecadeau', 'kokenzo', 'kookcadeau', 'nationaleentertainmentcard', 'naturesgift', 'podiumcadeaukaart', 'shoesaccessories', 'webshopgiftcard', 'wijncadeau', 'wonenzo', 'yourgift', 'vvvgiftcard', 'parfumcadeaukaart'],
+        Thunes::class => ['thunes', 'monizzemealvoucher', 'monizzeecovoucher', 'monizzegiftvoucher', 'sodexomealvoucher', 'sodexoecovoucher', 'sodexogiftvoucher'],
+        Trustly::class => ['trustly'],
+        Twint::class => ['twint'],
+        BankTransfer::class => ['transfer'],
+        WeChatPay::class => ['wechatpay'],
+        BuckarooVoucher::class => ['buckaroovoucher'],
+        Wero::class => ['wero'],
+    ];
     /**
      * @var Client
      */
@@ -106,7 +161,9 @@ class PaymentMethodFactory
                     return new $class($this->client, $this->paymentMethod);
                 }
             }
-            throw new BuckarooException($this->client->config()->getLogger(), "Wrong payment method code has been given");
+            $exception = ParameterValidationException::forParameter('method', "Wrong payment method code has been given: " . $this->paymentMethod);
+            $this->client->config()->getLogger()->error($exception->getMessage());
+            throw $exception;
         }
         return new NoServiceSpecifiedPayment($this->client, $this->paymentMethod);
     }

@@ -23,6 +23,7 @@ namespace BuckarooDeps\Buckaroo\PaymentMethods\KlarnaKP;
 use BuckarooDeps\Buckaroo\Models\Model;
 use BuckarooDeps\Buckaroo\Models\Payload\DataRequestPayload;
 use BuckarooDeps\Buckaroo\PaymentMethods\KlarnaKP\Models\Payload;
+use BuckarooDeps\Buckaroo\PaymentMethods\KlarnaKP\Models\Refund;
 use BuckarooDeps\Buckaroo\PaymentMethods\PayablePaymentMethod;
 use BuckarooDeps\Buckaroo\Transaction\Response\TransactionResponse;
 class KlarnaKP extends PayablePaymentMethod
@@ -38,6 +39,14 @@ class KlarnaKP extends PayablePaymentMethod
     public function pay(?Model $model = null): TransactionResponse
     {
         return parent::pay($model ?? new Payload($this->payload));
+    }
+    /**
+     * @param Model|null $model
+     * @return TransactionResponse|$this
+     */
+    public function refund(?Model $model = null)
+    {
+        return parent::refund($model ?? new Refund($this->payload));
     }
     /**
      * @return TransactionResponse

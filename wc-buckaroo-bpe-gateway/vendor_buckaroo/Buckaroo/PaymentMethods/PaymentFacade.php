@@ -21,6 +21,7 @@
 namespace BuckarooDeps\Buckaroo\PaymentMethods;
 
 use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
+use BuckarooDeps\Buckaroo\Exceptions\ParameterValidationException;
 use BuckarooDeps\Buckaroo\PaymentMethods\Interfaces\Combinable;
 use BuckarooDeps\Buckaroo\Services\PayloadService;
 use BuckarooDeps\Buckaroo\Transaction\Client;
@@ -162,6 +163,8 @@ class PaymentFacade
             $this->paymentMethod->setPayload((new PayloadService($arguments[0] ?? []))->toArray());
             return $this->paymentMethod->{$name}();
         }
-        throw new BuckarooException($this->client->config()->getLogger(), "Payment method " . $name . " on payment " . $this->paymentMethod->paymentName() . " you requested does not exist.");
+        $exception = new ParameterValidationException("Payment method " . $name . " on payment " . $this->paymentMethod->paymentName() . " you requested does not exist.");
+        $this->client->config()->getLogger()->error($exception->getMessage());
+        throw $exception;
     }
 }

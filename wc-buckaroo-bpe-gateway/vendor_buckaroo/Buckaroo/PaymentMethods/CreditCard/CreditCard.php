@@ -20,6 +20,7 @@
  */
 namespace BuckarooDeps\Buckaroo\PaymentMethods\CreditCard;
 
+use BuckarooDeps\Buckaroo\Exceptions\ParameterValidationException;
 use BuckarooDeps\Buckaroo\PaymentMethods\CreditCard\Models\CardData;
 use BuckarooDeps\Buckaroo\PaymentMethods\CreditCard\Models\SecurityCode;
 use BuckarooDeps\Buckaroo\PaymentMethods\CreditCard\Models\SessionData;
@@ -153,6 +154,6 @@ class CreditCard extends PayablePaymentMethod implements Combinable
         if (isset($this->payload['name'])) {
             return $this->payload['name'];
         }
-        throw new \Exception('Missing creditcard name');
+        throw ParameterValidationException::forParameter('name', 'Missing creditcard name');
     }
 }

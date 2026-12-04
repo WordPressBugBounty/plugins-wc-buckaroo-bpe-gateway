@@ -20,6 +20,7 @@
  */
 namespace BuckarooDeps\Buckaroo\PaymentMethods\Billink\Models;
 
+use BuckarooDeps\Buckaroo\Exceptions\ParameterValidationException;
 use BuckarooDeps\Buckaroo\Models\Address;
 use BuckarooDeps\Buckaroo\Models\Company;
 use BuckarooDeps\Buckaroo\Models\Email;
@@ -120,7 +121,7 @@ class Recipient extends ServiceParameter
                     return new RecipientAdapter(new Person($recipient));
             }
         }
-        throw new \Exception('No recipient category found.');
+        throw ParameterValidationException::forParameter('category', 'No recipient category found.');
     }
     /**
      * @param string $key

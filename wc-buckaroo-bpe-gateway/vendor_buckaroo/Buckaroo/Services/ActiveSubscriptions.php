@@ -20,6 +20,7 @@
  */
 namespace BuckarooDeps\Buckaroo\Services;
 
+use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
 use BuckarooDeps\Buckaroo\Models\ServiceList;
 use BuckarooDeps\Buckaroo\Transaction\Client;
 use BuckarooDeps\Buckaroo\Transaction\Request\TransactionRequest;
@@ -38,15 +39,24 @@ class ActiveSubscriptions
     public function get(): array
     {
         try {
-            $xmlString = $this->client->dataRequest($this->buildTransaction())->getServiceParameters()[self::SERVICE_PARAM_KEY] ?? null;
-            if (!is_string($xmlString)) {
-                return [];
-            }
-            $xml = new SimpleXMLElement($xmlString, LIBXML_NOCDATA);
-            return $this->format($xml->xpath('/ArrayOfServiceCurrencies/ServiceCurrencies'));
+            return $this->getOrFail();
         } catch (Exception $e) {
             return [];
         }
+    }
+    /**
+     * @return array
+     * @throws BuckarooException
+     * @throws Exception
+     */
+    public function getOrFail(): array
+    {
+        $xmlString = $this->client->dataRequest($this->buildTransaction())->getServiceParameters()[self::SERVICE_PARAM_KEY] ?? null;
+        if (!is_string($xmlString)) {
+            return [];
+        }
+        $xml = new SimpleXMLElement($xmlString, LIBXML_NOCDATA);
+        return $this->format($xml->xpath('/ArrayOfServiceCurrencies/ServiceCurrencies'));
     }
     private function buildTransaction(): TransactionRequest
     {

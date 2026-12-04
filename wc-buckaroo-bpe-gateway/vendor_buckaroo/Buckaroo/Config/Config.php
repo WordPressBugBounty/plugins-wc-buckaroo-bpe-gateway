@@ -37,7 +37,7 @@ abstract class Config implements Loggable
     /**
      * Keep in sync with the "version" in composer.json.
      */
-    const SDK_VERSION = '1.25.0';
+    const SDK_VERSION = '1.27.0';
     /**
      * @var string
      */

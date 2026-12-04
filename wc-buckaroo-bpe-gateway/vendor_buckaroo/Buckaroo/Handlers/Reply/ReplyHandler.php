@@ -21,7 +21,7 @@
 namespace BuckarooDeps\Buckaroo\Handlers\Reply;
 
 use BuckarooDeps\Buckaroo\Config\Config;
-use BuckarooDeps\Buckaroo\Exceptions\BuckarooException;
+use BuckarooDeps\Buckaroo\Exceptions\ReplyValidationException;
 class ReplyHandler
 {
     /**
@@ -83,7 +83,9 @@ class ReplyHandler
             $data = json_decode($data, true);
         }
         if (!is_array($data)) {
-            throw new BuckarooException($this->config->getLogger(), "Reply data must be an array or a JSON object.");
+            $exception = new ReplyValidationException("Reply data must be an array or a JSON object.");
+            $this->config->getLogger()->error($exception->getMessage());
+            throw $exception;
         }
         if ($this->contains('Transaction', $data, true) || $this->contains('DataRequest', $data, true)) {
             $this->strategy = new Json($this->config, $data, $this->auth_header ?? '', $this->uri ?? '');
@@ -93,7 +95,9 @@ class ReplyHandler
             $this->strategy = new HttpPost($this->config, $data);
             return $this;
         }
-        throw new BuckarooException($this->config->getLogger(), "No reply handler strategy applied.");
+        $exception = new ReplyValidationException("No reply handler strategy applied.");
+        $this->config->getLogger()->error($exception->getMessage());
+        throw $exception;
     }
     /**
      * @param string $needle
